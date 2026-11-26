@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jashwanth Dasari | AI Engineer</title>
+  <meta name="description" content="Portfolio of Jashwanth Dasari, AI Intern at StyleCraft LLC and MS Data Science graduate from Florida Atlantic University. Projects in agentic AI, RAG, and on-device vision." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top">JD<span>.</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">◐</button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hero-kicker">Hi, my name is</p>
+        <h1>Jashwanth Dasari</h1>
+        <h2>I build AI systems that ship.</h2>
+        <p class="hero-sub">
+          AI Intern at StyleCraft LLC and MS Data Science graduate from Florida Atlantic University.
+          I work on agentic AI, retrieval-augmented generation, and on-device vision,
+          and I lead the Google Developer Groups chapter at FAU.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View my work</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+        <div class="hero-links">
+          <a href="https://github.com/dasarijashwanth" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/jashwanthdasari2001/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://learnwithjashwanth.substack.com" target="_blank" rel="noopener">Substack</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/profile.jpg" alt="Jashwanth Dasari" />
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h3 class="section-title"><span>01.</span> About me</h3>
+      <div class="about-grid">
+        <div>
+          <p>
+            I am a data science and AI builder based in Delray Beach, Florida. I completed my
+            MS in Data Science at Florida Atlantic University (GPA 3.88) and I currently work
+            as an AI Intern at StyleCraft LLC in Boca Raton.
+          </p>
+          <p>
+            Outside work, I founded and organize Google Developer Groups on Campus at FAU,
+            facilitate the Google Cloud Arcade, and write a daily newsletter,
+            <a href="https://learnwithjashwanth.substack.com" target="_blank" rel="noopener">Learn with Jashwanth</a>,
+            where I break down AI tools and workflows in plain English.
+          </p>
+          <p>
+            I am targeting AI Engineer, Machine Learning Engineer, and Forward Deployed Engineer
+            roles. I am authorized to work in the US with no sponsorship needed, and I can start immediately.
+          </p>
+        </div>
+        <ul class="fact-list">
+          <li><strong>Location</strong> Delray Beach, FL</li>
+          <li><strong>Current role</strong> AI Intern, StyleCraft LLC</li>
+          <li><strong>Education</strong> MS Data Science, FAU</li>
+          <li><strong>Community</strong> Founder, GDG on Campus FAU</li>
+          <li><strong>Writing</strong> Daily Substack newsletter</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h3 class="section-title"><span>02.</span> Projects</h3>
+      <div class="project-grid">
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-tag">On-device Vision AI</span>
+            <span class="card-links">
+              <a href="https://github.com/dasarijashwanth/PoseGuard" target="_blank" rel="noopener">Code</a>
+              <a href="https://dasarijashwanth-poseguard-demoapp-7dxpwy.streamlit.app/" target="_blank" rel="noopener">Live</a>
+            </span>
+          </div>
+          <h4>PoseGuard</h4>
+          <p>On-device vision AI that monitors posture from a webcam and flags risky poses. Built with a full evaluation harness (379 automated tests), a combined-cue detection gate, and a one-command capture-to-benchmark pipeline.</p>
+          <ul class="tech-list"><li>Python</li><li>Computer Vision</li><li>Streamlit</li><li>Pytest</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-tag">LLM App</span>
+            <span class="card-links">
+              <a href="https://github.com/dasarijashwanth/AI-SQL-Assistant" target="_blank" rel="noopener">Code</a>
+              <a href="https://ai-sql-assistant-dj.streamlit.app/" target="_blank" rel="noopener">Live</a>
+            </span>
+          </div>
+          <h4>AI SQL Assistant</h4>
+          <p>Natural-language to SQL assistant that turns plain-English questions into working queries against a database, with a live web interface anyone can try.</p>
+          <ul class="tech-list"><li>Python</li><li>LLM APIs</li><li>SQL</li><li>Streamlit</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-tag">Agentic RAG</span>
+            <span class="card-links">
+              <a href="https://github.com/dasarijashwanth/Enterprise-Agentic-RAG-with-Self-Correction-Source-Grounding" target="_blank" rel="noopener">Code</a>
+            </span>
+          </div>
+          <h4>Enterprise Agentic RAG (VeriRAG)</h4>
+          <p>Agentic retrieval-augmented generation with self-correction and source grounding, so answers cite their sources and the system checks its own work. Retrieval powered by LEANN.</p>
+          <ul class="tech-list"><li>Python</li><li>RAG</li><li>LEANN</li><li>FastAPI</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-tag">AI Copilot</span>
+            <span class="card-links">
+              <a href="https://github.com/dasarijashwanth" target="_blank" rel="noopener">Code</a>
+            </span>
+          </div>
+          <h4>Helpdesk Agent</h4>
+          <p>Approval-based AI copilot for support workflows: the agent drafts and prepares, a human approves before anything ships. Built as portfolio evidence for forward deployed engineering.</p>
+          <ul class="tech-list"><li>Python</li><li>AI Agents</li><li>Human-in-the-loop</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-tag">Evaluation</span>
+            <span class="card-links">
+              <a href="https://github.com/dasarijashwanth" target="_blank" rel="noopener">Code</a>
+            </span>
+          </div>
+          <h4>AgentEval</h4>
+          <p>Evaluation tooling for AI agents: structured test cases, scoring, and reporting so agent quality is measured, not guessed.</p>
+          <ul class="tech-list"><li>Python</li><li>AI Evaluation</li><li>Testing</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-tag">Trading Tools</span>
+            <span class="card-links">
+              <a href="https://github.com/dasarijashwanth/Trader-DJ" target="_blank" rel="noopener">Code</a>
+            </span>
+          </div>
+          <h4>Trader-DJ</h4>
+          <p>A set of NSE-adapted trading analysis skills covering scanning, risk, entry and exit analysis, and news review for Indian markets. Analysis only, no order placement.</p>
+          <ul class="tech-list"><li>Python</li><li>Market Data</li><li>Analysis</li></ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h3 class="section-title"><span>03.</span> Skills</h3>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h5>Languages &amp; Data</h5>
+          <ul><li>Python</li><li>SQL</li><li>Pandas</li><li>Excel</li><li>Power BI</li></ul>
+        </div>
+        <div class="skill-group">
+          <h5>AI &amp; ML</h5>
+          <ul><li>Machine Learning</li><li>LLM APIs</li><li>RAG</li><li>AI Agents</li><li>Prompt Engineering</li><li>AI Model Evaluation</li></ul>
+        </div>
+        <div class="skill-group">
+          <h5>Tools</h5>
+          <ul><li>Git &amp; GitHub</li><li>Streamlit</li><li>FastAPI</li><li>Google Cloud</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <h3 class="section-title"><span>04.</span> Experience &amp; Education</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-when">2025 to present</div>
+          <div>
+            <h5>AI Intern, StyleCraft LLC</h5>
+            <p>Boca Raton, FL. Building AI workflows and tools for the business.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-when">2024 to present</div>
+          <div>
+            <h5>Founder &amp; Organizer, Google Developer Groups on Campus FAU</h5>
+            <p>Founded and run the FAU developer community: events, workshops, and study halls.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-when">Jan 2024 to Dec 2025</div>
+          <div>
+            <h5>MS Data Science, Florida Atlantic University</h5>
+            <p>GPA 3.88. Focus on machine learning, data analytics, and applied AI.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-when">2019 to 2023</div>
+          <div>
+            <h5>BTech, Electronics &amp; Communication Engineering</h5>
+            <p>Kamala Institute of Technology &amp; Science.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <h3 class="section-title"><span>05.</span> Contact</h3>
+      <p class="contact-lead">
+        I am open to AI Engineer, Machine Learning Engineer, and Forward Deployed Engineer roles,
+        remote in the US or in Florida. The fastest way to reach me is email.
+      </p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:jashwanthdasari143@gmail.com">jashwanthdasari143@gmail.com</a>
+        <button class="btn btn-ghost" id="copyEmail">Copy email</button>
+      </div>
+      <p id="copyStatus" class="copy-status" role="status"></p>
+      <div class="hero-links center">
+        <a href="https://github.com/dasarijashwanth" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jashwanthdasari2001/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://learnwithjashwanth.substack.com" target="_blank" rel="noopener">Substack</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Jashwanth Dasari. Delray Beach, FL.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

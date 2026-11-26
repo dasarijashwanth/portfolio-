@@ -1,0 +1,41 @@
+# Jashwanth Dasari — Portfolio
+
+Personal portfolio website for Jashwanth Dasari, AI Intern at StyleCraft LLC and MS Data Science graduate from Florida Atlantic University.
+
+## Overview
+
+A single-page portfolio covering about, projects, skills, experience and education, and contact. Dark and light themes, fully responsive, no build step.
+
+## Projects featured
+
+- **PoseGuard** — on-device vision AI for posture monitoring ([live demo](https://dasarijashwanth-poseguard-demoapp-7dxpwy.streamlit.app/), [code](https://github.com/dasarijashwanth/PoseGuard))
+- **AI SQL Assistant** — natural-language to SQL ([live](https://ai-sql-assistant-dj.streamlit.app/), [code](https://github.com/dasarijashwanth/AI-SQL-Assistant))
+- **Enterprise Agentic RAG (VeriRAG)** — agentic RAG with self-correction and source grounding ([code](https://github.com/dasarijashwanth/Enterprise-Agentic-RAG-with-Self-Correction-Source-Grounding))
+- **Helpdesk Agent** — approval-based AI copilot for support workflows
+- **AgentEval** — evaluation tooling for AI agents
+- **Trader-DJ** — NSE-adapted trading analysis skills ([code](https://github.com/dasarijashwanth/Trader-DJ))
+
+## Tech
+
+Plain HTML, CSS, and JavaScript. No frameworks, no build tools.
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit http://localhost:8000.
+
+## Deploy
+
+Works as-is on GitHub Pages, Vercel, or Netlify: point the host at this folder (or the repo root) and publish.
+
+## Links
+
+- GitHub: https://github.com/dasarijashwanth
+- LinkedIn: https://www.linkedin.com/in/jashwanthdasari2001/
+- Substack: https://learnwithjashwanth.substack.com
+- Email: jashwanthdasari143@gmail.com
