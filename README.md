@@ -2,6 +2,10 @@
 
 Personal portfolio website for Jashwanth Dasari, AI Intern at StyleCraft LLC and MS Data Science graduate from Florida Atlantic University.
 
+## Status
+
+Last updated: Nov 29, 2026. Portfolio is live in code form and deployable as-is (plain HTML/CSS/JS, no build step). Next: template polish pass.
+
 ## Overview
 
 A single-page portfolio covering about, projects, skills, experience and education, and contact. Dark and light themes, fully responsive, no build step.
