@@ -23,6 +23,11 @@ A single-page portfolio covering about, projects, skills, experience and educati
 
 Plain HTML, CSS, and JavaScript. No frameworks, no build tools.
 
+## Open source
+
+- Apache Airflow: PR #77661, log task exceptions as warnings until the final attempt (https://github.com/apache/airflow/pull/77661)
+- scikit-learn: PR #35540, thread-safety note for parallelism docs (https://github.com/scikit-learn/scikit-learn/pull/35540)
+
 ## Run locally
 
 Open `index.html` in a browser, or serve the folder:
