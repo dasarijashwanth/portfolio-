@@ -4,7 +4,7 @@ Personal portfolio website for Jashwanth Dasari, AI Intern at StyleCraft LLC and
 
 ## Status
 
-Last updated: Nov 29, 2026. Portfolio is live in code form and deployable as-is (plain HTML/CSS/JS, no build step). Next: template polish pass.
+Last updated: Dec 2, 2026. Portfolio is live in code form and deployable as-is (plain HTML/CSS/JS, no build step). Current focus: PoseGuard build in progress; open-source PRs under review (apache/airflow#77661, scikit-learn#35540). Next: template polish pass.
 
 ## Overview
 
