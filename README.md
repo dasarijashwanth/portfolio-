@@ -1,10 +1,10 @@
 # Jashwanth Dasari — Portfolio
 
-Personal portfolio website for Jashwanth Dasari, AI Intern at StyleCraft LLC and MS Data Science graduate from Florida Atlantic University.
+Personal portfolio website for Jashwanth Dasari, AI Engineer at StyleCraft LLC and MS Data Science graduate from Florida Atlantic University.
 
 ## Status
 
-Last updated: Dec 3, 2026. Portfolio is live in code form and deployable as-is (plain HTML/CSS/JS, no build step). Current focus: PoseGuard build in progress; open-source PRs under review (apache/airflow#77661, scikit-learn#35540). Next: template polish pass.
+Last updated: Dec 4, 2026. Portfolio is live in code form and deployable as-is (plain HTML/CSS/JS, no build step). Current focus: PoseGuard build in progress; open-source PRs under review (apache/airflow#77661, scikit-learn#35540). Next: template polish pass.
 
 ## Overview
 
