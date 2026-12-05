@@ -4,7 +4,7 @@ Personal portfolio website for Jashwanth Dasari, AI Engineer at StyleCraft LLC a
 
 ## Status
 
-Last updated: Dec 5, 2026. Portfolio is live in code form and deployable as-is (plain HTML/CSS/JS, no build step). Current focus: PoseGuard build in progress; open-source PRs under review (apache/airflow#77661, scikit-learn#35540). Next: template polish pass.
+Last updated: Dec 5, 2026. Portfolio is live in code form and deployable as-is (plain HTML/CSS/JS, no build step). Current focus: PoseGuard build in progress; open-source PRs under review (apache/airflow#77661, scikit-learn#35540). Next: template polish pass. Google Developer Experts application submitted Dec 4, 2026, awaiting next steps; TinyFish ambassador bounty drop Dec 7.
 
 ## Overview
 
