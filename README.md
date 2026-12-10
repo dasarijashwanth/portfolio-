@@ -4,7 +4,7 @@ Personal portfolio website for Jashwanth Dasari, AI Engineer at StyleCraft LLC a
 
 ## Status
 
-Last updated: Dec 9, 2026. Portfolio is live in code form and deployable as-is (plain HTML/CSS/JS, no build step). Current focus: PoseGuard build in progress; open-source PRs under review (apache/airflow#77661, scikit-learn#35540). Preparing to host the GDG Fall Finals Study Hall at FAU on Dec 10, 2026. Google Developer Experts application submitted Dec 4, 2026, awaiting next steps. Applied to Solventum Applied AI Automation Engineer (Req R01135524) Dec 5, 2026, application received; Mistral AI Ambassador application submitted Dec 6, 2026. TinyFish ambassador bounty drop was Dec 7, 2026. GDG Fall Finals Study Hall at FAU is tomorrow, Dec 10, 2026. Ambassador applications submitted Dec 8, 2026: Cursor, Haystack, vCluster, iFixit, and Claude for Open Source. Entered Google Side Quest IRL on Dec 8, 2026 (Travel quest cleared).
+Last updated: Dec 10, 2026. Portfolio is live in code form and deployable as-is (plain HTML/CSS/JS, no build step). Current focus: PoseGuard build in progress; open-source PRs under review (apache/airflow#77661, scikit-learn#35540). Hosting the GDG Fall Finals Study Hall at FAU today, Dec 10, 2026. Google Developer Experts application submitted Dec 4, 2026, awaiting next steps. Applied to Solventum Applied AI Automation Engineer (Req R01135524) Dec 5, 2026, application received; Mistral AI Ambassador application submitted Dec 6, 2026. TinyFish ambassador bounty drop was Dec 7, 2026. Ambassador applications submitted Dec 8, 2026: Cursor, Haystack, vCluster, iFixit, and Claude for Open Source. Entered Google Side Quest IRL on Dec 8, 2026 (travel quest cleared).
 
 ## Overview
 
@@ -40,7 +40,7 @@ Then visit http://localhost:8000.
 
 ## Deploy
 
-Works as-is on GitHub Pages, Vercel, or Netlify: point the host at this folder (or the repo root) and publish.
+Works as-is on GitHub Pages, Vercel, or Netlify: point the host at this folder (or the repo root) and deploy. No build command needed.
 
 ## Links
 
