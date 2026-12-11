@@ -4,7 +4,7 @@ Personal portfolio website for Jashwanth Dasari, AI Engineer at StyleCraft LLC a
 
 ## Status
 
-Last updated: Dec 10, 2026. Portfolio is live in code form and deployable as-is (plain HTML/CSS/JS, no build step). Current focus: PoseGuard build in progress; open-source PRs under review (apache/airflow#77661, scikit-learn#35540). Hosting the GDG Fall Finals Study Hall at FAU today, Dec 10, 2026. Google Developer Experts application submitted Dec 4, 2026, awaiting next steps. Applied to Solventum Applied AI Automation Engineer (Req R01135524) Dec 5, 2026, application received; Mistral AI Ambassador application submitted Dec 6, 2026. TinyFish ambassador bounty drop was Dec 7, 2026. Ambassador applications submitted Dec 8, 2026: Cursor, Haystack, vCluster, iFixit, and Claude for Open Source. Entered Google Side Quest IRL on Dec 8, 2026 (travel quest cleared).
+Last updated: Dec 11, 2026. Portfolio is live in code form and deployable as-is (plain HTML/CSS/JS, no build step). Current focus: PoseGuard build in progress; open-source PRs under review (apache/airflow#77661, scikit-learn#35540). Hosted the GDG Fall Finals Study Hall at FAU on Dec 10, 2026. Google Developer Experts application submitted Dec 4, 2026, awaiting next steps. Applied to Solventum Applied AI Automation Engineer (Req R01135524) Dec 5, 2026, application received; Mistral AI Ambassador application submitted Dec 6, 2026. TinyFish ambassador bounty drop was Dec 7, 2026. Ambassador applications submitted Dec 8, 2026: Cursor, Haystack, vCluster, iFixit, and Claude for Open Source. Entered Google Side Quest IRL on Dec 8, 2026 (travel quest cleared). Dec 11, 2026: README status refreshed, portfolio links re-checked, and social-share metadata improved.
 
 ## Overview
 
