@@ -1,0 +1,101 @@
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+
+@layer base {
+  @tailwind base;
+}
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-h: 66px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav-h) + 18px);
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-inter), var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--color-background-body, #f0f0e0);
+  color: var(--color-text-primary, #13231c);
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+.hero-bg {
+  background:
+    radial-gradient(120% 90% at 85% 0%, #14704e 0%, transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, #0f5a3f 0%, transparent 60%),
+    linear-gradient(160deg, #0b3d2c 0%, #092d21 62%, #0c4431 100%);
+}
+
+.hero-grid-lines {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.42) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.42) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(75% 70% at 50% 35%, #000 20%, transparent 78%);
+}
+
+.systems-bg {
+  background:
+    radial-gradient(90% 80% at 90% 10%, rgba(14, 122, 79, 0.28), transparent 58%),
+    linear-gradient(170deg, #0b3d2c 0%, #092c20 100%);
+}
+
+.ticker-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 44s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(55px, 36px, 0) scale(1.1);
+  }
+}
+
+.blob-a {
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.blob-b {
+  animation: drift 22s ease-in-out infinite alternate-reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
