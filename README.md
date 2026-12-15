@@ -21,3 +21,6 @@ npm run start
 ## Deploy to Vercel
 
 Push to `main` on GitHub (`https://github.com/dasarijashwanth/portfolio-`). Vercel automatically runs `next build` and serves `/`, `/opengraph-image`, `/sitemap.xml`, and `/robots.txt`.
+
+> Update (Dec 15, 2026): Portfolio reviewed and refreshed — accessibility and content updates in progress.
+
