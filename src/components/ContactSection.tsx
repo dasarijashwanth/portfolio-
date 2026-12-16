@@ -93,7 +93,10 @@ export default function ContactSection() {
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         >
           <p className="text-[13px] font-semibold text-[var(--color-accent)]">Get in touch</p>
-          <h2 className="mt-2 font-display text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.02] tracking-[-0.022em]">
+          <h2
+            data-skew
+            className="mt-2 font-display text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.02] tracking-[-0.022em]"
+          >
             Let&apos;s Build Something Useful
           </h2>
           <p className="mt-2.5 max-w-[600px] text-[var(--color-text-secondary)]">
@@ -122,12 +125,14 @@ export default function ContactSection() {
                   <span className="block break-all text-[15px] font-semibold">{profile.email}</span>
                 </span>
               </a>
-              <Button
-                size="sm"
-                variant="secondary"
-                label="Copy"
-                onClick={() => copyText(profile.email, "Email copied")}
-              />
+              <div data-cursor="copy">
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  label="Copy"
+                  onClick={() => copyText(profile.email, "Email copied")}
+                />
+              </div>
             </div>
           </Card>
 
@@ -149,12 +154,14 @@ export default function ContactSection() {
                   <span className="block text-[15px] font-semibold">{profile.phone}</span>
                 </span>
               </a>
-              <Button
-                size="sm"
-                variant="secondary"
-                label="Copy"
-                onClick={() => copyText(profile.phone, "Phone copied")}
-              />
+              <div data-cursor="copy">
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  label="Copy"
+                  onClick={() => copyText(profile.phone, "Phone copied")}
+                />
+              </div>
             </div>
           </Card>
         </div>
@@ -162,7 +169,7 @@ export default function ContactSection() {
         {/* All 5 requested profile links (skipping Portfolio) */}
         <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
           {socialLinks.map((item) => (
-            <motion.div key={item.id} whileHover={{ y: -2 }}>
+            <motion.div key={item.id} whileHover={{ y: -2 }} data-cursor="open">
               <ClickableCard
                 label={`Open ${item.label}`}
                 href={item.url}

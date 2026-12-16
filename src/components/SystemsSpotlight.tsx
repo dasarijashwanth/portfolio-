@@ -9,6 +9,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { themes, defaultThemeSlug } from "@/astryx-themes";
 import { automations, craftlensPhases } from "@/data/portfolio";
+import AnimePrecisionGrid from "@/components/AnimePrecisionGrid";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,6 +53,7 @@ export default function SystemsSpotlight() {
     <Theme theme={themes[defaultThemeSlug]} mode="dark">
       <section
         id="systems"
+        data-shape-index="2"
         className="systems-bg mt-16 border-y border-white/10 py-20 text-[#f6f3ec] md:py-24"
       >
         <div className="mx-auto max-w-[1280px] px-4 sm:px-7">
@@ -62,7 +64,10 @@ export default function SystemsSpotlight() {
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="text-[13px] font-semibold text-[#f2c14e]">Architecture deep-dive</p>
-            <h2 className="mt-2 font-display text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.02] tracking-[-0.022em] text-[#f6f3ec]">
+            <h2
+              data-skew
+              className="mt-2 font-display text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.02] tracking-[-0.022em] text-[#f6f3ec]"
+            >
               How CraftLens &amp; Automations Run
             </h2>
             <p className="mt-2.5 max-w-[600px] text-[#f6f3ec]/80">
@@ -87,6 +92,7 @@ export default function SystemsSpotlight() {
                     key={ph.step}
                     type="button"
                     role="tab"
+                    data-cursor="explore"
                     aria-selected={active}
                     onClick={() => {
                       setManualLock(true);
@@ -142,6 +148,7 @@ export default function SystemsSpotlight() {
                     value={((phase + 1) / craftlensPhases.length) * 100}
                     variant="accent"
                   />
+                  <AnimePrecisionGrid phase={phase} />
                 </div>
               </div>
             </Card>

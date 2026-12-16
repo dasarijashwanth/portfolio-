@@ -1,13 +1,22 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { animate, stagger, svg } from "animejs";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { ClickableCard } from "@astryxdesign/core/ClickableCard";
+import dynamic from "next/dynamic";
 import { profile, projects, stats, ticker } from "@/data/portfolio";
 import Magnetic from "@/components/Magnetic";
+import AnimeCounter from "@/components/AnimeCounter";
+import HeroPrecisionLoader from "@/components/three/HeroPrecisionLoader";
+import { motionStore } from "@/lib/motionStore";
+
+const UnicornHeroField = dynamic(() => import("@/components/UnicornHeroField"), {
+  ssr: false,
+});
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,9 +32,13 @@ const initials = (n: string) =>
     .join("")
     .toUpperCase();
 
+const FORMATIONS = ["Blade", "Bars", "Aperture", "Lattice"] as const;
+
 export default function Hero() {
   const rootRef = useRef<HTMLElement>(null);
+  const blueprintRef = useRef<SVGSVGElement>(null);
   const reduced = useReducedMotion();
+  const [formation, setFormation] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: rootRef,
@@ -41,6 +54,7 @@ export default function Hero() {
 
   useEffect(() => {
     if (reduced || !rootRef.current) return;
+
     const ctx = gsap.context(() => {
       gsap.from(".hero-line", {
         yPercent: 108,
@@ -67,13 +81,41 @@ export default function Hero() {
         },
       });
     }, rootRef);
-    return () => ctx.revert();
+
+    let lineAnim: ReturnType<typeof animate> | null = null;
+    if (blueprintRef.current) {
+      const wires = svg.createDrawable(
+        blueprintRef.current.querySelectorAll<SVGGeometryElement>(".hero-bp-path"),
+        0,
+        0
+      );
+      lineAnim = animate(wires, {
+        draw: ["0 0", "0 1"],
+        duration: 1250,
+        delay: stagger(120, { start: 250 }),
+        ease: "outExpo",
+      });
+    }
+
+    return () => {
+      ctx.revert();
+      lineAnim?.revert();
+    };
   }, [reduced]);
 
   const handlePointer = (e: React.PointerEvent<HTMLElement>) => {
     if (reduced) return;
-    mx.set(e.clientX / window.innerWidth - 0.5);
-    my.set(e.clientY / window.innerHeight - 0.5);
+    const nx = e.clientX / window.innerWidth - 0.5;
+    const ny = e.clientY / window.innerHeight - 0.5;
+    mx.set(nx);
+    my.set(ny);
+    motionStore.mouseX = nx * 2;
+    motionStore.mouseY = ny * 2;
+  };
+
+  const selectFormation = (idx: number) => {
+    setFormation(idx);
+    motionStore.shapeIndex = idx;
   };
 
   const featured = projects.slice(0, 3);
@@ -91,9 +133,16 @@ export default function Hero() {
     <header
       ref={rootRef}
       id="top"
+      data-shape-index="0"
       onPointerMove={handlePointer}
       className="hero-bg relative isolate overflow-hidden pt-[calc(var(--nav-h)+42px)] text-[#f6f3ec]"
     >
+      {/* Unicorn Studio WebGL atmospheric shader layer */}
+      <UnicornHeroField className="-z-20" />
+
+      {/* Three.js + React Three Fiber 3D precision voxel sculpture */}
+      <HeroPrecisionLoader className="-z-10 opacity-95" />
+
       <motion.div
         aria-hidden
         style={{ y: reduced ? 0 : gridY }}
@@ -101,21 +150,51 @@ export default function Hero() {
       />
       <div
         aria-hidden
-        className="blob-a pointer-events-none absolute -right-28 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-[#1f9d68] opacity-50 blur-[68px]"
+        className="blob-a pointer-events-none absolute -right-28 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-[#1f9d68] opacity-40 blur-[68px]"
       />
       <div
         aria-hidden
-        className="blob-b pointer-events-none absolute -bottom-36 left-[8%] -z-10 h-[380px] w-[380px] rounded-full bg-[#c99a2e] opacity-30 blur-[68px]"
+        className="blob-b pointer-events-none absolute -bottom-36 left-[8%] -z-10 h-[380px] w-[380px] rounded-full bg-[#c99a2e] opacity-25 blur-[68px]"
       />
 
       <div className="mx-auto max-w-[1280px] px-4 sm:px-7">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.06fr_0.94fr]">
           <div>
-            <div className="hero-fade inline-flex">
+            <div className="hero-fade inline-flex items-center gap-3">
               <Badge variant="teal" label={profile.badge} />
+              {/* Anime.js SVG blueprint trace */}
+              <svg
+                ref={blueprintRef}
+                width="68"
+                height="20"
+                viewBox="0 0 68 20"
+                fill="none"
+                aria-hidden
+                className="hidden sm:block"
+              >
+                <path
+                  className="hero-bp-path"
+                  d="M 2 10 L 18 10 L 24 4 L 36 16 L 44 10 L 66 10"
+                  stroke="#f2c14e"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle
+                  className="hero-bp-path"
+                  cx="63"
+                  cy="10"
+                  r="2.5"
+                  stroke="#7ee2b0"
+                  strokeWidth="1.5"
+                />
+              </svg>
             </div>
 
-            <h1 className="hero-headline my-5 font-display text-[clamp(40px,6.3vw,88px)] font-semibold leading-[0.96] tracking-[-0.028em] text-[#f6f3ec]">
+            <h1
+              data-skew
+              className="hero-headline my-5 font-display text-[clamp(40px,6.3vw,88px)] font-semibold leading-[0.96] tracking-[-0.028em] text-[#f6f3ec]"
+            >
               {profile.heroLines.map((line, i) => (
                 <span key={line} className="block overflow-hidden pb-[0.08em]">
                   <span
@@ -129,31 +208,51 @@ export default function Hero() {
               ))}
             </h1>
 
-            <p className="hero-fade mb-7 max-w-[540px] text-[16.5px] leading-relaxed text-[#f6f3ec]/85 sm:text-[18px]">
+            <p className="hero-fade mb-7 max-w-[540px] text-[16.5px] leading-relaxed text-[#f6f3ec]/88 sm:text-[18px]">
               {profile.heroLede}
             </p>
 
-            <div className="hero-fade flex flex-wrap gap-3">
+            <div className="hero-fade flex flex-wrap items-center gap-3">
               <Magnetic>
-                <Button
-                  href="#work"
-                  variant="primary"
-                  size="lg"
-                  label="Explore Selected Work"
-                />
+                <div data-cursor="explore">
+                  <Button
+                    href="#work"
+                    variant="primary"
+                    size="lg"
+                    label="Explore Selected Work"
+                  />
+                </div>
               </Magnetic>
               <Magnetic>
-                <Button
-                  href="#contact"
-                  variant="secondary"
-                  size="lg"
-                  label="Get in Touch"
-                />
+                <div data-cursor="open">
+                  <Button
+                    href="#contact"
+                    variant="secondary"
+                    size="lg"
+                    label="Get in Touch"
+                  />
+                </div>
               </Magnetic>
+            </div>
+
+            {/* Live Three.js formation controller */}
+            <div className="hero-fade mt-6 flex flex-wrap items-center gap-2">
+              <span className="mr-1 text-[12px] font-semibold text-[#f6f3ec]/70">
+                3D Core
+              </span>
+              {FORMATIONS.map((name, idx) => (
+                <Button
+                  key={name}
+                  size="sm"
+                  variant={formation === idx ? "primary" : "ghost"}
+                  label={name}
+                  onClick={() => selectFormation(idx)}
+                />
+              ))}
             </div>
           </div>
 
-          {/* Interactive floating Astryx ClickableCards */}
+          {/* Interactive floating Astryx ClickableCards over Three.js stage */}
           <motion.div
             style={{ y: reduced ? 0 : cardsY }}
             className="relative hidden h-[440px] lg:block"
@@ -172,13 +271,11 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Metrics strip */}
+        {/* Metrics strip powered by Anime.js counters */}
         <div className="hero-fade mt-12 grid grid-cols-2 gap-[1px] overflow-hidden rounded-[18px] border border-white/15 bg-white/15 sm:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} className="bg-[#092d21]/70 px-5 py-4 backdrop-blur-md">
-              <b className="block font-display text-[30px] font-semibold leading-none tabular-nums text-[#f6f3ec] sm:text-[36px]">
-                {s.value}
-              </b>
+            <div key={s.label} className="bg-[#092d21]/78 px-5 py-4 backdrop-blur-md">
+              <AnimeCounter value={s.value} />
               <span className="mt-1.5 block text-[12.5px] text-[#f6f3ec]/80">{s.label}</span>
             </div>
           ))}
@@ -187,7 +284,7 @@ export default function Hero() {
 
       {/* Infinite stack ticker */}
       <div
-        className="ticker-wrap ticker-mask mt-12 overflow-hidden border-t border-white/15 bg-black/15"
+        className="ticker-wrap ticker-mask mt-12 overflow-hidden border-t border-white/15 bg-black/20 backdrop-blur-sm"
         aria-label="Core engineering stack"
       >
         <div className="ticker-track">
@@ -225,6 +322,7 @@ function FloatingHeroCard({
 
   return (
     <motion.div
+      data-cursor="inspect"
       style={{
         position: "absolute",
         top: cfg.top,

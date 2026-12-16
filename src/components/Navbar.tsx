@@ -5,6 +5,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { StatusDot } from "@astryxdesign/core/StatusDot";
 import { profile } from "@/data/portfolio";
 import { useColorMode } from "@/components/AstryxShell";
+import RollText from "@/components/RollText";
 
 const NAV_LINKS = [
   { href: "#work", id: "work", label: "Work" },
@@ -58,6 +59,7 @@ export default function Navbar() {
           <a
             href="#top"
             aria-label="DJ — Dasari Jashwanth home"
+            data-cursor="explore"
             className="group flex items-center gap-2.5 whitespace-nowrap font-display text-[19px] font-semibold tracking-tight"
           >
             <svg
@@ -112,7 +114,8 @@ export default function Navbar() {
                 <li key={link.id}>
                   <a
                     href={link.href}
-                    className={`relative inline-flex items-center rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-opacity ${
+                    data-cursor="explore"
+                    className={`group relative inline-flex items-center rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-opacity ${
                       isActive ? "opacity-100" : "opacity-80 hover:opacity-100"
                     }`}
                   >
@@ -125,7 +128,7 @@ export default function Navbar() {
                         }`}
                       />
                     )}
-                    {link.label}
+                    <RollText text={link.label} />
                   </a>
                 </li>
               );

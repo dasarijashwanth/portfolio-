@@ -31,7 +31,11 @@ export default function SkillsAndPhilosophy() {
 
   return (
     <>
-      <section id="skills" className="mx-auto max-w-[1280px] px-4 pb-8 pt-20 sm:px-7 md:pt-24">
+      <section
+        id="skills"
+        data-shape-index="4"
+        className="mx-auto max-w-[1280px] px-4 pb-8 pt-20 sm:px-7 md:pt-24"
+      >
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -39,7 +43,10 @@ export default function SkillsAndPhilosophy() {
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         >
           <p className="text-[13px] font-semibold text-[var(--color-accent)]">Capabilities</p>
-          <h2 className="mt-2 font-display text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.02] tracking-[-0.022em]">
+          <h2
+            data-skew
+            className="mt-2 font-display text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.02] tracking-[-0.022em]"
+          >
             Engineering Stack
           </h2>
           <p className="mt-2.5 max-w-[600px] text-[var(--color-text-secondary)]">
@@ -109,7 +116,10 @@ export default function SkillsAndPhilosophy() {
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         >
           <p className="text-[13px] font-semibold text-[var(--color-accent)]">Philosophy</p>
-          <h2 className="mt-2 font-display text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.02] tracking-[-0.022em]">
+          <h2
+            data-skew
+            className="mt-2 font-display text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.02] tracking-[-0.022em]"
+          >
             How I Build
           </h2>
         </motion.div>

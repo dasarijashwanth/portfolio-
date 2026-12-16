@@ -64,7 +64,11 @@ export default function WorkShowcase() {
   }, [tab, query]);
 
   return (
-    <section id="work" className="mx-auto max-w-[1280px] px-4 pb-10 pt-20 sm:px-7 md:pt-24">
+    <section
+      id="work"
+      data-shape-index="1"
+      className="mx-auto max-w-[1280px] px-4 pb-10 pt-20 sm:px-7 md:pt-24"
+    >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -72,7 +76,10 @@ export default function WorkShowcase() {
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
         <p className="text-[13px] font-semibold text-[var(--color-accent)]">Selected work</p>
-        <h2 className="mt-2 font-display text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.02] tracking-[-0.022em]">
+        <h2
+          data-skew
+          className="mt-2 font-display text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.02] tracking-[-0.022em]"
+        >
           Systems Built &amp; Shipped
         </h2>
         <p className="mt-2.5 max-w-[600px] text-[var(--color-text-secondary)]">
@@ -333,6 +340,7 @@ function TiltProjectCard({
     <motion.div
       ref={ref}
       layout
+      data-cursor="inspect"
       initial={{ opacity: 0, y: 20, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.96 }}
@@ -344,7 +352,7 @@ function TiltProjectCard({
       }}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className="relative flex h-full flex-col"
+      className="relative flex h-full flex-col rounded-2xl"
     >
       <div
         aria-hidden
