@@ -6,9 +6,7 @@ import { ClickableCard } from "@astryxdesign/core/ClickableCard";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { useToast } from "@astryxdesign/core/Toast";
-import { motion } from "framer-motion";
 import { profile, socialLinks, type SocialLink } from "@/data/portfolio";
-import Magnetic from "@/components/Magnetic";
 
 function SocialIcon({ id }: { id: SocialLink["id"] }) {
   if (id === "linkedin") {
@@ -86,23 +84,15 @@ export default function ContactSection() {
   return (
     <>
       <section id="contact" className="mx-auto max-w-[1280px] px-4 pb-8 pt-20 sm:px-7 md:pt-24">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <p className="text-[13px] font-semibold text-[var(--color-accent)]">Get in touch</p>
-          <h2
-            data-skew
-            className="mt-2 font-display text-[clamp(32px,4.2vw,52px)] font-semibold leading-[1.02] tracking-[-0.022em]"
-          >
+        <div>
+          <p className="text-[13px] font-semibold text-[#2563eb]">Get in touch</p>
+          <h2 className="mt-2 font-display text-[clamp(30px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.025em]">
             Let&apos;s Build Something Useful
           </h2>
           <p className="mt-2.5 max-w-[600px] text-[var(--color-text-secondary)]">
             Connect directly by email, phone, or any of the profiles below.
           </p>
-        </motion.div>
+        </div>
 
         {/* Direct Email & Phone */}
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -112,7 +102,7 @@ export default function ContactSection() {
                 href={`mailto:${profile.email}`}
                 className="flex min-w-0 flex-1 items-center gap-3.5"
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-[var(--color-accent-muted)] text-[var(--color-accent)]">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-[#2563eb]/10 text-[#2563eb]">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="3" y="5" width="18" height="14" rx="2" />
                     <path d="M3 7l9 6 9-6" />
@@ -125,14 +115,12 @@ export default function ContactSection() {
                   <span className="block break-all text-[15px] font-semibold">{profile.email}</span>
                 </span>
               </a>
-              <div data-cursor="copy">
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  label="Copy"
-                  onClick={() => copyText(profile.email, "Email copied")}
-                />
-              </div>
+              <Button
+                size="sm"
+                variant="secondary"
+                label="Copy"
+                onClick={() => copyText(profile.email, "Email copied")}
+              />
             </div>
           </Card>
 
@@ -142,7 +130,7 @@ export default function ContactSection() {
                 href={`tel:${profile.phone.replace(/\s+/g, "")}`}
                 className="flex min-w-0 flex-1 items-center gap-3.5"
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-[var(--color-accent-muted)] text-[var(--color-accent)]">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-[#2563eb]/10 text-[#2563eb]">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
@@ -154,14 +142,12 @@ export default function ContactSection() {
                   <span className="block text-[15px] font-semibold">{profile.phone}</span>
                 </span>
               </a>
-              <div data-cursor="copy">
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  label="Copy"
-                  onClick={() => copyText(profile.phone, "Phone copied")}
-                />
-              </div>
+              <Button
+                size="sm"
+                variant="secondary"
+                label="Copy"
+                onClick={() => copyText(profile.phone, "Phone copied")}
+              />
             </div>
           </Card>
         </div>
@@ -169,7 +155,7 @@ export default function ContactSection() {
         {/* All 5 requested profile links (skipping Portfolio) */}
         <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
           {socialLinks.map((item) => (
-            <motion.div key={item.id} whileHover={{ y: -2 }} data-cursor="open">
+            <div key={item.id} className="transition-transform duration-150 hover:-translate-y-0.5">
               <ClickableCard
                 label={`Open ${item.label}`}
                 href={item.url}
@@ -179,7 +165,7 @@ export default function ContactSection() {
                 width="100%"
               >
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--color-accent-muted)] text-[var(--color-accent)]">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#2563eb]/10 text-[#2563eb]">
                     <SocialIcon id={item.id} />
                   </span>
                   <span className="min-w-0">
@@ -190,7 +176,7 @@ export default function ContactSection() {
                   </span>
                 </div>
               </ClickableCard>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -238,9 +224,7 @@ export default function ContactSection() {
                 width="100%"
               />
               <div className="flex flex-wrap gap-3 pt-1">
-                <Magnetic>
-                  <Button type="submit" variant="primary" size="md" label="Open Email Draft" />
-                </Magnetic>
+                <Button type="submit" variant="primary" size="md" label="Open Email Draft" />
                 <Button
                   type="button"
                   variant="secondary"
@@ -254,11 +238,11 @@ export default function ContactSection() {
         </div>
       </section>
 
-      <footer className="mt-20 bg-[#0b3d2c] py-12 text-[14px] text-[#f6f3ec]/80">
+      <footer className="mt-20 border-t border-white/10 bg-[#0b1120] py-12 text-[14px] text-[#cbd5e1]">
         <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-8 px-4 sm:flex-row sm:flex-wrap sm:px-7">
           <div>
-            <b className="mb-1.5 block font-display text-[20px] font-semibold text-[#f6f3ec]">
-              <span className="mr-1.5 font-sans font-extrabold text-[#f2c14e]">
+            <b className="mb-1.5 block font-display text-[20px] font-bold text-[#f8fafc]">
+              <span className="mr-1.5 font-bold text-[#60a5fa]">
                 {profile.brand}
               </span>
               {profile.name}
@@ -266,24 +250,26 @@ export default function ContactSection() {
             AI Engineer &amp; Full-Stack Builder · StylecraftUS &amp; DJ FinVault.
           </div>
 
-          <div>
-            <b className="mb-1.5 block font-display text-[18px] font-semibold text-[#f6f3ec]">
+          <div className="flex flex-col items-start gap-1">
+            <b className="mb-1 block font-display text-[17px] font-bold text-[#f8fafc]">
               Direct
             </b>
-            <a href={`mailto:${profile.email}`} className="text-[#f2c14e] underline-offset-4 hover:underline">
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex min-h-[26px] items-center text-[#93c5fd] underline-offset-4 hover:underline"
+            >
               {profile.email}
             </a>
-            <br />
             <a
               href={`tel:${profile.phone.replace(/\s+/g, "")}`}
-              className="text-[#f2c14e] underline-offset-4 hover:underline"
+              className="inline-flex min-h-[26px] items-center text-[#93c5fd] underline-offset-4 hover:underline"
             >
               {profile.phone}
             </a>
           </div>
 
           <div>
-            <b className="mb-1.5 block font-display text-[18px] font-semibold text-[#f6f3ec]">
+            <b className="mb-1.5 block font-display text-[17px] font-bold text-[#f8fafc]">
               Profiles
             </b>
             <div className="flex flex-wrap gap-x-3 gap-y-1">
@@ -293,13 +279,13 @@ export default function ContactSection() {
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#f2c14e] underline-offset-4 hover:underline"
+                  className="text-[#93c5fd] underline-offset-4 hover:underline"
                 >
                   {s.label}
                 </a>
               ))}
             </div>
-            <div className="mt-2 text-[#f6f3ec]/70">
+            <div className="mt-2 text-[#94a3b8]">
               © {new Date().getFullYear()} {profile.name}
             </div>
           </div>
