@@ -44,3 +44,12 @@ Push to `main` on GitHub (`https://github.com/dasarijashwanth/portfolio-`). Verc
 
 - Motion is kept calm and readable: a neutral slate/cobalt palette with Space Grotesk headings and Plus Jakarta Sans body text.
 - Run `npm run lint` and `npm run build` before pushing; both should pass clean.
+
+## Author
+
+- GitHub: https://github.com/dasarijashwanth
+- LinkedIn: https://www.linkedin.com/in/jashwanthdasari2001/
+- GDG on Campus FAU: https://gdg.community.dev/gdg-on-campus-florida-atlantic-university-boca-raton-united-states/
+
+
+
