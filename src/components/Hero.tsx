@@ -63,7 +63,7 @@ export default function Hero() {
               ))}
             </h1>
 
-            <p className="mb-8 max-w-[540px] text-[16.5px] leading-relaxed text-[#cbd5e1] sm:text-[18px]">
+            <p className="mb-8 max-w-[540px] font-sans text-[16.5px] leading-relaxed text-[#cbd5e1] sm:text-[18px]">
               {profile.heroLede}
             </p>
 

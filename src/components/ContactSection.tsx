@@ -256,12 +256,14 @@ export default function ContactSection() {
             </b>
             <a
               href={`mailto:${profile.email}`}
+              aria-label={`Send email to ${profile.email}`}
               className="inline-flex min-h-[26px] items-center text-[#93c5fd] underline-offset-4 hover:underline"
             >
               {profile.email}
             </a>
             <a
               href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+              aria-label={`Call ${profile.phone}`}
               className="inline-flex min-h-[26px] items-center text-[#93c5fd] underline-offset-4 hover:underline"
             >
               {profile.phone}
@@ -279,6 +281,7 @@ export default function ContactSection() {
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`${s.label} — ${s.handle}`}
                   className="text-[#93c5fd] underline-offset-4 hover:underline"
                 >
                   {s.label}

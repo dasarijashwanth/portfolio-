@@ -165,7 +165,7 @@ export default function Navbar() {
               href={link.href}
               className={`flex min-h-[46px] flex-1 flex-col items-center justify-center rounded-xl px-1 text-[11px] font-semibold transition-colors ${
                 isActive
-                  ? "bg-[var(--color-accent-muted)] text-[#2563eb]"
+                  ? "bg-[#1e3a8a] text-white"
                   : "text-[var(--color-text-secondary)]"
               }`}
             >

@@ -19,6 +19,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-murex-zeta-76.vercel.app"),
   title: "Dasari Jashwanth — AI Engineer & Full-Stack Builder",
   description:
     "Portfolio of Dasari Jashwanth (DJ): AI Engineer at StylecraftUS building executive dashboards, competitive intelligence, PWAs, and DJ FinVault.",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${plusJakarta.variable}`}>
+    <html lang="en" data-theme="light" className={`${spaceGrotesk.variable} ${plusJakarta.variable}`}>
       <body className="pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-0">
         <AstryxShell>{children}</AstryxShell>
       </body>

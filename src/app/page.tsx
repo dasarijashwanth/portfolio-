@@ -1,9 +1,11 @@
+import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
-import WorkShowcase from "@/components/WorkShowcase";
-import SystemsSpotlight from "@/components/SystemsSpotlight";
-import ExperienceSection from "@/components/ExperienceSection";
-import SkillsAndPhilosophy from "@/components/SkillsAndPhilosophy";
-import ContactSection from "@/components/ContactSection";
+
+const WorkShowcase = dynamic(() => import("@/components/WorkShowcase"));
+const SystemsSpotlight = dynamic(() => import("@/components/SystemsSpotlight"));
+const ExperienceSection = dynamic(() => import("@/components/ExperienceSection"));
+const SkillsAndPhilosophy = dynamic(() => import("@/components/SkillsAndPhilosophy"));
+const ContactSection = dynamic(() => import("@/components/ContactSection"));
 
 export default function Page() {
   return (

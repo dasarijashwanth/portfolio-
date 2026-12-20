@@ -7,6 +7,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer astryx-theme {
+  html body [data-astryx-theme="neutral"],
+  [data-astryx-theme="neutral"][data-theme] {
+    --font-family-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    --font-family-heading: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    --color-accent: light-dark(#2563eb, #60a5fa);
+  }
+}
+
 :root {
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --nav-h: 68px;
@@ -26,7 +35,7 @@ html {
 }
 
 body {
-  font-family: var(--font-body), var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   background-color: var(--color-background-body, #f8fafc);
   color: var(--color-text-primary, #0f172a);
   overflow-x: clip;
@@ -34,7 +43,7 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-display), var(--font-family-heading), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Architectural obsidian navy & cobalt editorial surfaces */

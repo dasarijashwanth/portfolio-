@@ -1,14 +1,18 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
 import { ClickableCard } from "@astryxdesign/core/ClickableCard";
-import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Tab, TabList } from "@astryxdesign/core/TabList";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { projects, type ProjectItem } from "@/data/portfolio";
 import ProjectArtwork from "@/components/ProjectArtwork";
+
+const ProjectDialog = dynamic(() => import("@/components/ProjectDialog"), {
+  ssr: false,
+});
 
 const TABS = [
   { id: "all", label: "All" },
@@ -288,83 +292,9 @@ export default function WorkShowcase() {
         </div>
       )}
 
-      {/* Astryx accessible Dialog Case Study */}
-      <Dialog
-        isOpen={Boolean(selected)}
-        onOpenChange={(open) => {
-          if (!open) setSelected(null);
-        }}
-        width={720}
-        maxHeight="85dvh"
-        purpose="info"
-      >
-        {selected && (
-          <div>
-            <DialogHeader
-              title={selected.name}
-              subtitle={`${selected.categoryLabel} · ${selected.year} · ${selected.status}`}
-              onOpenChange={(open) => {
-                if (!open) setSelected(null);
-              }}
-              hasDivider
-            />
-            <div className="mt-4 grid gap-4">
-              <p className="text-[15.5px] text-[var(--color-text-secondary)]">
-                {selected.summary}
-              </p>
-
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                {selected.metrics.map((m) => (
-                  <Card key={m.k} variant="muted" padding={3}>
-                    <span className="block text-[12px] text-[var(--color-text-secondary)]">
-                      {m.k}
-                    </span>
-                    <b className="text-[15.5px] font-semibold">{m.v}</b>
-                  </Card>
-                ))}
-              </div>
-
-              <div>
-                <b className="mb-2 block text-[15px]">Architecture &amp; Outcomes</b>
-                <ul className="list-disc space-y-1.5 pl-5 text-[14.5px] text-[var(--color-text-secondary)]">
-                  {selected.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5">
-                {selected.stack.map((s) => (
-                  <Badge key={s} variant="neutral" label={s} />
-                ))}
-              </div>
-
-              {(selected.liveUrl || selected.repoUrl) && (
-                <div className="flex flex-wrap gap-2.5 pt-2">
-                  {selected.liveUrl && (
-                    <Button
-                      variant="primary"
-                      label="Open Live App"
-                      href={selected.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    />
-                  )}
-                  {selected.repoUrl && (
-                    <Button
-                      variant="secondary"
-                      label="View on GitHub"
-                      href={selected.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    />
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-      </Dialog>
+      {selected && (
+        <ProjectDialog project={selected} onClose={() => setSelected(null)} />
+      )}
     </section>
   );
 }
