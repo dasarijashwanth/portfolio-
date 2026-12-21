@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { Badge } from "@astryxdesign/core/Badge";
+import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
-import { experience } from "@/data/portfolio";
+import { education, experience, publications } from "@/data/portfolio";
 import { useProFinish } from "@/lib/finishContext";
 
 export default function ExperienceSection() {
@@ -91,7 +92,7 @@ export default function ExperienceSection() {
 
         {experience.map((item) => (
           <div
-            key={item.role}
+            key={`${item.role}-${item.org}`}
             className="exp-entry relative grid grid-cols-1 gap-2 md:grid-cols-[190px_1fr] md:gap-8"
           >
             <span
@@ -101,7 +102,7 @@ export default function ExperienceSection() {
             />
 
             <div className="md:pr-6">
-              <b className="block font-display text-[22px] font-bold leading-tight">{item.period}</b>
+              <b className="block font-display text-[20px] font-bold leading-tight">{item.period}</b>
               <span className="text-[13px] font-semibold" style={{ color: tokens.accent }}>
                 {item.type}
               </span>
@@ -123,6 +124,79 @@ export default function ExperienceSection() {
             </Card>
           </div>
         ))}
+      </div>
+
+      {/* Genuine Education Record */}
+      <div id="education" className="mt-16">
+        <p className="text-[13px] font-semibold tracking-wide" style={{ color: tokens.accent }}>
+          Education
+        </p>
+        <h3 className="apple-metallic-text mt-1.5 font-display text-[clamp(26px,3.6vw,40px)] font-bold leading-[1.06] tracking-[-0.025em]">
+          Academic Foundation.
+        </h3>
+
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {education.map((edu) => (
+            <Card key={`${edu.degree}-${edu.institution}`} padding={5} elevation="low" height="100%">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[12.5px] font-semibold text-[var(--color-text-secondary)]">
+                  {edu.period}
+                </span>
+                <Badge variant="info" label={edu.score} />
+              </div>
+              <h4 className="mt-2 font-display text-[18px] font-bold leading-snug">{edu.degree}</h4>
+              <p className="mt-0.5 text-[14px] font-semibold" style={{ color: tokens.textAccent }}>
+                {edu.institution}
+              </p>
+              <p className="mt-2.5 text-[14px] leading-relaxed text-[var(--color-text-secondary)]">
+                {edu.focus}
+              </p>
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      {/* Peer-Reviewed Publications */}
+      <div id="publications" className="mt-16">
+        <p className="text-[13px] font-semibold tracking-wide" style={{ color: tokens.accent }}>
+          Publications
+        </p>
+        <h3 className="apple-metallic-text mt-1.5 font-display text-[clamp(26px,3.6vw,40px)] font-bold leading-[1.06] tracking-[-0.025em]">
+          Research &amp; Papers.
+        </h3>
+
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {publications.map((pub) => (
+            <Card key={pub.title} padding={6} elevation="low" height="100%">
+              <div className="flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[12.5px] font-semibold" style={{ color: tokens.textAccent }}>
+                    {pub.date}
+                  </span>
+                  <Badge variant="neutral" label="Published" />
+                </div>
+                <h4 className="font-display text-[18px] font-bold leading-snug">{pub.title}</h4>
+                <p className="text-[13.5px] font-medium text-[var(--color-text-secondary)]">
+                  {pub.venue}
+                </p>
+                <p className="text-[14.5px] leading-relaxed text-[var(--color-text-secondary)]">
+                  {pub.summary}
+                </p>
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] pt-3">
+                  <span className="text-[12px] text-[var(--color-text-secondary)]">{pub.metrics}</span>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    label="Read Paper (DOI)"
+                    href={pub.doiUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
       </div>
     </section>
   );

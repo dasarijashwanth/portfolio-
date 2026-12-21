@@ -164,6 +164,14 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button href="#work" variant="primary" size="lg" label="Explore Selected Work" />
+            <Button
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="secondary"
+              size="lg"
+              label="Download CV"
+            />
             <Button href="#contact" variant="secondary" size="lg" label="Get in Touch" />
           </div>
 

@@ -17,10 +17,16 @@ const ProjectDialog = dynamic(() => import("@/components/ProjectDialog"), {
 
 const TABS = [
   { id: "all", label: "All" },
-  { id: "ai", label: "AI & Intel" },
+  { id: "ai", label: "AI & ML" },
   { id: "fullstack", label: "Full-Stack" },
   { id: "mobile", label: "Mobile & PWA" },
 ] as const;
+
+const statusVariant = (status: ProjectItem["status"]) => {
+  if (status === "Active") return "warning";
+  if (status === "Research" || status === "Completed") return "neutral";
+  return "info";
+};
 
 const initials = (n: string) =>
   n
@@ -116,7 +122,7 @@ export default function WorkShowcase() {
           Built at Pro Scale.
         </h2>
         <p className="mt-3 max-w-[600px] text-[var(--color-text-secondary)]">
-          Internal AI platforms, executive telemetry dashboards, field PWAs, and consumer fintech apps—engineered for daily production use.
+          Internal AI platforms, ML models, computer vision research, field PWAs, and consumer fintech systems.
         </p>
       </div>
 
@@ -191,7 +197,7 @@ export default function WorkShowcase() {
                       </td>
                       <td className="px-4 py-3.5 text-[var(--color-text-secondary)]">{p.categoryLabel}</td>
                       <td className="px-4 py-3.5">
-                        <Badge variant={p.status === "Active" ? "warning" : "info"} label={p.status} />
+                        <Badge variant={statusVariant(p.status)} label={p.status} />
                       </td>
                       <td className="px-4 py-3.5">
                         <div className="flex flex-wrap gap-1.5">
@@ -227,12 +233,12 @@ export default function WorkShowcase() {
       ) : (
         <div className="pro-work-grid mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((p, idx) => {
-            const isHeroFeature = tab === "all" && !query && idx < 2;
+            const isHeroFeature = tab === "all" && !query && (idx === 0 || idx === filtered.length - 1);
             return (
               <div
                 key={p.id}
                 className={`pro-work-card flex h-full flex-col transition-transform duration-200 hover:-translate-y-1 ${
-                  isHeroFeature && idx === 0 ? "lg:col-span-2" : ""
+                  isHeroFeature ? "lg:col-span-2" : ""
                 }`}
               >
                 <ClickableCard
@@ -248,7 +254,7 @@ export default function WorkShowcase() {
                       <span className="text-[12px] font-semibold text-[var(--color-text-secondary)]">
                         {p.categoryLabel} · {p.year}
                       </span>
-                      <Badge variant={p.status === "Active" ? "warning" : "info"} label={p.status} />
+                      <Badge variant={statusVariant(p.status)} label={p.status} />
                     </div>
 
                     <div className="h-[106px] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-background-body)] px-3 py-2 text-[var(--color-text-primary)]">
@@ -275,7 +281,7 @@ export default function WorkShowcase() {
                     </p>
 
                     <div className="flex flex-wrap gap-1.5">
-                      {p.stack.slice(0, isHeroFeature && idx === 0 ? 6 : 4).map((s) => (
+                      {p.stack.slice(0, isHeroFeature ? 6 : 4).map((s) => (
                         <Badge key={s} variant="neutral" label={s} />
                       ))}
                     </div>
