@@ -55,36 +55,31 @@ export const profile = {
   name: "Dasari Jashwanth",
   shortName: "Jashu",
   role: "AI Engineer & Data Scientist",
-  badge: "AI Systems · StylecraftUS · M.S. FAU",
+  badge: "AI Engineer at StylecraftUS",
   heroLines: ["Intelligence.", "Engineered Pro.", "Built to ship."],
   heroLede:
     "AI Engineer & Data Science M.S. (FAU) building internal AI platforms, executive telemetry dashboards, ML models, and automated workflows that replace manual work.",
   location: "Boca Raton / Delray Beach, FL · United States",
   email: "jashwanthdasari143@gmail.com",
-  phone: "+91 9063998345",
   resumeUrl: "https://dasarijashwanth.github.io/Portfolio-Website-1/files/JashuResume.pdf",
   availability: "Open to Full-Time Data Science & AI Engineering Roles",
   aboutQuote:
-    "I turn complex datasets and manual weekly processes into automated ML pipelines and crisp interfaces leadership can read in seconds.",
+    "Automate the manual work. Put real data on top.",
   aboutSummary: [
-    "I recently graduated with an M.S. in Data Science and Analytics (GPA 3.88) from Florida Atlantic University and serve as an AI Engineer at StylecraftUS—building internal systems used daily across product, marketing, sales, finance, and operations.",
-    "My work spans Python, SQL, R, TensorFlow, Power BI, Tableau, Next.js, and grounded Claude/MCP agents, alongside two published engineering papers, developer mentorship as Founder & Organizer of GDG on Campus FAU, and full-stack builds like DJ FinVault."
+    "AI Engineer at StylecraftUS and M.S. Data Science grad (FAU, 3.88 GPA). I replace weekly spreadsheet work with grounded AI tools, ML models, and fast dashboards."
   ],
   focusAreas: [
     {
-      title: "AI Systems, ML & Computer Vision",
-      detail:
-        "Grounded LLM/MCP pipelines (Claude API, Rainforest & Search APIs), predictive ML modeling, and TensorFlow/OpenCV vision systems."
+      title: "AI & ML Systems",
+      detail: "Claude API, MCP agents, TensorFlow & OpenCV."
     },
     {
-      title: "Full-Stack Web, BI & Offline PWAs",
-      detail:
-        "Executive telemetry dashboards, SQL analytics, Power BI/Tableau reporting, encrypted Redis storage, and mobile-first PWAs."
+      title: "Full-Stack & Analytics",
+      detail: "Next.js, SQL, Power BI, Tableau & offline PWAs."
     },
     {
-      title: "End-to-End Workflow Automation",
-      detail:
-        "Scheduled Apps Script, n8n, and Apify pipelines eliminating hours of weekly reporting, retail scraping, and QMS document routing."
+      title: "Workflow Automation",
+      detail: "Apps Script, n8n & Apify pipelines."
     }
   ]
 };

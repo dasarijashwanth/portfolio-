@@ -62,6 +62,8 @@ export default function ContactSection() {
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const [statusMsg, setStatusMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const copyText = async (value: string, label: string) => {
     try {
@@ -72,16 +74,52 @@ export default function ContactSection() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const sub = encodeURIComponent(`[Portfolio] ${subject}`);
-    const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-    window.location.href = `mailto:${profile.email}?subject=${sub}&body=${body}`;
-  };
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setStatusMsg({ ok: false, text: "Please fill in your name, email, and message." });
+      return;
+    }
 
-  const handleCopyMessage = async () => {
-    const txt = `To: ${profile.email}\nFrom: ${name} <${email}>\nSubject: ${subject}\n\n${message}`;
-    await copyText(txt, "Inquiry copied to clipboard");
+    setSending(true);
+    setStatusMsg(null);
+
+    try {
+      const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service_id: "service_nmqgw5a",
+          template_id: "template_1vykt3k",
+          user_id: "o0KiwX8aSnZJxx_6S",
+          template_params: {
+            user_name: name.trim(),
+            user_email: email.trim(),
+            subject: subject.trim() || "Portfolio Inquiry",
+            message: message.trim(),
+          },
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error(`Status ${res.status}`);
+      }
+
+      setName("");
+      setEmail("");
+      setSubject("");
+      setMessage("");
+      setStatusMsg({ ok: true, text: "Message sent! Thanks for reaching out — I'll reply soon." });
+      showToast({ body: "Message sent!", type: "info", uniqueID: "contact-sent" });
+    } catch {
+      setStatusMsg({
+        ok: false,
+        text: `Could not send automatically. Please email ${profile.email} directly.`,
+      });
+      showToast({ body: "Message failed to send — try direct email", type: "info", uniqueID: "contact-err" });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -95,11 +133,11 @@ export default function ContactSection() {
             Let&apos;s Build What&apos;s Next.
           </h2>
           <p className="mt-3 max-w-[600px] text-[var(--color-text-secondary)]">
-            Reach out directly by email, phone, or any of the profiles below.
+            Reach out directly by email, send a message below, or connect on any profile.
           </p>
         </div>
 
-        {/* Direct Email & Phone */}
+        {/* Direct Email & Location */}
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           <Card padding={5} elevation="low">
             <div className="flex items-center justify-between gap-3">
@@ -134,30 +172,30 @@ export default function ContactSection() {
 
           <Card padding={5} elevation="low">
             <div className="flex items-center justify-between gap-3">
-              <a
-                href={`tel:${profile.phone.replace(/\s+/g, "")}`}
-                className="flex min-w-0 flex-1 items-center gap-3.5"
-              >
+              <div className="flex min-w-0 flex-1 items-center gap-3.5">
                 <span
                   className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] border border-white/15 text-[#f5f5f7]"
                   style={{ backgroundColor: tokens.swatch }}
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
                   </svg>
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[12.5px] font-semibold text-[var(--color-text-secondary)]">
-                    Phone
+                    Based In
                   </span>
-                  <span className="block text-[15px] font-semibold">{profile.phone}</span>
+                  <span className="block truncate text-[15px] font-semibold">{profile.location}</span>
                 </span>
-              </a>
+              </div>
               <Button
                 size="sm"
                 variant="secondary"
-                label="Copy"
-                onClick={() => copyText(profile.phone, "Phone copied")}
+                label="Resume"
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
               />
             </div>
           </Card>
@@ -237,15 +275,24 @@ export default function ContactSection() {
                 placeholder="Tell me what you're building or hiring for…"
                 width="100%"
               />
-              <div className="flex flex-wrap gap-3 pt-1">
-                <Button type="submit" variant="primary" size="md" label="Open Email Draft" />
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Button
-                  type="button"
-                  variant="secondary"
+                  type="submit"
+                  variant="primary"
                   size="md"
-                  label="Copy Formatted Message"
-                  onClick={handleCopyMessage}
+                  isDisabled={sending}
+                  label={sending ? "Sending…" : "Send Message"}
                 />
+                {statusMsg && (
+                  <p
+                    role="status"
+                    className={`text-[13.5px] font-medium ${
+                      statusMsg.ok ? "text-emerald-400" : "text-rose-400"
+                    }`}
+                  >
+                    {statusMsg.text}
+                  </p>
+                )}
               </div>
             </form>
           </Card>
@@ -279,14 +326,7 @@ export default function ContactSection() {
             >
               {profile.email}
             </a>
-            <a
-              href={`tel:${profile.phone.replace(/\s+/g, "")}`}
-              aria-label={`Call ${profile.phone}`}
-              className="inline-flex min-h-[26px] items-center underline-offset-4 hover:underline"
-              style={{ color: tokens.textAccent }}
-            >
-              {profile.phone}
-            </a>
+            <span className="text-[13px] text-[#a1a1a6]">{profile.location}</span>
           </div>
 
           <div>

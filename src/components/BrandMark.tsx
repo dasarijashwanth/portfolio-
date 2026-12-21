@@ -13,13 +13,7 @@ export default function BrandMark({
       aria-hidden
       className="shrink-0"
     >
-      <defs>
-        <linearGradient id="djBezel" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#2A2A32" />
-          <stop offset="100%" stopColor="#09090C" />
-        </linearGradient>
-      </defs>
-      <rect width="40" height="40" rx="11" fill="url(#djBezel)" />
+      <rect width="40" height="40" rx="11" fill="#141418" />
       <rect
         x="1"
         y="1"

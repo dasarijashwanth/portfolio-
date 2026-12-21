@@ -86,7 +86,7 @@ export default function ExperienceSection() {
         >
           <div
             className="exp-rail-fill h-full w-full origin-top"
-            style={{ background: `linear-gradient(180deg, ${tokens.accent} 0%, #f5f5f7 100%)` }}
+            style={{ backgroundColor: tokens.accent }}
           />
         </div>
 

@@ -14,7 +14,6 @@ export default function Hero() {
   const headlineRef = useRef<HTMLDivElement>(null);
   const plateauRef = useRef<HTMLDivElement>(null);
   const irisRef = useRef<SVGGElement>(null);
-  const sheenRef = useRef<HTMLDivElement>(null);
 
   const { finish, setFinish, tokens } = useProFinish();
   const { mode } = useColorMode();
@@ -78,23 +77,6 @@ export default function Hero() {
             },
           });
         }
-
-        if (sheenRef.current) {
-          gsap.fromTo(
-            sheenRef.current,
-            { xPercent: -45 },
-            {
-              xPercent: 45,
-              ease: "none",
-              scrollTrigger: {
-                trigger: rootRef.current,
-                start: "top top",
-                end: "bottom top",
-                scrub: true,
-              },
-            }
-          );
-        }
       }, rootRef);
 
       revert = () => ctx.revert();
@@ -121,16 +103,6 @@ export default function Hero() {
         color: isLight ? "#1d1d1f" : "#f5f5f7",
       }}
     >
-      {/* Dynamic Apple Finish Ambient Glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[560px] w-[960px] -translate-x-1/2 rounded-full blur-[120px] transition-colors duration-500"
-        style={{
-          background: `radial-gradient(circle, ${tokens.glow} 0%, transparent 68%)`,
-          opacity: isLight ? 0.35 : 0.78,
-        }}
-      />
-
       <div className="mx-auto max-w-[1160px] px-4 text-center sm:px-7">
         <div ref={headlineRef}>
           <div className="inline-flex justify-center">
@@ -227,17 +199,9 @@ export default function Hero() {
         <div
           ref={plateauRef}
           className={`apple-plateau relative mt-14 overflow-hidden rounded-[28px] border p-6 text-left sm:p-8 ${
-            isLight ? "border-black/10 bg-white/85" : "border-white/12 bg-[#0d0d11]"
+            isLight ? "border-black/10 bg-white" : "border-white/12 bg-[#0d0d11]"
           }`}
         >
-          {/* Specular scrubbed light bar */}
-          <div
-            ref={sheenRef}
-            aria-hidden
-            className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[420px] -translate-x-1/2 rounded-full blur-[70px]"
-            style={{ background: tokens.glow, opacity: isLight ? 0.28 : 0.6 }}
-          />
-
           <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-[260px_1fr]">
             {/* Scrubbed Variable Aperture Optical Emblem */}
             <div className="flex flex-col items-center justify-center rounded-2xl border border-current/10 p-6 text-center"
