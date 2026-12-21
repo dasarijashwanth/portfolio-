@@ -7,11 +7,13 @@ import { TextArea } from "@astryxdesign/core/TextArea";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { useToast } from "@astryxdesign/core/Toast";
 import { profile, socialLinks, type SocialLink } from "@/data/portfolio";
+import { useProFinish } from "@/lib/finishContext";
+import BrandMark from "@/components/BrandMark";
 
 function SocialIcon({ id }: { id: SocialLink["id"] }) {
   if (id === "linkedin") {
     return (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
         <rect x="2" y="9" width="4" height="12" />
         <circle cx="4" cy="4" r="2" />
@@ -20,14 +22,14 @@ function SocialIcon({ id }: { id: SocialLink["id"] }) {
   }
   if (id === "github") {
     return (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
       </svg>
     );
   }
   if (id === "profile") {
     return (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="4" width="18" height="16" rx="3" />
         <circle cx="9" cy="11" r="2.2" />
         <path d="M5.5 17c.6-1.8 2-2.6 3.5-2.6s2.9.8 3.5 2.6" />
@@ -37,7 +39,7 @@ function SocialIcon({ id }: { id: SocialLink["id"] }) {
   }
   if (id === "gdg") {
     return (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M8 9l-5 3 5 3" />
         <path d="M16 9l5 3-5 3" />
         <path d="M13.5 6l-3 12" />
@@ -45,7 +47,7 @@ function SocialIcon({ id }: { id: SocialLink["id"] }) {
     );
   }
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
@@ -55,6 +57,7 @@ function SocialIcon({ id }: { id: SocialLink["id"] }) {
 
 export default function ContactSection() {
   const showToast = useToast();
+  const { tokens } = useProFinish();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
@@ -83,14 +86,16 @@ export default function ContactSection() {
 
   return (
     <>
-      <section id="contact" className="mx-auto max-w-[1280px] px-4 pb-8 pt-20 sm:px-7 md:pt-24">
+      <section id="contact" className="mx-auto max-w-[1160px] px-4 pb-8 pt-20 sm:px-7 md:pt-24">
         <div>
-          <p className="text-[13px] font-semibold text-[#2563eb]">Get in touch</p>
-          <h2 className="mt-2 font-display text-[clamp(30px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.025em]">
-            Let&apos;s Build Something Useful
+          <p className="text-[13px] font-semibold tracking-wide" style={{ color: tokens.accent }}>
+            Connect
+          </p>
+          <h2 className="apple-metallic-text mt-2 font-display text-[clamp(32px,4.6vw,56px)] font-bold leading-[1.03] tracking-[-0.03em]">
+            Let&apos;s Build What&apos;s Next.
           </h2>
-          <p className="mt-2.5 max-w-[600px] text-[var(--color-text-secondary)]">
-            Connect directly by email, phone, or any of the profiles below.
+          <p className="mt-3 max-w-[600px] text-[var(--color-text-secondary)]">
+            Reach out directly by email, phone, or any of the profiles below.
           </p>
         </div>
 
@@ -102,8 +107,11 @@ export default function ContactSection() {
                 href={`mailto:${profile.email}`}
                 className="flex min-w-0 flex-1 items-center gap-3.5"
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-[#2563eb]/10 text-[#2563eb]">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <span
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] border border-white/15 text-[#f5f5f7]"
+                  style={{ backgroundColor: tokens.swatch }}
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
                     <rect x="3" y="5" width="18" height="14" rx="2" />
                     <path d="M3 7l9 6 9-6" />
                   </svg>
@@ -130,8 +138,11 @@ export default function ContactSection() {
                 href={`tel:${profile.phone.replace(/\s+/g, "")}`}
                 className="flex min-w-0 flex-1 items-center gap-3.5"
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-[#2563eb]/10 text-[#2563eb]">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <span
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] border border-white/15 text-[#f5f5f7]"
+                  style={{ backgroundColor: tokens.swatch }}
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                 </span>
@@ -165,7 +176,10 @@ export default function ContactSection() {
                 width="100%"
               >
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#2563eb]/10 text-[#2563eb]">
+                  <span
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/15 text-[#f5f5f7]"
+                    style={{ backgroundColor: tokens.swatch }}
+                  >
                     <SocialIcon id={item.id} />
                   </span>
                   <span className="min-w-0">
@@ -183,7 +197,7 @@ export default function ContactSection() {
         {/* Astryx Inquiry composer */}
         <div className="mt-6">
           <Card padding={6} elevation="low">
-            <h3 className="mb-4 text-[19px] font-semibold">Quick Inquiry</h3>
+            <h3 className="mb-4 font-display text-[19px] font-bold">Quick Inquiry</h3>
             <form onSubmit={handleSubmit} className="grid gap-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <TextInput
@@ -238,40 +252,45 @@ export default function ContactSection() {
         </div>
       </section>
 
-      <footer className="mt-20 border-t border-white/10 bg-[#0b1120] py-12 text-[14px] text-[#cbd5e1]">
-        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-8 px-4 sm:flex-row sm:flex-wrap sm:px-7">
-          <div>
-            <b className="mb-1.5 block font-display text-[20px] font-bold text-[#f8fafc]">
-              <span className="mr-1.5 font-bold text-[#60a5fa]">
-                {profile.brand}
-              </span>
-              {profile.name}
-            </b>
-            AI Engineer &amp; Full-Stack Builder · StylecraftUS &amp; DJ FinVault.
+      <footer className="mt-20 border-t border-white/10 bg-[#050507] py-12 text-[14px] text-[#a1a1a6]">
+        <div className="mx-auto flex max-w-[1160px] flex-col justify-between gap-8 px-4 sm:flex-row sm:flex-wrap sm:px-7">
+          <div className="flex items-start gap-3">
+            <BrandMark accent={tokens.accent} size={34} />
+            <div>
+              <b className="mb-1 block font-display text-[19px] font-bold text-[#f5f5f7]">
+                <span className="mr-1.5 font-bold" style={{ color: tokens.textAccent }}>
+                  {profile.brand}
+                </span>
+                {profile.name}
+              </b>
+              AI Engineer &amp; Full-Stack Builder · StylecraftUS &amp; DJ FinVault.
+            </div>
           </div>
 
           <div className="flex flex-col items-start gap-1">
-            <b className="mb-1 block font-display text-[17px] font-bold text-[#f8fafc]">
+            <b className="mb-1 block font-display text-[16px] font-bold text-[#f5f5f7]">
               Direct
             </b>
             <a
               href={`mailto:${profile.email}`}
               aria-label={`Send email to ${profile.email}`}
-              className="inline-flex min-h-[26px] items-center text-[#93c5fd] underline-offset-4 hover:underline"
+              className="inline-flex min-h-[26px] items-center underline-offset-4 hover:underline"
+              style={{ color: tokens.textAccent }}
             >
               {profile.email}
             </a>
             <a
               href={`tel:${profile.phone.replace(/\s+/g, "")}`}
               aria-label={`Call ${profile.phone}`}
-              className="inline-flex min-h-[26px] items-center text-[#93c5fd] underline-offset-4 hover:underline"
+              className="inline-flex min-h-[26px] items-center underline-offset-4 hover:underline"
+              style={{ color: tokens.textAccent }}
             >
               {profile.phone}
             </a>
           </div>
 
           <div>
-            <b className="mb-1.5 block font-display text-[17px] font-bold text-[#f8fafc]">
+            <b className="mb-1.5 block font-display text-[16px] font-bold text-[#f5f5f7]">
               Profiles
             </b>
             <div className="flex flex-wrap gap-x-3 gap-y-1">
@@ -282,13 +301,14 @@ export default function ContactSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${s.label} — ${s.handle}`}
-                  className="text-[#93c5fd] underline-offset-4 hover:underline"
+                  className="underline-offset-4 hover:underline"
+                  style={{ color: tokens.textAccent }}
                 >
                   {s.label}
                 </a>
               ))}
             </div>
-            <div className="mt-2 text-[#94a3b8]">
+            <div className="mt-2 text-[#86868b]">
               © {new Date().getFullYear()} {profile.name}
             </div>
           </div>

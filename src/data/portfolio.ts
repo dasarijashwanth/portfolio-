@@ -29,10 +29,10 @@ export const profile = {
   name: "Dasari Jashwanth",
   shortName: "Jashu",
   role: "AI Engineer & Full-Stack Builder",
-  badge: "AI Engineer at StylecraftUS · Building production systems",
-  heroLines: ["Precision tools.", "Built to ship.", "Used every day."],
+  badge: "AI Systems · StylecraftUS",
+  heroLines: ["Intelligence.", "Engineered Pro.", "Built to ship."],
   heroLede:
-    "I engineer internal AI platforms, executive analytics dashboards, and full-stack web applications—turning fragmented Friday spreadsheets into resilient software.",
+    "I build the internal AI platforms, executive telemetry dashboards, and resilient full-stack systems that replace fragmented manual workflows.",
   location: "United States · India",
   email: "jashwanthdasari143@gmail.com",
   phone: "+91 9063998345",

@@ -1,11 +1,11 @@
 "use client";
-import { useMemo, useState } from "react";
-import { Blockquote } from "@astryxdesign/core/Blockquote";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Card } from "@astryxdesign/core/Card";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { Tab, TabList } from "@astryxdesign/core/TabList";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { profile, skills } from "@/data/portfolio";
+import { useProFinish } from "@/lib/finishContext";
 
 const CATS = [
   { id: "all", label: "All" },
@@ -16,8 +16,48 @@ const CATS = [
 ] as const;
 
 export default function SkillsAndPhilosophy() {
+  const quoteWrapRef = useRef<HTMLDivElement>(null);
   const [cat, setCat] = useState<(typeof CATS)[number]["id"]>("all");
   const [query, setQuery] = useState("");
+  const { tokens } = useProFinish();
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !quoteWrapRef.current) return;
+
+    let cancelled = false;
+    let revert: (() => void) | null = null;
+
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ default: gsap }, { ScrollTrigger }]) => {
+      if (cancelled || !quoteWrapRef.current) return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          ".apple-word",
+          { opacity: 0.42 },
+          {
+            opacity: 1,
+            stagger: 0.08,
+            ease: "none",
+            scrollTrigger: {
+              trigger: quoteWrapRef.current,
+              start: "top 80%",
+              end: "bottom 55%",
+              scrub: true,
+            },
+          }
+        );
+      }, quoteWrapRef);
+
+      revert = () => ctx.revert();
+    });
+
+    return () => {
+      cancelled = true;
+      revert?.();
+    };
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -28,20 +68,24 @@ export default function SkillsAndPhilosophy() {
     );
   }, [cat, query]);
 
+  const quoteWords = useMemo(() => profile.aboutQuote.split(" "), []);
+
   return (
     <>
-      <section id="skills" className="mx-auto max-w-[1280px] px-4 pb-8 pt-20 sm:px-7 md:pt-24">
+      <section id="skills" className="mx-auto max-w-[1160px] px-4 pb-8 pt-20 sm:px-7 md:pt-24">
         <div>
-          <p className="text-[13px] font-semibold text-[#2563eb]">Capabilities</p>
-          <h2 className="mt-2 font-display text-[clamp(30px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.025em]">
-            Engineering Stack
+          <p className="text-[13px] font-semibold tracking-wide" style={{ color: tokens.accent }}>
+            Tech Specs
+          </p>
+          <h2 className="apple-metallic-text mt-2 font-display text-[clamp(32px,4.6vw,56px)] font-bold leading-[1.03] tracking-[-0.03em]">
+            Inside the Stack.
           </h2>
-          <p className="mt-2.5 max-w-[600px] text-[var(--color-text-secondary)]">
-            Tools I use daily to move from raw data or messy spreadsheets to fast, tested production software.
+          <p className="mt-3 max-w-[600px] text-[var(--color-text-secondary)]">
+            Every layer engineered to turn raw operational data into fast, tested production software.
           </p>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <TabList
             value={cat}
             onChange={(v) => setCat(v as (typeof CATS)[number]["id"])}
@@ -53,13 +97,13 @@ export default function SkillsAndPhilosophy() {
             ))}
           </TabList>
 
-          <div className="w-full sm:ml-auto sm:w-[280px]">
+          <div className="w-full sm:ml-auto sm:w-[270px]">
             <TextInput
               type="search"
               label="Filter skills"
               isLabelHidden
               startIcon="search"
-              placeholder="Filter skills…"
+              placeholder="Filter specs…"
               enterKeyHint="search"
               value={query}
               onChange={(val) => setQuery(val)}
@@ -72,7 +116,10 @@ export default function SkillsAndPhilosophy() {
           {filtered.map((s) => (
             <Card key={s.name} padding={4} elevation="low">
               <div className="flex items-start gap-3">
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-[#2563eb]/10 font-display text-[13px] font-bold text-[#1d4ed8]">
+                <div
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] border border-white/15 font-display text-[13px] font-bold text-[#f5f5f7]"
+                  style={{ backgroundColor: tokens.swatch }}
+                >
                   {s.code}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -94,24 +141,27 @@ export default function SkillsAndPhilosophy() {
         </div>
       </section>
 
-      {/* Philosophy & How I Build */}
-      <section id="about" className="mx-auto max-w-[1280px] px-4 pb-8 pt-20 sm:px-7 md:pt-24">
-        <div>
-          <p className="text-[13px] font-semibold text-[#2563eb]">Philosophy</p>
-          <h2 className="mt-2 font-display text-[clamp(30px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.025em]">
-            How I Build
-          </h2>
+      {/* Apple Keynote Scroll-Illuminated Manifesto */}
+      <section id="about" className="mx-auto max-w-[1160px] px-4 pb-8 pt-20 sm:px-7 md:pt-24">
+        <div ref={quoteWrapRef} className="mb-10">
+          <p className="text-[13px] font-semibold tracking-wide" style={{ color: tokens.accent }}>
+            Philosophy
+          </p>
+          <blockquote className="mt-4 max-w-[960px] font-display text-[clamp(28px,4.2vw,52px)] font-bold leading-[1.12] tracking-[-0.028em]">
+            {quoteWords.map((word, idx) => (
+              <span key={idx} className="apple-word mr-[0.26em] inline-block">
+                {word}
+              </span>
+            ))}
+          </blockquote>
+          <p className="mt-3 text-[14px] font-semibold text-[var(--color-text-secondary)]">
+            — {profile.name}
+          </p>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-[1.08fr_0.92fr]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.08fr_0.92fr]">
           <Card padding={6} elevation="low" height="100%">
-            <div className="mb-5">
-              <Blockquote cite={profile.name}>
-                <span className="font-display text-[clamp(20px,2.2vw,26px)] font-medium leading-snug">
-                  {profile.aboutQuote}
-                </span>
-              </Blockquote>
-            </div>
+            <h3 className="mb-3.5 font-display text-[20px] font-bold">Engineering Approach</h3>
             <div className="space-y-3.5 text-[15.5px] leading-relaxed text-[var(--color-text-secondary)]">
               {profile.aboutSummary.map((p, i) => (
                 <p key={i}>{p}</p>
@@ -120,7 +170,7 @@ export default function SkillsAndPhilosophy() {
           </Card>
 
           <Card padding={6} elevation="low" height="100%">
-            <h3 className="mb-3.5 text-[19px] font-semibold">Core Focus</h3>
+            <h3 className="mb-3.5 font-display text-[20px] font-bold">Core Focus</h3>
             <div className="grid gap-3">
               {profile.focusAreas.map((f) => (
                 <Card key={f.title} variant="muted" padding={4}>

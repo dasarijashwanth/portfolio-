@@ -1,12 +1,12 @@
 import "./layers.css";
 import "./globals.css";
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import AstryxShell from "@/components/AstryxShell";
 
-const spaceGrotesk = Space_Grotesk({
+const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });
@@ -20,11 +20,11 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-murex-zeta-76.vercel.app"),
-  title: "Dasari Jashwanth — AI Engineer & Full-Stack Builder",
+  title: "Dasari Jashwanth — AI Engineer · Pro Systems",
   description:
-    "Portfolio of Dasari Jashwanth (DJ): AI Engineer at StylecraftUS building executive dashboards, competitive intelligence, PWAs, and DJ FinVault.",
+    "Dasari Jashwanth (DJ) — AI Engineer at StylecraftUS building executive KPI platforms, competitive intelligence, PWAs, and DJ FinVault.",
   openGraph: {
-    title: "Dasari Jashwanth — AI Engineer & Full-Stack Builder",
+    title: "Dasari Jashwanth — AI Engineer · Pro Systems",
     description:
       "Internal AI tools, executive dashboards, automated pipelines, and full-stack web applications.",
     type: "website",
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={`${spaceGrotesk.variable} ${plusJakarta.variable}`}>
-      <body className="pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-0">
+    <html lang="en" data-theme="dark" className={`${outfit.variable} ${plusJakarta.variable}`}>
+      <body className="bg-black text-[#f5f5f7] pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-0">
         <AstryxShell>{children}</AstryxShell>
       </body>
     </html>
