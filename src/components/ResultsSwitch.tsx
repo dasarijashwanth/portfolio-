@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useProFinish } from "@/lib/finishContext";
 
 const SWITCH_ITEMS = [
@@ -37,6 +38,7 @@ const SWITCH_ITEMS = [
 
 export default function ResultsSwitch() {
   const [after, setAfter] = useState(true);
+  const prefersReduced = useReducedMotion();
   const { tokens } = useProFinish();
 
   return (
@@ -62,10 +64,10 @@ export default function ResultsSwitch() {
             </h2>
           </div>
 
-          {/* Interactive A Before / B After Switch */}
+          {/* Interactive Spring-Detent Switch */}
           <div className="flex items-center gap-3 self-start md:self-end">
             <span
-              className={`font-mono-label text-[12px] uppercase tracking-wider ${
+              className={`font-mono-label text-[12px] uppercase tracking-wider transition-colors ${
                 !after ? "font-semibold text-[#121212]" : "text-[#5D5C57]"
               }`}
             >
@@ -77,17 +79,19 @@ export default function ResultsSwitch() {
               aria-checked={after}
               aria-label="Toggle before and after system metrics"
               onClick={() => setAfter((v) => !v)}
-              className="relative h-11 w-24 rounded-full bg-[#121212] p-1.5 transition-colors"
+              className={`relative flex h-11 w-24 items-center rounded-full bg-[#121212] p-1.5 ${
+                after ? "justify-end" : "justify-start"
+              }`}
             >
-              <span
-                className={`block h-8 w-8 rounded-full transition-transform duration-300 ${
-                  after ? "translate-x-[52px]" : "translate-x-0"
-                }`}
+              <motion.span
+                layout
+                transition={prefersReduced ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 32 }}
+                className="block h-8 w-8 rounded-full"
                 style={{ backgroundColor: after ? tokens.swatch : "#ECEBE6" }}
               />
             </button>
             <span
-              className={`font-mono-label text-[12px] uppercase tracking-wider ${
+              className={`font-mono-label text-[12px] uppercase tracking-wider transition-colors ${
                 after ? "font-semibold text-[#121212]" : "text-[#5D5C57]"
               }`}
             >
@@ -110,28 +114,37 @@ export default function ResultsSwitch() {
                   idx < SWITCH_ITEMS.length - 1 ? "border-b border-[#121212]/15 md:border-b-0 md:border-r md:pr-8" : ""
                 } ${idx > 0 ? "md:pl-8" : ""}`}
               >
-                <div>
-                  <b className="block font-display text-[clamp(48px,6vw,76px)] font-extrabold leading-none tracking-[-0.04em] text-[#121212]">
-                    {val}
-                  </b>
-                  <span className="mt-3 block font-mono-label text-[11.5px] uppercase tracking-[0.1em] text-[#5D5C57]">
-                    {after ? "AFTER" : "BEFORE"} · {val}
-                  </span>
-                  <h3 className="mt-3 font-display text-[20px] font-bold text-[#121212]">
-                    {label}
-                  </h3>
-                  <p className="mt-2 min-h-[56px] text-[14.5px] leading-relaxed text-[#5D5C57]">
-                    {detail}
-                  </p>
+                <div className="overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={`${item.afterLabel}-${after ? "after" : "before"}`}
+                      initial={prefersReduced ? false : { y: 18, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={prefersReduced ? undefined : { y: -18, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <b className="block font-display text-[clamp(48px,6vw,76px)] font-extrabold leading-none tracking-[-0.04em] text-[#121212]">
+                        {val}
+                      </b>
+                      <span className="mt-3 block font-mono-label text-[11.5px] uppercase tracking-[0.1em] text-[#5D5C57]">
+                        {after ? "AFTER" : "BEFORE"} · {val}
+                      </span>
+                      <h3 className="mt-3 font-display text-[20px] font-bold text-[#121212]">
+                        {label}
+                      </h3>
+                      <p className="mt-2 min-h-[56px] text-[14.5px] leading-relaxed text-[#5D5C57]">
+                        {detail}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
 
-                <div className="mt-6 h-1.5 w-full bg-[#121212]/15">
-                  <div
-                    className="h-full transition-all duration-500"
-                    style={{
-                      width: `${pct}%`,
-                      backgroundColor: after ? tokens.swatch : "#121212",
-                    }}
+                <div className="mt-6 h-1.5 w-full overflow-hidden bg-[#121212]/15">
+                  <motion.div
+                    initial={false}
+                    animate={{ width: `${pct}%`, backgroundColor: after ? tokens.swatch : "#121212" }}
+                    transition={prefersReduced ? { duration: 0 } : { type: "spring", stiffness: 220, damping: 28 }}
+                    className="h-full"
                   />
                 </div>
               </div>

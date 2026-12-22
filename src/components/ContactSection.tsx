@@ -124,8 +124,39 @@ export default function ContactSection() {
 
   return (
     <Theme theme={themes[defaultThemeSlug]} mode="dark">
-      <section id="contact" className="bg-[#0E0E0E] pb-16 pt-20 text-[#EDEAE3] md:pt-28">
-        <div className="mx-auto max-w-[1220px] px-4 sm:px-7">
+      <section id="contact" className="bg-[#0E0E0E] pb-16 pt-0 text-[#EDEAE3]">
+        {/* Continuous Architectural Footer Marquee */}
+        <div className="overflow-hidden border-y border-white/15 bg-[#141417] py-4" aria-hidden>
+          <div className="editorial-marquee flex w-max items-center gap-8 whitespace-nowrap font-poster text-[clamp(28px,4vw,44px)] font-extrabold uppercase tracking-wide text-[#EDEAE3]">
+            {[
+              "LET'S BUILD",
+              "AI ENGINEERING",
+              "DATA SCIENCE",
+              "FULL-STACK SYSTEMS",
+              "STYLECRAFTUS",
+              "FAU M.S. 3.88 GPA",
+              "LET'S BUILD",
+              "AI ENGINEERING",
+              "DATA SCIENCE",
+              "FULL-STACK SYSTEMS",
+              "STYLECRAFTUS",
+              "FAU M.S. 3.88 GPA",
+              "LET'S BUILD",
+              "AI ENGINEERING",
+              "DATA SCIENCE",
+              "FULL-STACK SYSTEMS",
+              "STYLECRAFTUS",
+              "FAU M.S. 3.88 GPA",
+            ].map((word, idx) => (
+              <span key={`${word}-${idx}`} className="inline-flex items-center gap-8">
+                <span className={idx % 2 === 1 ? "outline-bone" : undefined}>{word}</span>
+                <span style={{ color: tokens.swatch }}>▪</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="mx-auto max-w-[1220px] px-4 pt-16 sm:px-7 md:pt-24">
           {/* Monumental Poster Heading (gojett style) */}
           <div className="border-b border-white/15 pb-8">
             <span className="font-mono-label text-[12px] uppercase tracking-[0.14em]" style={{ color: tokens.accentDarkText }}>

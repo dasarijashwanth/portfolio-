@@ -3,7 +3,7 @@ import type { ProjectArtKind } from "@/data/portfolio";
 
 export default function ProjectArtwork({
   kind,
-  accent = "#D9486C",
+  accent = "#FF4518",
 }: {
   kind: ProjectArtKind;
   accent?: string;
@@ -19,10 +19,23 @@ export default function ProjectArtwork({
             y={90 - h}
             width="20"
             height={h}
-            rx="5"
+            rx="4"
             fill={i === 5 ? accent : "currentColor"}
             opacity={i === 5 ? 0.95 : 0.22 + i * 0.08}
-          />
+          >
+            <animate
+              attributeName="height"
+              values={`${h};${Math.max(22, h - 16)};${h}`}
+              dur={`${2.2 + i * 0.2}s`}
+              repeatCount="indefinite"
+            />
+            <animate
+              attributeName="y"
+              values={`${90 - h};${90 - Math.max(22, h - 16)};${90 - h}`}
+              dur={`${2.2 + i * 0.2}s`}
+              repeatCount="indefinite"
+            />
+          </rect>
         ))}
       </svg>
     );
@@ -42,7 +55,17 @@ export default function ProjectArtwork({
               strokeWidth={i === 2 ? "1.6" : "1"}
             />
           ))}
-          <path d="M0 0 L39 0 A39 39 0 0 0 27 -27 Z" fill={accent} opacity="0.28" />
+          <g>
+            <path d="M0 0 L39 0 A39 39 0 0 0 27 -27 Z" fill={accent} opacity="0.34" />
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0"
+              to="360"
+              dur="5s"
+              repeatCount="indefinite"
+            />
+          </g>
           <circle cx="0" cy="0" r="6" fill="none" stroke={accent} strokeWidth="1.5" />
           {[
             [20, -14],
@@ -50,7 +73,14 @@ export default function ProjectArtwork({
             [7, 29],
             [-12, -24],
           ].map(([x, y], i) => (
-            <circle key={i} cx={x} cy={y} r="3.2" fill={i === 0 ? accent : "currentColor"} opacity={i === 0 ? 1 : 0.65} />
+            <circle key={i} cx={x} cy={y} r="3.2" fill={i === 0 ? accent : "currentColor"} opacity={i === 0 ? 1 : 0.65}>
+              <animate
+                attributeName="opacity"
+                values="0.3;1;0.3"
+                dur={`${1.8 + i * 0.4}s`}
+                repeatCount="indefinite"
+              />
+            </circle>
           ))}
         </g>
       </svg>
@@ -72,7 +102,9 @@ export default function ProjectArtwork({
           fill={accent}
           opacity="0.14"
         />
-        <circle cx="204" cy="28" r="5" fill="#F5F5F7" stroke={accent} strokeWidth="2.2" />
+        <circle cx="204" cy="28" r="5" fill="#ECEBE6" stroke={accent} strokeWidth="2.2">
+          <animate attributeName="r" values="4.5;7.5;4.5" dur="2.2s" repeatCount="indefinite" />
+        </circle>
       </svg>
     );
   }
@@ -85,7 +117,9 @@ export default function ProjectArtwork({
         {[24, 38, 52, 66].map((y, i) => (
           <rect key={y} x="113" y={y} width={i % 2 ? 22 : 34} height="5.5" rx="2.75" fill="currentColor" opacity="0.22" />
         ))}
-        <rect x="108" y="31" width="44" height="2.2" rx="1" fill={accent} />
+        <rect x="108" y="24" width="44" height="2.4" rx="1" fill={accent}>
+          <animate attributeName="y" values="22;74;22" dur="2.6s" repeatCount="indefinite" />
+        </rect>
       </svg>
     );
   }
@@ -123,7 +157,9 @@ export default function ProjectArtwork({
           />
         ))}
         {n.map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r={i === 1 ? "6" : "4.5"} fill={i === 1 ? accent : "currentColor"} opacity={i === 1 ? 1 : 0.65} />
+          <circle key={i} cx={x} cy={y} r={i === 1 ? "6" : "4.5"} fill={i === 1 ? accent : "currentColor"} opacity={i === 1 ? 1 : 0.65}>
+            <animate attributeName="r" values="4;6.5;4" dur={`${1.9 + i * 0.25}s`} repeatCount="indefinite" />
+          </circle>
         ))}
       </svg>
     );
@@ -137,9 +173,11 @@ export default function ProjectArtwork({
         fill="none"
         stroke={accent}
         strokeWidth="2.8"
-        strokeDasharray="8 14"
+        strokeDasharray="10 14"
         strokeLinecap="round"
-      />
+      >
+        <animate attributeName="stroke-dashoffset" from="0" to="-48" dur="1.8s" repeatCount="indefinite" />
+      </path>
     </svg>
   );
 }

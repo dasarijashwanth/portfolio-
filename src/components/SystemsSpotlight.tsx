@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Card } from "@astryxdesign/core/Card";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
@@ -15,11 +16,11 @@ export default function SystemsSpotlight() {
   const autoListRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState(0);
   const [manualLock, setManualLock] = useState(false);
+  const prefersReduced = useReducedMotion();
   const { tokens } = useProFinish();
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || !stageRef.current) return;
+    if (prefersReduced || !stageRef.current) return;
 
     let cancelled = false;
     let revert: (() => void) | null = null;
@@ -39,24 +40,9 @@ export default function SystemsSpotlight() {
             setPhase(next);
           },
         });
-
-        if (autoListRef.current) {
-          gsap.from(".auto-row", {
-            y: 18,
-            opacity: 0,
-            duration: 0.55,
-            ease: "power3.out",
-            stagger: 0.06,
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: autoListRef.current,
-              start: "top 86%",
-              once: true,
-            },
-          });
-        }
       });
 
+      ScrollTrigger.refresh();
       revert = () => ctx.revert();
     });
 
@@ -64,7 +50,7 @@ export default function SystemsSpotlight() {
       cancelled = true;
       revert?.();
     };
-  }, [manualLock]);
+  }, [manualLock, prefersReduced]);
 
   const current = craftlensPhases[phase];
   const irisScale = phase === 0 ? 1 : phase === 1 ? 0.78 : 0.56;
@@ -133,18 +119,26 @@ export default function SystemsSpotlight() {
 
             <Card padding={6} elevation="low">
               <div role="tabpanel" className="grid min-h-[250px] grid-cols-1 items-center gap-6 md:grid-cols-[1fr_132px]">
-                <div className="flex h-full flex-col justify-between gap-5">
-                  <div>
-                    <span className="font-mono-label text-[12px] uppercase tracking-wider" style={{ color: tokens.accentDarkText }}>
-                      Phase {current.step} of 0{craftlensPhases.length}
-                    </span>
-                    <h3 className="mt-2 font-display text-[clamp(24px,3vw,32px)] font-bold leading-tight text-[#EDEAE3]">
-                      {current.title}
-                    </h3>
-                    <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-[#A19F98]">
-                      {current.summary}
-                    </p>
-                  </div>
+                <div className="flex h-full flex-col justify-between gap-5 overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={current.step}
+                      initial={prefersReduced ? false : { y: 12, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={prefersReduced ? undefined : { y: -12, opacity: 0 }}
+                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <span className="font-mono-label text-[12px] uppercase tracking-wider" style={{ color: tokens.accentDarkText }}>
+                        Phase {current.step} of 0{craftlensPhases.length}
+                      </span>
+                      <h3 className="mt-2 font-display text-[clamp(24px,3vw,32px)] font-bold leading-tight text-[#EDEAE3]">
+                        {current.title}
+                      </h3>
+                      <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-[#A19F98]">
+                        {current.summary}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
 
                   <div className="space-y-4">
                     <div className="flex flex-wrap gap-2">
@@ -204,9 +198,17 @@ export default function SystemsSpotlight() {
 
             <div ref={autoListRef} className="border-t border-white/15">
               {automations.map((item, idx) => (
-                <div
+                <motion.div
                   key={item.name}
-                  className="auto-row grid grid-cols-1 items-baseline gap-3 border-b border-white/12 py-5 md:grid-cols-[72px_280px_1fr_auto]"
+                  initial={prefersReduced ? false : { y: 16, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: prefersReduced ? 0 : idx * 0.04,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="auto-row grid grid-cols-1 items-baseline gap-3 border-b border-white/12 py-5 transition-colors hover:bg-white/[0.025] md:grid-cols-[72px_280px_1fr_auto]"
                 >
                   <span className="font-mono-label text-[12px] text-[#A19F98]">
                     {String(idx + 1).padStart(2, "0")}
@@ -217,7 +219,7 @@ export default function SystemsSpotlight() {
                     <span className="font-mono-label text-[11.5px] text-[#A19F98]">{item.stack}</span>
                     <Badge variant="neutral" label={item.tag} />
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>

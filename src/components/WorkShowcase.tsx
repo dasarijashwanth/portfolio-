@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { motion, useReducedMotion } from "framer-motion";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
@@ -36,6 +37,7 @@ export default function WorkShowcase() {
   const [view, setView] = useState<"cards" | "table">("cards");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<ProjectItem | null>(null);
+  const prefersReduced = useReducedMotion();
   const { tokens } = useProFinish();
 
   useEffect(() => {
@@ -49,8 +51,7 @@ export default function WorkShowcase() {
   }, []);
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || !rootRef.current) return;
+    if (prefersReduced || !rootRef.current) return;
 
     let cancelled = false;
     let revert: (() => void) | null = null;
@@ -60,21 +61,23 @@ export default function WorkShowcase() {
       gsap.registerPlugin(ScrollTrigger);
 
       const ctx = gsap.context(() => {
-        gsap.from(".pro-work-card", {
-          y: 26,
-          opacity: 0,
-          duration: 0.65,
-          ease: "power3.out",
-          stagger: 0.07,
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: ".pro-work-grid",
-            start: "top 85%",
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          ".work-poster-heading",
+          { x: -18 },
+          {
+            x: 18,
+            ease: "none",
+            scrollTrigger: {
+              trigger: rootRef.current,
+              start: "top bottom",
+              end: "top 20%",
+              scrub: true,
+            },
+          }
+        );
       }, rootRef);
 
+      ScrollTrigger.refresh();
       revert = () => ctx.revert();
     });
 
@@ -82,7 +85,7 @@ export default function WorkShowcase() {
       cancelled = true;
       revert?.();
     };
-  }, []);
+  }, [prefersReduced]);
 
   const counts = useMemo(() => {
     const map: Record<string, number> = { all: projects.length, ai: 0, fullstack: 0, mobile: 0 };
@@ -115,7 +118,7 @@ export default function WorkShowcase() {
               <p className="font-mono-label text-[12px] uppercase tracking-[0.14em]" style={{ color: tokens.accentDarkText }}>
                 [ SELECTED WORK · 2023 – 2026 ]
               </p>
-              <h2 className="mt-2 font-poster text-[clamp(56px,9vw,120px)] font-extrabold uppercase leading-[0.86] tracking-[-0.01em] text-[#EDEAE3]">
+              <h2 className="work-poster-heading mt-2 font-poster text-[clamp(56px,9vw,120px)] font-extrabold uppercase leading-[0.86] tracking-[-0.01em] text-[#EDEAE3]">
                 SELECTED WORK
               </h2>
             </div>
@@ -236,9 +239,18 @@ export default function WorkShowcase() {
               {filtered.map((p, idx) => {
                 const isHeroFeature = tab === "all" && !query && (idx === 0 || idx === filtered.length - 1);
                 return (
-                  <div
+                  <motion.div
                     key={p.id}
-                    className={`pro-work-card flex h-full flex-col transition-transform duration-200 hover:-translate-y-1 ${
+                    initial={prefersReduced ? false : { y: 24, opacity: 0 }}
+                    whileInView={{ y: 0, opacity: 1 }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: prefersReduced ? 0 : Math.min(idx % 3, 2) * 0.06,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    whileHover={prefersReduced ? undefined : { y: -5 }}
+                    className={`pro-work-card flex h-full flex-col ${
                       isHeroFeature ? "lg:col-span-2" : ""
                     }`}
                   >
@@ -312,7 +324,7 @@ export default function WorkShowcase() {
                         </div>
                       </div>
                     </ClickableCard>
-                  </div>
+                  </motion.div>
                 );
               })}
               {filtered.length === 0 && (

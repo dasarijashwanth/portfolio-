@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/data/portfolio";
 import { useProFinish } from "@/lib/finishContext";
 
@@ -14,7 +15,7 @@ const HERO_CARDS = [
     bg: "#121215",
     fg: "#EDEAE3",
     pill: "#FF4518",
-    tilt: "-rotate-3",
+    baseRot: -3.5,
     metric: "46 Tests · Live",
   },
   {
@@ -25,7 +26,7 @@ const HERO_CARDS = [
     bg: "#C4F22E",
     fg: "#121212",
     pill: "#121212",
-    tilt: "rotate-2",
+    baseRot: 2.5,
     metric: "16+ Normalized SKUs",
   },
   {
@@ -36,7 +37,7 @@ const HERO_CARDS = [
     bg: "#F8F7F4",
     fg: "#121212",
     pill: "#2541E8",
-    tilt: "-rotate-2",
+    baseRot: -2.2,
     metric: "9 IPO Registrars",
   },
   {
@@ -47,20 +48,31 @@ const HERO_CARDS = [
     bg: "#EA9253",
     fg: "#121212",
     pill: "#121212",
-    tilt: "rotate-3",
+    baseRot: 3.2,
     metric: "Kotlin → Web PWA",
   },
 ] as const;
 
+const MARQUEE_ITEMS = [
+  "STYLECRAFT 360",
+  "CRAFTLENS ENGINE",
+  "DJ FINVAULT",
+  "STYLECRAFT PRO PWA",
+  "STYLECRAFTREACH",
+  "FAU M.S. 3.88 GPA",
+  "IJRASET PUBLISHED",
+];
+
 export default function Hero() {
   const rootRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const lettersWrapRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
+  const [hoveredLetter, setHoveredLetter] = useState<number | null>(null);
+  const prefersReduced = useReducedMotion();
   const { tokens } = useProFinish();
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || !rootRef.current || !stageRef.current) return;
+    if (prefersReduced || !rootRef.current) return;
 
     let cancelled = false;
     let revert: (() => void) | null = null;
@@ -70,8 +82,22 @@ export default function Hero() {
       gsap.registerPlugin(ScrollTrigger);
 
       const ctx = gsap.context(() => {
-        gsap.to(stageRef.current, {
-          y: -28,
+        // Letters spread outward & lift subtly on scroll while cards counter-drift
+        gsap.to(".hero-letter-el", {
+          y: (i) => (i % 2 === 0 ? -34 : -18),
+          x: (i) => (i - 2) * 14,
+          ease: "none",
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+
+        gsap.to(".hero-card-el", {
+          y: (i) => (i % 2 === 0 ? -56 : -74),
+          rotate: (i) => (i % 2 === 0 ? -6 : 6),
           ease: "none",
           scrollTrigger: {
             trigger: rootRef.current,
@@ -82,6 +108,7 @@ export default function Hero() {
         });
       }, rootRef);
 
+      ScrollTrigger.refresh();
       revert = () => ctx.revert();
     });
 
@@ -89,7 +116,7 @@ export default function Hero() {
       cancelled = true;
       revert?.();
     };
-  }, []);
+  }, [prefersReduced]);
 
   const openModal = (id: string) => {
     window.dispatchEvent(new CustomEvent("open-project", { detail: id }));
@@ -102,44 +129,73 @@ export default function Hero() {
     <header
       ref={rootRef}
       id="top"
-      className="relative bg-[#ECEBE6] pb-16 pt-[96px] text-[#121212] sm:pt-[108px] md:pb-24"
+      className="relative overflow-hidden bg-[#ECEBE6] pb-0 pt-[96px] text-[#121212] sm:pt-[108px]"
     >
       <div className="mx-auto max-w-[1220px] px-4 sm:px-7">
         {/* Centered Monospace Eyebrow */}
-        <p className="text-center font-mono-label text-[11.5px] uppercase tracking-[0.14em] text-[#5D5C57] sm:text-[13px]">
+        <motion.p
+          initial={prefersReduced ? false : { y: 12 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center font-mono-label text-[11.5px] uppercase tracking-[0.14em] text-[#5D5C57] sm:text-[13px]"
+        >
           {profile.name} · AI ENGINEER AT STYLECRAFTUS · FLORIDA, US
-        </p>
+        </motion.p>
 
         {/* Accessible screen-reader primary heading */}
         <h1 className="sr-only">
           {profile.name} — {profile.role}
         </h1>
 
-        {/* Desktop & Tablet Monumental J A S H U + Interleaved Cards */}
+        {/* Desktop & Tablet Monumental J A S H U + Interleaved Animated Cards */}
         <div
-          ref={stageRef}
+          ref={lettersWrapRef}
           className="relative mx-auto mt-10 hidden items-center justify-center md:flex md:py-4"
         >
           <div className="flex items-center justify-center">
             {LETTERS.map((letter, idx) => {
               const card = HERO_CARDS[idx];
+              const isLetterHovered = hoveredLetter === idx;
               return (
                 <div key={letter} className="flex items-center">
-                  <span
+                  <motion.span
                     aria-hidden
-                    className="select-none font-display text-[clamp(96px,12.5vw,176px)] font-extrabold leading-[0.82] tracking-[-0.04em]"
+                    onMouseEnter={() => setHoveredLetter(idx)}
+                    onMouseLeave={() => setHoveredLetter(null)}
+                    initial={prefersReduced ? false : { y: 42, scale: 0.92 }}
+                    animate={{
+                      y: isLetterHovered ? -10 : 0,
+                      scale: isLetterHovered ? 1.05 : 1,
+                    }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 340,
+                      damping: 22,
+                      delay: prefersReduced ? 0 : idx * 0.05,
+                    }}
+                    className="hero-letter-el cursor-default select-none font-display text-[clamp(96px,12.5vw,176px)] font-extrabold leading-[0.82] tracking-[-0.04em]"
                     style={{ color: "#121212", textShadow: extrusionShadow }}
                   >
                     {letter}
-                  </span>
+                  </motion.span>
 
                   {card && (
-                    <button
+                    <motion.button
                       type="button"
                       onMouseEnter={() => setActiveIdx(idx)}
                       onFocus={() => setActiveIdx(idx)}
                       onClick={() => openModal(card.id)}
-                      className={`group relative z-10 -mx-2.5 flex h-[196px] w-[132px] shrink-0 flex-col justify-between rounded-[6px] border-4 border-white p-3 text-left shadow-[0_18px_36px_rgba(18,18,18,0.18)] transition-all duration-300 hover:z-20 hover:-translate-y-2 hover:rotate-0 lg:-mx-3 lg:h-[234px] lg:w-[156px] ${card.tilt}`}
+                      initial={prefersReduced ? false : { y: 48, rotate: card.baseRot * 2, scale: 0.88 }}
+                      animate={{ y: 0, rotate: card.baseRot, scale: 1 }}
+                      whileHover={prefersReduced ? undefined : { y: -14, rotate: 0, scale: 1.06 }}
+                      whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 320,
+                        damping: 22,
+                        delay: prefersReduced ? 0 : 0.08 + idx * 0.07,
+                      }}
+                      className="hero-card-el group relative z-10 -mx-2.5 flex h-[196px] w-[132px] shrink-0 flex-col justify-between rounded-[6px] border-4 border-white p-3 text-left shadow-[0_18px_36px_rgba(18,18,18,0.18)] hover:z-30 lg:-mx-3 lg:h-[234px] lg:w-[156px]"
                       style={{ backgroundColor: card.bg, color: card.fg }}
                     >
                       <div className="flex items-center justify-between gap-1">
@@ -166,11 +222,14 @@ export default function Hero() {
                         <span className="font-mono-label text-[9.5px] font-semibold">
                           {card.metric}
                         </span>
-                        <span className="text-[12px] font-bold transition-transform group-hover:translate-x-0.5">
+                        <span
+                          aria-hidden
+                          className="text-[12px] font-bold transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        >
                           ↗
                         </span>
                       </div>
-                    </button>
+                    </motion.button>
                   )}
                 </div>
               );
@@ -178,9 +237,14 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Mobile Monumental Wordmark + Clean 2x2 Project Cards */}
+        {/* Mobile Monumental Wordmark + Clean 2x2 Interactive Project Cards */}
         <div className="mt-7 md:hidden">
-          <div className="flex justify-center">
+          <motion.div
+            initial={prefersReduced ? false : { y: 20, scale: 0.96 }}
+            animate={{ y: 0, scale: 1 }}
+            transition={{ type: "spring", stiffness: 280, damping: 24 }}
+            className="flex justify-center"
+          >
             <span
               aria-hidden
               className="select-none font-display text-[76px] font-extrabold leading-[0.85] tracking-[-0.04em]"
@@ -188,13 +252,14 @@ export default function Hero() {
             >
               JASHU
             </span>
-          </div>
+          </motion.div>
 
           <div className="mt-7 grid grid-cols-2 gap-3">
             {HERO_CARDS.map((card, idx) => (
-              <button
+              <motion.button
                 key={card.id}
                 type="button"
+                whileTap={prefersReduced ? undefined : { scale: 0.96 }}
                 onClick={() => {
                   setActiveIdx(idx);
                   openModal(card.id);
@@ -209,7 +274,7 @@ export default function Hero() {
                   </span>
                   <span className="mt-1 block text-[11px] leading-snug opacity-80">{card.sub}</span>
                 </div>
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>
@@ -219,31 +284,43 @@ export default function Hero() {
           I build AI platforms, ML models and dashboards for teams that ship every week.
         </p>
 
-        {/* Bottom 3-Zone Caption + Primary CTA Bar */}
-        <div className="mt-10 grid grid-cols-1 items-center gap-6 border-t border-[#121212]/15 pt-6 md:grid-cols-[1fr_auto_1fr]">
-          <div>
-            <b className="block font-display text-[18px] font-bold text-[#121212]">
-              {activeCard.title}
-            </b>
-            <span className="font-mono-label text-[12px] text-[#5D5C57]">
-              {activeCard.index} · {activeCard.sub}
-            </span>
+        {/* Bottom 3-Zone Caption (AnimatePresence transition) + Primary CTA Bar */}
+        <div className="mt-10 grid grid-cols-1 items-center gap-6 border-t border-[#121212]/15 py-6 md:grid-cols-[1fr_auto_1fr]">
+          <div className="min-h-[46px] overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeCard.id}
+                initial={prefersReduced ? false : { y: 10, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={prefersReduced ? undefined : { y: -10, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <b className="block font-display text-[18px] font-bold text-[#121212]">
+                  {activeCard.title}
+                </b>
+                <span className="font-mono-label text-[12px] text-[#5D5C57]">
+                  {activeCard.index} · {activeCard.sub}
+                </span>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           <div className="flex flex-wrap items-center justify-start gap-4 md:justify-center">
-            <a
+            <motion.a
               href="#work"
-              className="inline-flex items-center gap-3 rounded-full bg-[#121212] py-2 pl-5 pr-2 text-[14px] font-semibold text-[#ECEBE6] transition-transform hover:-translate-y-0.5"
+              whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
+              whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+              className="group inline-flex items-center gap-3 rounded-full bg-[#121212] py-2 pl-5 pr-2 text-[14px] font-semibold text-[#ECEBE6]"
             >
               <span>See selected work</span>
               <span
-                className="grid h-8 w-8 place-items-center rounded-full text-[15px] text-white"
+                className="grid h-8 w-8 place-items-center rounded-full text-[15px] text-white transition-transform duration-200 group-hover:translate-x-0.5"
                 style={{ backgroundColor: tokens.swatch }}
                 aria-hidden
               >
                 →
               </span>
-            </a>
+            </motion.a>
 
             <a
               href={profile.resumeUrl}
@@ -258,6 +335,18 @@ export default function Hero() {
           <div className="hidden text-right font-mono-label text-[12px] text-[#5D5C57] md:block">
             M.S. FAU (3.88 GPA) · 10 LIVE SYSTEMS
           </div>
+        </div>
+      </div>
+
+      {/* Continuous Kinetic Editorial Ticker Strip (gojett rhythm) */}
+      <div className="mt-4 overflow-hidden border-y border-[#121212] bg-[#121212] py-3 text-[#ECEBE6]" aria-hidden>
+        <div className="hero-marquee flex w-max items-center gap-8 whitespace-nowrap font-mono-label text-[12px] uppercase tracking-[0.16em]">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <span key={`${item}-${idx}`} className="inline-flex items-center gap-8">
+              <span>{item}</span>
+              <span style={{ color: tokens.swatch }}>▪</span>
+            </span>
+          ))}
         </div>
       </div>
     </header>

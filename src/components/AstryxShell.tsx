@@ -29,7 +29,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
     let cancelled = false;
     let cleanupLenis: (() => void) | null = null;
 
-    const timer = window.setTimeout(async () => {
+    const init = async () => {
       const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }] = await Promise.all([
         import("lenis"),
         import("gsap"),
@@ -62,19 +62,23 @@ function ShellInner({ children }: { children: React.ReactNode }) {
         }
         const target = document.querySelector(href);
         if (target) {
-          lenis.scrollTo(target as HTMLElement, { offset: -72, duration: 1.0 });
+          lenis.scrollTo(target as HTMLElement, { offset: -76, duration: 1.0 });
         }
       };
 
       document.addEventListener("click", onAnchorClick);
+      const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 450);
       document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
       cleanupLenis = () => {
+        window.clearTimeout(refreshTimer);
         document.removeEventListener("click", onAnchorClick);
         gsap.ticker.remove(tick);
         lenis.destroy();
       };
-    }, 180);
+    };
+
+    const timer = window.setTimeout(init, 20);
 
     return () => {
       cancelled = true;

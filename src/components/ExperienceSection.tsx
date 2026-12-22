@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Card } from "@astryxdesign/core/Card";
 import { education, experience, publications } from "@/data/portfolio";
@@ -7,35 +8,35 @@ import { useProFinish } from "@/lib/finishContext";
 
 export default function ExperienceSection() {
   const rootRef = useRef<HTMLElement>(null);
+  const asteriskRef = useRef<HTMLSpanElement>(null);
+  const prefersReduced = useReducedMotion();
   const { tokens } = useProFinish();
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || !rootRef.current) return;
+    if (prefersReduced || !rootRef.current || !asteriskRef.current) return;
 
     let cancelled = false;
     let revert: (() => void) | null = null;
 
     Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ default: gsap }, { ScrollTrigger }]) => {
-      if (cancelled || !rootRef.current) return;
+      if (cancelled || !rootRef.current || !asteriskRef.current) return;
       gsap.registerPlugin(ScrollTrigger);
 
       const ctx = gsap.context(() => {
-        gsap.from(".exp-row", {
-          y: 20,
-          opacity: 0,
-          duration: 0.55,
-          ease: "power3.out",
-          stagger: 0.08,
-          clearProps: "transform,opacity",
+        gsap.to(asteriskRef.current, {
+          rotation: 360,
+          transformOrigin: "50% 50%",
+          ease: "none",
           scrollTrigger: {
-            trigger: ".exp-rows",
+            trigger: rootRef.current,
             start: "top 85%",
-            once: true,
+            end: "bottom 20%",
+            scrub: true,
           },
         });
       }, rootRef);
 
+      ScrollTrigger.refresh();
       revert = () => ctx.revert();
     });
 
@@ -43,7 +44,7 @@ export default function ExperienceSection() {
       cancelled = true;
       revert?.();
     };
-  }, []);
+  }, [prefersReduced]);
 
   return (
     <section
@@ -55,8 +56,9 @@ export default function ExperienceSection() {
         {/* Mixed Solid + Outlined Editorial Header (inspired by tidy-nectarine) */}
         <div className="flex flex-wrap items-center gap-4 border-b border-[#121212]/20 pb-8">
           <span
+            ref={asteriskRef}
             aria-hidden
-            className="font-display text-[clamp(44px,6vw,78px)] font-extrabold leading-none"
+            className="inline-block font-display text-[clamp(44px,6vw,78px)] font-extrabold leading-none"
             style={{ color: tokens.swatch }}
           >
             ✻
@@ -69,8 +71,12 @@ export default function ExperienceSection() {
         {/* Ruled Experience Rows */}
         <div className="exp-rows mt-4">
           {experience.map((item, idx) => (
-            <div
+            <motion.div
               key={`${item.role}-${item.org}`}
+              initial={prefersReduced ? false : { y: 18, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.18 }}
+              transition={{ duration: 0.45, delay: prefersReduced ? 0 : idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
               className="exp-row grid grid-cols-1 gap-4 border-b border-[#121212]/15 py-7 md:grid-cols-[200px_1fr_auto] md:items-start md:gap-8"
             >
               <div>
@@ -97,7 +103,7 @@ export default function ExperienceSection() {
                   <Badge key={tag} variant="neutral" label={tag} />
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
@@ -173,7 +179,7 @@ export default function ExperienceSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Read paper ${pub.title} (DOI)`}
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#121212]/25 text-[16px] font-bold text-[#121212] transition-colors hover:bg-[#121212] hover:text-[#ECEBE6]"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#121212]/25 text-[16px] font-bold text-[#121212] transition-all duration-200 hover:rotate-45 hover:bg-[#121212] hover:text-[#ECEBE6]"
                 >
                   ↗
                 </a>
