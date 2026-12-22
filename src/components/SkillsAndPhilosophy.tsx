@@ -1,9 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
+import { Badge } from "@astryxdesign/core/Badge";
 import { Card } from "@astryxdesign/core/Card";
-import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { Tab, TabList } from "@astryxdesign/core/TabList";
-import { TextInput } from "@astryxdesign/core/TextInput";
 import { profile, skills } from "@/data/portfolio";
 import { useProFinish } from "@/lib/finishContext";
 
@@ -17,82 +16,55 @@ const CATS = [
 
 export default function SkillsAndPhilosophy() {
   const [cat, setCat] = useState<(typeof CATS)[number]["id"]>("all");
-  const [query, setQuery] = useState("");
   const { tokens } = useProFinish();
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return skills.filter(
-      (s) =>
-        (cat === "all" || s.cat === cat) &&
-        (!q || `${s.name} ${s.note}`.toLowerCase().includes(q))
-    );
-  }, [cat, query]);
+  const filtered = useMemo(
+    () => skills.filter((s) => cat === "all" || s.cat === cat),
+    [cat]
+  );
 
   return (
-    <>
-      {/* Concise Philosophy & Bio */}
-      <section id="about" className="border-t border-[#121212]/15 bg-[#ECEBE6] py-16 text-[#121212] md:py-20">
-        <div className="mx-auto max-w-[1220px] px-4 sm:px-7">
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-            <div>
-              <span className="font-mono-label text-[12px] uppercase tracking-[0.12em]" style={{ color: tokens.accentLightText }}>
-                [ PHILOSOPHY ]
-              </span>
-              <blockquote className="mt-3 font-display text-[clamp(30px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.03em] text-[#121212]">
-                {profile.aboutQuote}
-              </blockquote>
-              <p className="mt-4 max-w-[56ch] text-[15.5px] leading-relaxed text-[#5D5C57]">
-                {profile.aboutSummary[0]}
-              </p>
-            </div>
+    <section id="skills" className="border-t border-[#121212]/15 bg-[#ECEBE6] py-16 text-[#121212] md:py-24">
+      <div className="mx-auto max-w-[1220px] px-4 sm:px-7">
+        {/* Concise Philosophy + 3 Focus Tiles */}
+        <div id="about" className="grid grid-cols-1 items-start gap-8 border-b border-[#121212]/15 pb-14 lg:grid-cols-[1.15fr_0.85fr]">
+          <div>
+            <span className="font-mono-label text-[12px] uppercase tracking-[0.12em]" style={{ color: tokens.accentLightText }}>
+              [ PHILOSOPHY ]
+            </span>
+            <blockquote className="mt-3 font-display text-[clamp(30px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.03em] text-[#121212]">
+              {profile.aboutQuote}
+            </blockquote>
+            <p className="mt-4 max-w-[56ch] text-[15.5px] leading-relaxed text-[#5D5C57]">
+              {profile.aboutSummary[0]}
+            </p>
+          </div>
 
-            <div className="grid gap-3">
-              {profile.focusAreas.map((f, idx) => (
-                <Card key={f.title} padding={4} elevation="low">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <b className="font-display text-[16px] font-bold text-[#121212]">{f.title}</b>
-                    <span className="font-mono-label text-[11px] text-[#5D5C57]">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-[13.5px] text-[#5D5C57]">{f.detail}</p>
-                </Card>
-              ))}
-            </div>
+          <div className="grid gap-3">
+            {profile.focusAreas.map((f, idx) => (
+              <Card key={f.title} padding={4} elevation="low">
+                <div className="flex items-baseline justify-between gap-2">
+                  <b className="font-display text-[16px] font-bold text-[#121212]">{f.title}</b>
+                  <span className="font-mono-label text-[11px] text-[#5D5C57]">0{idx + 1}</span>
+                </div>
+                <p className="mt-1 text-[13.5px] text-[#5D5C57]">{f.detail}</p>
+              </Card>
+            ))}
           </div>
         </div>
-      </section>
 
-      {/* Technical Stack Filter Grid */}
-      <section id="skills" className="border-t border-[#121212]/15 bg-[#ECEBE6] py-16 text-[#121212] md:py-20">
-        <div className="mx-auto max-w-[1220px] px-4 sm:px-7">
+        {/* Technical Capabilities Ruled Ledger */}
+        <div className="pt-14">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <span className="font-mono-label text-[12px] uppercase tracking-[0.12em] text-[#5D5C57]">
-                [ TECHNICAL STACK ]
+                [ CAPABILITIES ]
               </span>
               <h2 className="mt-1 font-poster text-[clamp(36px,5vw,60px)] font-extrabold uppercase leading-none text-[#121212]">
-                TOOLS &amp; CAPABILITIES
+                TECHNICAL STACK
               </h2>
             </div>
 
-            <div className="w-full sm:w-[260px]">
-              <TextInput
-                type="search"
-                label="Filter skills"
-                isLabelHidden
-                startIcon="search"
-                placeholder="Search Python, SQL, Next.js…"
-                enterKeyHint="search"
-                value={query}
-                onChange={(val) => setQuery(val)}
-                width="100%"
-              />
-            </div>
-          </div>
-
-          <div className="mt-6">
             <TabList
               value={cat}
               onChange={(v) => setCat(v as (typeof CATS)[number]["id"])}
@@ -105,36 +77,23 @@ export default function SkillsAndPhilosophy() {
             </TabList>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 border-t border-[#121212]/20">
             {filtered.map((s) => (
-              <Card key={s.name} padding={5} elevation="low" height="100%">
-                <div className="flex h-full flex-col gap-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className="grid h-9 w-9 shrink-0 place-items-center rounded-lg font-mono-label text-[12px] font-bold text-white"
-                        style={{ backgroundColor: "#121212" }}
-                      >
-                        {s.code}
-                      </span>
-                      <span className="font-display text-[15.5px] font-bold text-[#121212]">{s.name}</span>
-                    </div>
-                    <span className="font-mono-label text-[12px] font-semibold" style={{ color: tokens.accentLightText }}>
-                      {s.level}%
-                    </span>
-                  </div>
-
-                  <p className="text-[13.5px] leading-relaxed text-[#5D5C57]">{s.note}</p>
-
-                  <div className="mt-auto pt-1">
-                    <ProgressBar label={`${s.name} proficiency`} isLabelHidden value={s.level} variant="accent" />
-                  </div>
-                </div>
-              </Card>
+              <div
+                key={s.name}
+                className="grid grid-cols-1 items-baseline gap-2 border-b border-[#121212]/12 py-4 md:grid-cols-[72px_270px_1fr_auto] md:gap-6"
+              >
+                <span className="font-mono-label text-[12px] font-semibold" style={{ color: tokens.accentLightText }}>
+                  {s.code}
+                </span>
+                <b className="font-display text-[17px] font-bold text-[#121212]">{s.name}</b>
+                <span className="text-[14px] text-[#5D5C57]">{s.note}</span>
+                <Badge variant="neutral" label={`${s.level}%`} />
+              </div>
             ))}
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

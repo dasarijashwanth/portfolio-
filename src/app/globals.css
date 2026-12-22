@@ -84,6 +84,42 @@ body {
   -webkit-text-stroke: 1.5px #edeae3;
 }
 
+/* Rolling text on hover (tidy-nectarine / Awwwards touch) */
+.roll-wrap {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.roll-wrap > span {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.45s var(--ease-editorial);
+}
+.roll-wrap > span::after {
+  content: attr(data-c);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+.group:hover .roll-wrap > span,
+a:hover > .roll-wrap > span,
+button:hover > .roll-wrap > span {
+  transform: translateY(-100%);
+}
+
+/* Custom cursor */
+.has-cursor,
+.has-cursor a,
+.has-cursor button,
+.has-cursor [role="button"],
+.has-cursor [role="switch"] {
+  cursor: none;
+}
+.has-cursor input,
+.has-cursor textarea {
+  cursor: text;
+}
+
 .editorial-card {
   background-color: #ffffff;
   border: 1px solid rgba(18, 18, 18, 0.14);

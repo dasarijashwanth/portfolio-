@@ -73,8 +73,8 @@ export default function ExperienceSection() {
           {experience.map((item, idx) => (
             <motion.div
               key={`${item.role}-${item.org}`}
-              initial={prefersReduced ? false : { y: 18, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
+              initial={prefersReduced ? false : { y: 16 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, amount: 0.18 }}
               transition={{ duration: 0.45, delay: prefersReduced ? 0 : idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
               className="exp-row grid grid-cols-1 gap-4 border-b border-[#121212]/15 py-7 md:grid-cols-[200px_1fr_auto] md:items-start md:gap-8"

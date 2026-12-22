@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { FINISHES, useProFinish } from "@/lib/finishContext";
+import Roll from "@/components/ui/Roll";
+import { useProFinish } from "@/lib/finishContext";
 
 const NAV_LINKS = [
   { href: "#work", id: "work", label: "Work" },
@@ -23,7 +24,7 @@ const LABELS: Record<string, string> = {
 export default function Navbar() {
   const [active, setActive] = useState<string>("top");
   const [pct, setPct] = useState<number>(0);
-  const { finish, setFinish, tokens } = useProFinish();
+  const { tokens } = useProFinish();
 
   useEffect(() => {
     const ids = ["top", "work", "results", "systems", "experience", "skills", "contact"];
@@ -57,10 +58,10 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:px-6">
+      <header className="pointer-events-none fixed inset-x-0 top-3.5 z-50 px-3 sm:px-6">
         <nav
           aria-label="Primary navigation"
-          className="pointer-events-auto mx-auto flex max-w-[1220px] items-center justify-between gap-3 rounded-[20px] border border-white/15 bg-[#121212] px-4 py-2 text-[#ECEBE6]"
+          className="pointer-events-auto mx-auto flex max-w-[1220px] items-center justify-between gap-4 rounded-[20px] border border-white/15 bg-[#121212] px-4 py-2 text-[#ECEBE6]"
         >
           {/* Left: Monogram + Route breadcrumb */}
           <a href="#top" className="flex items-center gap-2.5 whitespace-nowrap">
@@ -72,71 +73,44 @@ export default function Navbar() {
             </span>
           </a>
 
-          {/* Center links */}
-          <ul className="hidden items-center gap-6 md:flex">
+          {/* Center links with letter roll */}
+          <ul className="hidden items-center gap-7 md:flex">
             {NAV_LINKS.map((link) => {
               const isActive = active === link.id;
               return (
                 <li key={link.id}>
                   <a
                     href={link.href}
-                    className={`text-[13px] font-medium transition-colors duration-150 ${
+                    className={`group text-[13px] font-medium transition-colors duration-150 ${
                       isActive ? "text-[#ECEBE6]" : "text-[#9A9890] hover:text-[#ECEBE6]"
                     }`}
                   >
-                    {link.label}
+                    <Roll text={link.label} />
                   </a>
                 </li>
               );
             })}
           </ul>
 
-          {/* Right status + progress % + accent switch + Let's talk */}
-          <div className="flex items-center gap-2.5">
-            <span className="hidden items-center gap-2 font-mono-label text-[11.5px] text-[#9A9890] xl:inline-flex">
+          {/* Right status + progress % + Let's talk */}
+          <div className="flex items-center gap-3.5">
+            <span className="hidden items-center gap-2 font-mono-label text-[11.5px] text-[#9A9890] lg:inline-flex">
               <span
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: tokens.accent }}
                 aria-hidden
               />
               <span>AI Engineer @ StylecraftUS</span>
-              <span className="ml-1 tabular-nums text-[#ECEBE6]">{String(pct).padStart(2, "0")}%</span>
+              <span className="ml-1.5 tabular-nums text-[#ECEBE6]">{String(pct).padStart(2, "0")}%</span>
             </span>
-
-            <div
-              className="hidden items-center gap-1 sm:flex"
-              role="group"
-              aria-label="Choose accent color"
-            >
-              {(["vermilion", "cobalt"] as const).map((key) => {
-                const f = FINISHES[key];
-                const isSelected = finish === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setFinish(key)}
-                    aria-label={`${f.label} accent`}
-                    aria-pressed={isSelected}
-                    className="grid h-6 w-6 place-items-center rounded-full text-[10px] font-bold text-white transition-transform hover:scale-105"
-                    style={{
-                      backgroundColor: f.swatch,
-                      boxShadow: isSelected ? "0 0 0 2px #ECEBE6" : undefined,
-                    }}
-                  >
-                    {key === "vermilion" ? "S" : "C"}
-                  </button>
-                );
-              })}
-            </div>
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[#ECEBE6] py-1 pl-3.5 pr-1 text-[12.5px] font-semibold text-[#121212] transition-colors hover:bg-white"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#ECEBE6] py-1 pl-3.5 pr-1 text-[12.5px] font-semibold text-[#121212] transition-colors hover:bg-white"
             >
-              <span>Let&apos;s talk</span>
+              <Roll text="Let's talk" />
               <span
-                className="grid h-6 w-6 place-items-center rounded-full text-[13px] font-bold text-white"
+                className="grid h-6 w-6 place-items-center rounded-full text-[13px] font-bold text-white transition-transform duration-200 group-hover:translate-x-0.5"
                 style={{ backgroundColor: tokens.swatch }}
                 aria-hidden
               >

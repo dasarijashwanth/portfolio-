@@ -5,6 +5,7 @@ import { LayerProvider } from "@astryxdesign/core/Layer";
 import { themes, defaultThemeSlug } from "@/astryx-themes";
 import { FinishProvider, useProFinish } from "@/lib/finishContext";
 import Navbar from "@/components/Navbar";
+import Cursor from "@/components/Cursor";
 
 type ColorMode = "light" | "dark";
 const ModeContext = createContext<{ mode: ColorMode; toggleMode: () => void }>({
@@ -95,6 +96,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
         <LayerProvider inset={{ blockStart: 64, blockEnd: 64 }}>
           <Navbar />
           <main>{children}</main>
+          <Cursor />
         </LayerProvider>
       </Theme>
     </ModeContext.Provider>
