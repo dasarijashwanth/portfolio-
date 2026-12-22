@@ -15,12 +15,12 @@ const ModeContext = createContext<{ mode: ColorMode; toggleMode: () => void }>({
 export const useColorMode = () => useContext(ModeContext);
 
 function ShellInner({ children }: { children: React.ReactNode }) {
-  const [mode, setMode] = useState<ColorMode>("dark");
+  const [mode, setMode] = useState<ColorMode>("light");
   const { tokens } = useProFinish();
 
   useEffect(() => {
-    document.documentElement.style.setProperty("--pro-accent", tokens.accent);
-  }, [tokens.accent]);
+    document.documentElement.style.setProperty("--accent-live", tokens.swatch);
+  }, [tokens.swatch]);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -83,7 +83,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const toggleMode = () => setMode((m) => (m === "dark" ? "light" : "dark"));
+  const toggleMode = () => setMode((m) => (m === "light" ? "dark" : "light"));
 
   return (
     <ModeContext.Provider value={{ mode, toggleMode }}>

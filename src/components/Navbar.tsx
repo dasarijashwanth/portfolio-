@@ -1,86 +1,87 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Button } from "@astryxdesign/core/Button";
-import { StatusDot } from "@astryxdesign/core/StatusDot";
-import { Theme } from "@astryxdesign/core/theme";
-import { themes, defaultThemeSlug } from "@/astryx-themes";
-import { profile } from "@/data/portfolio";
-import { useColorMode } from "@/components/AstryxShell";
-import { useProFinish } from "@/lib/finishContext";
-import BrandMark from "@/components/BrandMark";
+import { FINISHES, useProFinish } from "@/lib/finishContext";
 
 const NAV_LINKS = [
   { href: "#work", id: "work", label: "Work" },
-  { href: "#systems", id: "systems", label: "CraftLens" },
+  { href: "#results", id: "results", label: "Results" },
   { href: "#experience", id: "experience", label: "Timeline" },
-  { href: "#skills", id: "skills", label: "Specs" },
+  { href: "#skills", id: "skills", label: "Stack" },
   { href: "#contact", id: "contact", label: "Contact" },
 ];
 
+const LABELS: Record<string, string> = {
+  top: "Hero",
+  work: "Work",
+  results: "Results",
+  systems: "Systems",
+  experience: "Timeline",
+  skills: "Philosophy",
+  contact: "Contact",
+};
+
 export default function Navbar() {
-  const [active, setActive] = useState<string>("work");
-  const { mode, toggleMode } = useColorMode();
-  const { tokens } = useProFinish();
+  const [active, setActive] = useState<string>("top");
+  const [pct, setPct] = useState<number>(0);
+  const { finish, setFinish, tokens } = useProFinish();
 
   useEffect(() => {
+    const ids = ["top", "work", "results", "systems", "experience", "skills", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) setActive(entry.target.id);
         }
       },
-      { rootMargin: "-35% 0px -55% 0px" }
+      { rootMargin: "-30% 0px -60% 0px" }
     );
 
-    NAV_LINKS.forEach(({ id }) => {
+    ids.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
 
-    return () => observer.disconnect();
-  }, []);
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const val = max > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100))) : 0;
+      setPct(val);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
 
-  const isLight = mode === "light";
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   return (
     <>
-      <nav
-        aria-label="Primary navigation"
-        className={`fixed inset-x-0 top-0 z-50 h-[64px] border-b backdrop-blur-xl transition-colors duration-200 ${
-          isLight
-            ? "border-black/10 bg-[#f5f5f7]/80 text-[#1d1d1f]"
-            : "border-white/10 bg-black/75 text-[#f5f5f7]"
-        }`}
-      >
-        <div className="mx-auto flex h-full max-w-[1200px] items-center gap-4 px-4 sm:px-7">
-          <a
-            href="#top"
-            className="flex items-center gap-2.5 whitespace-nowrap font-display text-[17px] font-semibold tracking-tight"
-          >
-            <BrandMark accent={tokens.accent} size={30} />
-            <span>
-              <b className="mr-1.5 font-bold" style={{ color: tokens.textAccent }}>
-                {profile.brand}
-              </b>
-              {profile.name}
+      <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:px-6">
+        <nav
+          aria-label="Primary navigation"
+          className="pointer-events-auto mx-auto flex max-w-[1220px] items-center justify-between gap-3 rounded-[20px] border border-white/15 bg-[#121212] px-4 py-2 text-[#ECEBE6]"
+        >
+          {/* Left: Monogram + Route breadcrumb */}
+          <a href="#top" className="flex items-center gap-2.5 whitespace-nowrap">
+            <span className="font-display text-[17px] font-extrabold tracking-tight text-[#ECEBE6]">
+              DJ<sup className="ml-0.5 text-[10px] font-semibold">®</sup>
+            </span>
+            <span className="hidden font-mono-label text-[11.5px] text-[#8F8D85] sm:inline">
+              / Home / <span className="text-[#ECEBE6]">{LABELS[active] || "Hero"}</span>
             </span>
           </a>
 
-          <ul className="mx-auto hidden items-center gap-1 md:flex">
+          {/* Center links */}
+          <ul className="hidden items-center gap-6 md:flex">
             {NAV_LINKS.map((link) => {
               const isActive = active === link.id;
               return (
                 <li key={link.id}>
                   <a
                     href={link.href}
-                    className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                      isActive
-                        ? isLight
-                          ? "bg-black/10 text-[#1d1d1f]"
-                          : "bg-white/15 text-white"
-                        : isLight
-                        ? "text-[#6e6e73] hover:text-[#1d1d1f]"
-                        : "text-[#a1a1a6] hover:text-white"
+                    className={`text-[13px] font-medium transition-colors duration-150 ${
+                      isActive ? "text-[#ECEBE6]" : "text-[#9A9890] hover:text-[#ECEBE6]"
                     }`}
                   >
                     {link.label}
@@ -90,39 +91,66 @@ export default function Navbar() {
             })}
           </ul>
 
-          <div className="ml-auto flex items-center gap-2.5 md:ml-0">
-            <span
-              className={`hidden items-center gap-2 rounded-full border px-3 py-1 text-[12px] font-medium sm:inline-flex ${
-                isLight
-                  ? "border-black/10 bg-black/5 text-[#6e6e73]"
-                  : "border-white/10 bg-white/5 text-[#a1a1a6]"
-              }`}
-            >
-              <StatusDot variant="success" label="Open to work" isPulsing />
-              <span>Available</span>
+          {/* Right status + progress % + accent switch + Let's talk */}
+          <div className="flex items-center gap-2.5">
+            <span className="hidden items-center gap-2 font-mono-label text-[11.5px] text-[#9A9890] xl:inline-flex">
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: tokens.accent }}
+                aria-hidden
+              />
+              <span>AI Engineer @ StylecraftUS</span>
+              <span className="ml-1 tabular-nums text-[#ECEBE6]">{String(pct).padStart(2, "0")}%</span>
             </span>
 
-            <Theme theme={themes[defaultThemeSlug]} mode={mode}>
-              <Button
-                size="sm"
-                variant="secondary"
-                label={isLight ? "Dark" : "Light"}
-                onClick={toggleMode}
-                tooltip={`Switch to ${isLight ? "dark" : "light"} mode`}
-              />
-            </Theme>
+            <div
+              className="hidden items-center gap-1 sm:flex"
+              role="group"
+              aria-label="Choose accent color"
+            >
+              {(["vermilion", "cobalt"] as const).map((key) => {
+                const f = FINISHES[key];
+                const isSelected = finish === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setFinish(key)}
+                    aria-label={`${f.label} accent`}
+                    aria-pressed={isSelected}
+                    className="grid h-6 w-6 place-items-center rounded-full text-[10px] font-bold text-white transition-transform hover:scale-105"
+                    style={{
+                      backgroundColor: f.swatch,
+                      boxShadow: isSelected ? "0 0 0 2px #ECEBE6" : undefined,
+                    }}
+                  >
+                    {key === "vermilion" ? "S" : "C"}
+                  </button>
+                );
+              })}
+            </div>
+
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full bg-[#ECEBE6] py-1 pl-3.5 pr-1 text-[12.5px] font-semibold text-[#121212] transition-colors hover:bg-white"
+            >
+              <span>Let&apos;s talk</span>
+              <span
+                className="grid h-6 w-6 place-items-center rounded-full text-[13px] font-bold text-white"
+                style={{ backgroundColor: tokens.swatch }}
+                aria-hidden
+              >
+                →
+              </span>
+            </a>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
       {/* Mobile bottom dock */}
       <nav
         aria-label="Mobile navigation"
-        className={`fixed inset-x-0 bottom-0 z-50 flex border-t px-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-xl md:hidden ${
-          isLight
-            ? "border-black/10 bg-[#f5f5f7]/95 text-[#1d1d1f]"
-            : "border-white/10 bg-[#0b0b0e]/95 text-[#f5f5f7]"
-        }`}
+        className="fixed inset-x-0 bottom-0 z-50 flex border-t border-white/15 bg-[#121212] px-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] pt-1.5 text-[#ECEBE6] md:hidden"
       >
         {NAV_LINKS.map((link) => {
           const isActive = active === link.id;
@@ -131,13 +159,7 @@ export default function Navbar() {
               key={link.id}
               href={link.href}
               className={`flex min-h-[46px] flex-1 flex-col items-center justify-center rounded-xl px-1 text-[11px] font-semibold transition-colors ${
-                isActive
-                  ? isLight
-                    ? "bg-[#1d1d1f] text-white"
-                    : "bg-white text-black"
-                  : isLight
-                  ? "text-[#6e6e73]"
-                  : "text-[#a1a1a6]"
+                isActive ? "bg-[#ECEBE6] text-[#121212]" : "text-[#9A9890]"
               }`}
             >
               {link.label}

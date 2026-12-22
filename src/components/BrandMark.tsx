@@ -1,6 +1,6 @@
 export default function BrandMark({
-  accent = "#D9486C",
-  size = 32,
+  accent = "#FF4518",
+  size = 30,
 }: {
   accent?: string;
   size?: number;
@@ -13,28 +13,18 @@ export default function BrandMark({
       aria-hidden
       className="shrink-0"
     >
-      <rect width="40" height="40" rx="11" fill="#141418" />
-      <rect
-        x="1"
-        y="1"
-        width="38"
-        height="38"
-        rx="10"
-        fill="none"
-        stroke="#FFFFFF"
-        strokeOpacity="0.18"
-      />
-      <circle cx="20" cy="20" r="12" fill="none" stroke={accent} strokeWidth="1.6" strokeOpacity="0.85" />
-      <circle cx="20" cy="20" r="8" fill="none" stroke="#F5F5F7" strokeOpacity="0.28" strokeDasharray="3 3" />
+      <rect width="40" height="40" rx="10" fill="#121212" />
+      <rect x="1.5" y="1.5" width="37" height="37" rx="8.5" fill="none" stroke="#ECEBE6" strokeOpacity="0.2" />
+      <circle cx="31" cy="9" r="3.5" fill={accent} />
       <text
-        x="20"
-        y="24"
+        x="18"
+        y="25.5"
         textAnchor="middle"
-        fill="#F5F5F7"
-        fontSize="12.5"
-        fontWeight="700"
+        fill="#ECEBE6"
+        fontSize="14.5"
+        fontWeight="800"
         fontFamily="system-ui, -apple-system, sans-serif"
-        letterSpacing="-0.5"
+        letterSpacing="-0.8"
       >
         DJ
       </text>

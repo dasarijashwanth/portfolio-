@@ -1,82 +1,85 @@
 "use client";
-import { useEffect, useRef } from "react";
-import { Badge } from "@astryxdesign/core/Badge";
-import { Button } from "@astryxdesign/core/Button";
-import { ClickableCard } from "@astryxdesign/core/ClickableCard";
-import { profile, projects, stats } from "@/data/portfolio";
-import { FINISHES, useProFinish, type ProFinish } from "@/lib/finishContext";
-import { useColorMode } from "@/components/AstryxShell";
+import { useEffect, useRef, useState } from "react";
+import { profile } from "@/data/portfolio";
+import { useProFinish } from "@/lib/finishContext";
 
-const FINISH_LIST: ProFinish[] = ["burgundy", "glacier", "silver", "obsidian"];
+const LETTERS = ["J", "A", "S", "H", "U"] as const;
+
+const HERO_CARDS = [
+  {
+    id: "sc360",
+    index: "01 / 04",
+    title: "StyleCraft 360",
+    sub: "7-department KPI command center",
+    bg: "#121215",
+    fg: "#EDEAE3",
+    pill: "#FF4518",
+    tilt: "-rotate-3",
+    metric: "46 Tests · Live",
+  },
+  {
+    id: "craftlens",
+    index: "02 / 04",
+    title: "CraftLens",
+    sub: "3-phase competitive intelligence",
+    bg: "#C4F22E",
+    fg: "#121212",
+    pill: "#121212",
+    tilt: "rotate-2",
+    metric: "16+ Normalized SKUs",
+  },
+  {
+    id: "dj-finvault",
+    index: "03 / 04",
+    title: "DJ FinVault",
+    sub: "IPO board & 67 calculators",
+    bg: "#F8F7F4",
+    fg: "#121212",
+    pill: "#2541E8",
+    tilt: "-rotate-2",
+    metric: "9 IPO Registrars",
+  },
+  {
+    id: "scpro",
+    index: "04 / 04",
+    title: "StyleCraft Pro",
+    sub: "Cross-platform field rep PWA",
+    bg: "#EA9253",
+    fg: "#121212",
+    pill: "#121212",
+    tilt: "rotate-3",
+    metric: "Kotlin → Web PWA",
+  },
+] as const;
 
 export default function Hero() {
   const rootRef = useRef<HTMLElement>(null);
-  const headlineRef = useRef<HTMLDivElement>(null);
-  const plateauRef = useRef<HTMLDivElement>(null);
-  const irisRef = useRef<SVGGElement>(null);
-
-  const { finish, setFinish, tokens } = useProFinish();
-  const { mode } = useColorMode();
-  const isLight = mode === "light";
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const { tokens } = useProFinish();
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || !rootRef.current) return;
+    if (reduced || !rootRef.current || !stageRef.current) return;
 
-    let revert: (() => void) | null = null;
     let cancelled = false;
+    let revert: (() => void) | null = null;
 
     Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ default: gsap }, { ScrollTrigger }]) => {
       if (cancelled || !rootRef.current) return;
       gsap.registerPlugin(ScrollTrigger);
 
       const ctx = gsap.context(() => {
-        if (headlineRef.current) {
-          gsap.to(headlineRef.current, {
-            y: -36,
-            opacity: 0.35,
-            scale: 0.96,
-            ease: "none",
-            scrollTrigger: {
-              trigger: rootRef.current,
-              start: "top top",
-              end: "70% top",
-              scrub: true,
-            },
-          });
-        }
-
-        if (plateauRef.current) {
-          gsap.fromTo(
-            plateauRef.current,
-            { scale: 1.03, y: 14 },
-            {
-              scale: 0.95,
-              y: -26,
-              ease: "none",
-              scrollTrigger: {
-                trigger: plateauRef.current,
-                start: "top 75%",
-                end: "bottom top",
-                scrub: true,
-              },
-            }
-          );
-        }
-
-        if (irisRef.current) {
-          gsap.to(irisRef.current, {
-            rotation: 120,
-            transformOrigin: "50% 50%",
-            ease: "none",
-            scrollTrigger: {
-              trigger: rootRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: true,
-            },
-          });
-        }
+        gsap.to(stageRef.current, {
+          y: -28,
+          ease: "none",
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
       }, rootRef);
 
       revert = () => ctx.revert();
@@ -88,248 +91,172 @@ export default function Hero() {
     };
   }, []);
 
-  const featured = projects.slice(0, 3);
-  const openProjectModal = (id: string) => {
+  const openModal = (id: string) => {
     window.dispatchEvent(new CustomEvent("open-project", { detail: id }));
   };
+
+  const activeCard = HERO_CARDS[activeIdx];
+  const extrusionShadow = `3px 1.5px 0 ${tokens.swatch}, 6px 3px 0 ${tokens.swatch}, 9px 4.5px 0 ${tokens.swatch}, 12px 6px 0 ${tokens.swatch}`;
 
   return (
     <header
       ref={rootRef}
       id="top"
-      className="relative isolate overflow-hidden pb-16 pt-[calc(var(--nav-h)+56px)]"
-      style={{
-        backgroundColor: isLight ? "#f5f5f7" : "#000000",
-        color: isLight ? "#1d1d1f" : "#f5f5f7",
-      }}
+      className="relative bg-[#ECEBE6] pb-16 pt-[96px] text-[#121212] sm:pt-[108px] md:pb-24"
     >
-      <div className="mx-auto max-w-[1160px] px-4 text-center sm:px-7">
-        <div ref={headlineRef}>
-          <div className="inline-flex justify-center">
-            <Badge variant="neutral" label={profile.badge} />
-          </div>
+      <div className="mx-auto max-w-[1220px] px-4 sm:px-7">
+        {/* Centered Monospace Eyebrow */}
+        <p className="text-center font-mono-label text-[11.5px] uppercase tracking-[0.14em] text-[#5D5C57] sm:text-[13px]">
+          {profile.name} · AI ENGINEER AT STYLECRAFTUS · FLORIDA, US
+        </p>
 
-          <h1 className="mx-auto mt-6 max-w-[920px] font-display text-[clamp(44px,7.5vw,96px)] font-bold leading-[0.98] tracking-[-0.04em]">
-            {profile.heroLines.map((line, i) => (
-              <span key={line} className="block">
-                <span
-                  className={i < profile.heroLines.length - 1 ? "apple-metallic-text" : undefined}
-                  style={
-                    i === profile.heroLines.length - 1
-                      ? { color: isLight ? tokens.swatch : tokens.textAccent }
-                      : undefined
-                  }
-                >
-                  {line}
-                </span>
-              </span>
-            ))}
-          </h1>
+        {/* Accessible screen-reader primary heading */}
+        <h1 className="sr-only">
+          {profile.name} — {profile.role}
+        </h1>
 
-          <p
-            className={`mx-auto mt-6 max-w-[620px] font-sans text-[17px] leading-relaxed sm:text-[19.5px] ${
-              isLight ? "text-[#424245]" : "text-[#a1a1a6]"
-            }`}
-          >
-            {profile.heroLede}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button href="#work" variant="primary" size="lg" label="Explore Selected Work" />
-            <Button
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="secondary"
-              size="lg"
-              label="Download CV"
-            />
-            <Button href="#contact" variant="secondary" size="lg" label="Get in Touch" />
-          </div>
-
-          {/* Apple-style Finish Swatches */}
-          <div
-            className="mt-8 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-current/10 px-4 py-2"
-            style={{
-              borderColor: isLight ? "rgba(0,0,0,0.1)" : "rgba(255,255,255,0.12)",
-              backgroundColor: isLight ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.04)",
-            }}
-            role="group"
-            aria-label="Choose Pro Finish"
-          >
-            <span className={`mr-1.5 text-[12px] font-semibold ${isLight ? "text-[#6e6e73]" : "text-[#a1a1a6]"}`}>
-              Pro Finish
-            </span>
-            {FINISH_LIST.map((key) => {
-              const item = FINISHES[key];
-              const active = finish === key;
+        {/* Desktop & Tablet Monumental J A S H U + Interleaved Cards */}
+        <div
+          ref={stageRef}
+          className="relative mx-auto mt-10 hidden items-center justify-center md:flex md:py-4"
+        >
+          <div className="flex items-center justify-center">
+            {LETTERS.map((letter, idx) => {
+              const card = HERO_CARDS[idx];
               return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setFinish(key)}
-                  aria-label={`Select ${item.label} finish`}
-                  aria-pressed={active}
-                  className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium transition-all duration-150 ${
-                    active
-                      ? isLight
-                        ? "bg-black/10 text-[#1d1d1f]"
-                        : "bg-white/15 text-white"
-                      : isLight
-                      ? "text-[#6e6e73] hover:text-[#1d1d1f]"
-                      : "text-[#a1a1a6] hover:text-white"
-                  }`}
-                >
+                <div key={letter} className="flex items-center">
                   <span
-                    className="h-3.5 w-3.5 rounded-full border border-white/30"
-                    style={{
-                      backgroundColor: item.swatch,
-                      boxShadow: active ? `0 0 0 2px ${tokens.accent}` : undefined,
-                    }}
                     aria-hidden
-                  />
-                  <span>{item.label}</span>
-                </button>
+                    className="select-none font-display text-[clamp(96px,12.5vw,176px)] font-extrabold leading-[0.82] tracking-[-0.04em]"
+                    style={{ color: "#121212", textShadow: extrusionShadow }}
+                  >
+                    {letter}
+                  </span>
+
+                  {card && (
+                    <button
+                      type="button"
+                      onMouseEnter={() => setActiveIdx(idx)}
+                      onFocus={() => setActiveIdx(idx)}
+                      onClick={() => openModal(card.id)}
+                      className={`group relative z-10 -mx-2.5 flex h-[196px] w-[132px] shrink-0 flex-col justify-between rounded-[6px] border-4 border-white p-3 text-left shadow-[0_18px_36px_rgba(18,18,18,0.18)] transition-all duration-300 hover:z-20 hover:-translate-y-2 hover:rotate-0 lg:-mx-3 lg:h-[234px] lg:w-[156px] ${card.tilt}`}
+                      style={{ backgroundColor: card.bg, color: card.fg }}
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-mono-label text-[9.5px] uppercase opacity-75">
+                          {card.index}
+                        </span>
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: card.pill }}
+                          aria-hidden
+                        />
+                      </div>
+
+                      <div>
+                        <span className="block font-display text-[17px] font-bold leading-tight lg:text-[20px]">
+                          {card.title}
+                        </span>
+                        <span className="mt-1 block text-[11px] leading-snug opacity-80">
+                          {card.sub}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between border-t border-current/15 pt-2">
+                        <span className="font-mono-label text-[9.5px] font-semibold">
+                          {card.metric}
+                        </span>
+                        <span className="text-[12px] font-bold transition-transform group-hover:translate-x-0.5">
+                          ↗
+                        </span>
+                      </div>
+                    </button>
+                  )}
+                </div>
               );
             })}
           </div>
         </div>
 
-        {/* Apple Camera-Plateau Machined Showcase + Scrubbed Optical Core */}
-        <div
-          ref={plateauRef}
-          className={`apple-plateau relative mt-14 overflow-hidden rounded-[28px] border p-6 text-left sm:p-8 ${
-            isLight ? "border-black/10 bg-white" : "border-white/12 bg-[#0d0d11]"
-          }`}
-        >
-          <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-[260px_1fr]">
-            {/* Scrubbed Variable Aperture Optical Emblem */}
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-current/10 p-6 text-center"
-              style={{
-                borderColor: isLight ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.08)",
-                backgroundColor: isLight ? "rgba(0,0,0,0.02)" : "rgba(255,255,255,0.025)",
-              }}
+        {/* Mobile Monumental Wordmark + Clean 2x2 Project Cards */}
+        <div className="mt-7 md:hidden">
+          <div className="flex justify-center">
+            <span
+              aria-hidden
+              className="select-none font-display text-[76px] font-extrabold leading-[0.85] tracking-[-0.04em]"
+              style={{ color: "#121212", textShadow: extrusionShadow }}
             >
-              <svg width="136" height="136" viewBox="0 0 140 140" aria-hidden>
-                <circle
-                  cx="70"
-                  cy="70"
-                  r="60"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeOpacity="0.16"
-                  strokeWidth="1.5"
-                />
-                <circle
-                  cx="70"
-                  cy="70"
-                  r="48"
-                  fill="none"
-                  stroke={tokens.accent}
-                  strokeWidth="2"
-                  strokeOpacity="0.7"
-                />
-                <g ref={irisRef}>
-                  {[0, 60, 120, 180, 240, 300].map((deg) => (
-                    <path
-                      key={deg}
-                      d="M70 22 L92 44 L70 54 Z"
-                      fill={tokens.accent}
-                      fillOpacity="0.22"
-                      stroke={tokens.accent}
-                      strokeOpacity="0.6"
-                      strokeWidth="1"
-                      transform={`rotate(${deg} 70 70)`}
-                    />
-                  ))}
-                </g>
-                <circle cx="70" cy="70" r="18" fill={tokens.swatch} stroke="currentColor" strokeOpacity="0.25" />
-                <text
-                  x="70"
-                  y="75"
-                  textAnchor="middle"
-                  fill="#F5F5F7"
-                  fontSize="13"
-                  fontWeight="700"
-                  fontFamily="system-ui, sans-serif"
-                >
-                  DJ
-                </text>
-              </svg>
-              <span className={`mt-3 text-[12px] font-semibold ${isLight ? "text-[#6e6e73]" : "text-[#a1a1a6]"}`}>
-                Pro Architecture · {FINISHES[finish].label}
-              </span>
-            </div>
-
-            {/* Featured Production Systems Index */}
-            <div>
-              <div className="mb-4 flex items-center justify-between">
-                <span className={`text-[13px] font-semibold ${isLight ? "text-[#6e6e73]" : "text-[#a1a1a6]"}`}>
-                  Flagship Production Systems
-                </span>
-                <span className="text-[12px] font-semibold" style={{ color: isLight ? tokens.swatch : tokens.textAccent }}>
-                  Scroll &amp; inspect
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-                {featured.map((p) => (
-                  <ClickableCard
-                    key={p.id}
-                    label={`Open ${p.name} case study`}
-                    onClick={() => openProjectModal(p.id)}
-                    elevation="low"
-                    padding={4}
-                    width="100%"
-                    height="100%"
-                  >
-                    <div className="flex h-full flex-col justify-between gap-3">
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[15px] font-semibold text-[var(--color-text-primary)]">
-                            {p.name}
-                          </span>
-                          <Badge variant="neutral" label={p.year} />
-                        </div>
-                        <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
-                          {p.tagline}
-                        </p>
-                      </div>
-                      <span
-                        className="text-[12px] font-semibold"
-                        style={{ color: isLight ? tokens.swatch : tokens.textAccent }}
-                      >
-                        {p.metrics[0]?.v}
-                      </span>
-                    </div>
-                  </ClickableCard>
-                ))}
-              </div>
-            </div>
+              JASHU
+            </span>
           </div>
 
-          {/* 4-column Keynote Metrics Bar */}
-          <div
-            className="mt-6 grid grid-cols-2 gap-[1px] overflow-hidden rounded-2xl border sm:grid-cols-4"
-            style={{
-              borderColor: isLight ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.08)",
-              backgroundColor: isLight ? "rgba(0,0,0,0.06)" : "rgba(255,255,255,0.08)",
-            }}
-          >
-            {stats.map((s) => (
-              <div
-                key={s.label}
-                className="px-5 py-4"
-                style={{ backgroundColor: isLight ? "#ffffff" : "#0b0b0f" }}
+          <div className="mt-7 grid grid-cols-2 gap-3">
+            {HERO_CARDS.map((card, idx) => (
+              <button
+                key={card.id}
+                type="button"
+                onClick={() => {
+                  setActiveIdx(idx);
+                  openModal(card.id);
+                }}
+                className="flex min-h-[126px] flex-col justify-between rounded-xl border-2 border-white p-3.5 text-left shadow-[0_10px_24px_rgba(18,18,18,0.1)]"
+                style={{ backgroundColor: card.bg, color: card.fg }}
               >
-                <b className="block font-display text-[28px] font-bold leading-none tabular-nums sm:text-[34px]">
-                  {s.value}
-                </b>
-                <span className={`mt-1.5 block text-[12.5px] ${isLight ? "text-[#6e6e73]" : "text-[#a1a1a6]"}`}>
-                  {s.label}
-                </span>
-              </div>
+                <span className="font-mono-label text-[10px] opacity-75">{card.index}</span>
+                <div>
+                  <span className="block font-display text-[16px] font-bold leading-tight">
+                    {card.title}
+                  </span>
+                  <span className="mt-1 block text-[11px] leading-snug opacity-80">{card.sub}</span>
+                </div>
+              </button>
             ))}
+          </div>
+        </div>
+
+        {/* Crisp Statement Below Hero Wordmark */}
+        <p className="mx-auto mt-10 max-w-[660px] text-center font-display text-[clamp(22px,2.9vw,34px)] font-semibold leading-[1.18] tracking-[-0.025em] text-[#121212]">
+          I build AI platforms, ML models and dashboards for teams that ship every week.
+        </p>
+
+        {/* Bottom 3-Zone Caption + Primary CTA Bar */}
+        <div className="mt-10 grid grid-cols-1 items-center gap-6 border-t border-[#121212]/15 pt-6 md:grid-cols-[1fr_auto_1fr]">
+          <div>
+            <b className="block font-display text-[18px] font-bold text-[#121212]">
+              {activeCard.title}
+            </b>
+            <span className="font-mono-label text-[12px] text-[#5D5C57]">
+              {activeCard.index} · {activeCard.sub}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-start gap-4 md:justify-center">
+            <a
+              href="#work"
+              className="inline-flex items-center gap-3 rounded-full bg-[#121212] py-2 pl-5 pr-2 text-[14px] font-semibold text-[#ECEBE6] transition-transform hover:-translate-y-0.5"
+            >
+              <span>See selected work</span>
+              <span
+                className="grid h-8 w-8 place-items-center rounded-full text-[15px] text-white"
+                style={{ backgroundColor: tokens.swatch }}
+                aria-hidden
+              >
+                →
+              </span>
+            </a>
+
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[14px] font-semibold text-[#121212] underline underline-offset-4 hover:opacity-75"
+            >
+              Download CV
+            </a>
+          </div>
+
+          <div className="hidden text-right font-mono-label text-[12px] text-[#5D5C57] md:block">
+            M.S. FAU (3.88 GPA) · 10 LIVE SYSTEMS
           </div>
         </div>
       </div>

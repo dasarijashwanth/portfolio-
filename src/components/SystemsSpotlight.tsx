@@ -1,18 +1,18 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Theme } from "@astryxdesign/core/theme";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Card } from "@astryxdesign/core/Card";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
+import { Theme } from "@astryxdesign/core/theme";
 import { themes, defaultThemeSlug } from "@/astryx-themes";
 import { automations, craftlensPhases } from "@/data/portfolio";
 import { useProFinish } from "@/lib/finishContext";
 
-const APERTURE_LABELS = ["f/1.48 · Wide Discovery", "f/2.0 · Telemetry Lock", "f/4.0 · Precision Brief"];
+const PHASE_LABELS = ["01 · Discovery", "02 · Live Pricing", "03 · Deliverables"] as const;
 
 export default function SystemsSpotlight() {
   const stageRef = useRef<HTMLDivElement>(null);
-  const autoGridRef = useRef<HTMLDivElement>(null);
+  const autoListRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState(0);
   const [manualLock, setManualLock] = useState(false);
   const { tokens } = useProFinish();
@@ -31,29 +31,26 @@ export default function SystemsSpotlight() {
       const ctx = gsap.context(() => {
         ScrollTrigger.create({
           trigger: stageRef.current,
-          start: "top 65%",
+          start: "top 68%",
           end: "bottom 35%",
           onUpdate: (self) => {
             if (manualLock) return;
-            const idx = Math.min(
-              craftlensPhases.length - 1,
-              Math.floor(self.progress * craftlensPhases.length)
-            );
-            setPhase((prev) => (prev === idx ? prev : idx));
+            const next = Math.min(2, Math.floor(self.progress * 2.99));
+            setPhase(next);
           },
         });
 
-        if (autoGridRef.current) {
-          gsap.from(".pro-auto-card", {
-            y: 22,
+        if (autoListRef.current) {
+          gsap.from(".auto-row", {
+            y: 18,
             opacity: 0,
-            duration: 0.65,
+            duration: 0.55,
             ease: "power3.out",
             stagger: 0.06,
             clearProps: "transform,opacity",
             scrollTrigger: {
-              trigger: autoGridRef.current,
-              start: "top 85%",
+              trigger: autoListRef.current,
+              start: "top 86%",
               once: true,
             },
           });
@@ -77,32 +74,29 @@ export default function SystemsSpotlight() {
     <Theme theme={themes[defaultThemeSlug]} mode="dark">
       <section
         id="systems"
-        className="mt-16 border-y border-white/10 bg-[#07070a] py-20 text-[#f5f5f7] md:py-28"
+        className="bg-[#121212] py-20 text-[#ECEBE6] md:py-28"
       >
-        <div className="mx-auto max-w-[1160px] px-4 sm:px-7">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="mx-auto max-w-[1220px] px-4 sm:px-7">
+          <div className="flex flex-col justify-between gap-6 border-b border-white/15 pb-8 lg:flex-row lg:items-end">
             <div>
-              <p className="text-[13px] font-semibold tracking-wide" style={{ color: tokens.textAccent }}>
-                CraftLens Engine
+              <p className="font-mono-label text-[12px] uppercase tracking-[0.14em]" style={{ color: tokens.accentDarkText }}>
+                [ CRAFTLENS ENGINE · INTERNAL SYSTEMS ]
               </p>
-              <h2 className="apple-metallic-text mt-2 font-display text-[clamp(32px,4.8vw,56px)] font-bold leading-[1.03] tracking-[-0.03em]">
-                Variable-Aperture Intelligence.
+              <h2 className="mt-2 font-display text-[clamp(36px,5.2vw,64px)] font-bold leading-[0.98] tracking-[-0.03em] text-[#ECEBE6]">
+                Three phases. Zero guesswork.
               </h2>
-              <p className="mt-3 max-w-[580px] text-[#a1a1a6]">
-                A three-phase competitive intelligence engine and quiet scheduled workflows—shifting focus smoothly from broad market discovery to executive deliverables.
-              </p>
             </div>
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-[12.5px] font-semibold text-[#f5f5f7]">
-              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: tokens.accent }} aria-hidden />
-              <span>{APERTURE_LABELS[phase]}</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 font-mono-label text-[12px] text-[#ECEBE6]">
+              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: tokens.swatch }} aria-hidden />
+              <span>{PHASE_LABELS[phase]}</span>
             </div>
           </div>
 
-          {/* Interactive Scroll-Scrubbed 3-Phase Keynote Stage */}
+          {/* 3-Phase Interactive Stage */}
           <div
             ref={stageRef}
-            className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-[340px_1fr]"
+            className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-[330px_1fr]"
           >
             <div
               role="tablist"
@@ -123,31 +117,31 @@ export default function SystemsSpotlight() {
                     }}
                     className={`flex items-baseline gap-3 rounded-2xl border px-4 py-4 text-left transition-all duration-200 ${
                       active
-                        ? "bg-white/[0.09] text-[#f5f5f7]"
-                        : "border-white/10 bg-white/[0.03] text-[#a1a1a6] hover:bg-white/[0.06]"
+                        ? "bg-[#1C1C20] text-[#ECEBE6]"
+                        : "border-white/12 bg-[#161619] text-[#A19F98] hover:border-white/25"
                     }`}
-                    style={active ? { borderColor: tokens.accent } : undefined}
+                    style={active ? { borderColor: tokens.swatch } : undefined}
                   >
-                    <span className="font-display text-[18px] font-bold" style={{ color: tokens.textAccent }}>
+                    <span className="font-mono-label text-[14px] font-bold" style={{ color: tokens.accentDarkText }}>
                       {ph.step}
                     </span>
-                    <span className="text-[15px] font-semibold leading-snug">{ph.title}</span>
+                    <span className="font-display text-[15.5px] font-semibold leading-snug">{ph.title}</span>
                   </button>
                 );
               })}
             </div>
 
-            <Card padding={6} elevation="med" variant="default">
-              <div role="tabpanel" className="grid min-h-[260px] grid-cols-1 items-center gap-6 md:grid-cols-[1fr_140px]">
+            <Card padding={6} elevation="low">
+              <div role="tabpanel" className="grid min-h-[250px] grid-cols-1 items-center gap-6 md:grid-cols-[1fr_132px]">
                 <div className="flex h-full flex-col justify-between gap-5">
                   <div>
-                    <span className="text-[13px] font-semibold" style={{ color: tokens.textAccent }}>
-                      CraftLens · Phase {current.step} of 0{craftlensPhases.length}
+                    <span className="font-mono-label text-[12px] uppercase tracking-wider" style={{ color: tokens.accentDarkText }}>
+                      Phase {current.step} of 0{craftlensPhases.length}
                     </span>
-                    <h3 className="mt-2 font-display text-[clamp(24px,3vw,32px)] font-bold leading-tight">
+                    <h3 className="mt-2 font-display text-[clamp(24px,3vw,32px)] font-bold leading-tight text-[#EDEAE3]">
                       {current.title}
                     </h3>
-                    <p className="mt-3 max-w-[60ch] text-[15.5px] text-[var(--color-text-secondary)]">
+                    <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-[#A19F98]">
                       {current.summary}
                     </p>
                   </div>
@@ -167,72 +161,65 @@ export default function SystemsSpotlight() {
                   </div>
                 </div>
 
-                {/* Pro Optical Aperture Visualizer */}
+                {/* Solid Optical Visualizer (Zero Gradients) */}
                 <div className="hidden justify-center md:flex" aria-hidden>
-                  <svg width="128" height="128" viewBox="0 0 128 128">
-                    <circle cx="64" cy="64" r="56" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
-                    <circle cx="64" cy="64" r="44" fill="none" stroke={tokens.accent} strokeOpacity="0.6" strokeWidth="1.5" />
+                  <svg width="124" height="124" viewBox="0 0 128 128">
+                    <circle cx="64" cy="64" r="56" fill="none" stroke="rgba(236,235,230,0.16)" strokeWidth="1.5" />
+                    <circle cx="64" cy="64" r="42" fill="none" stroke={tokens.swatch} strokeWidth="2" />
                     <g
                       style={{
                         transform: `rotate(${irisRot}deg) scale(${irisScale})`,
                         transformOrigin: "64px 64px",
-                        transition: "transform 420ms cubic-bezier(0.28, 0.11, 0.32, 1)",
+                        transition: "transform 420ms cubic-bezier(0.16, 1, 0.3, 1)",
                       }}
                     >
                       {[0, 60, 120, 180, 240, 300].map((deg) => (
                         <path
                           key={deg}
                           d="M64 20 L84 42 L64 52 Z"
-                          fill={tokens.accent}
-                          fillOpacity="0.22"
-                          stroke={tokens.accent}
-                          strokeOpacity="0.7"
-                          strokeWidth="1"
+                          fill="none"
+                          stroke={tokens.swatch}
+                          strokeWidth="1.4"
                           transform={`rotate(${deg} 64 64)`}
                         />
                       ))}
                     </g>
-                    <circle cx="64" cy="64" r="10" fill={tokens.swatch} stroke="#f5f5f7" strokeOpacity="0.4" />
+                    <circle cx="64" cy="64" r="9" fill={tokens.swatch} />
                   </svg>
                 </div>
               </div>
             </Card>
           </div>
 
-          {/* Automations Bento Grid */}
-          <div className="mt-16 flex flex-wrap items-baseline justify-between gap-4">
-            <h3 className="font-display text-[clamp(24px,3vw,34px)] font-bold text-[#f5f5f7]">
-              Background Pipelines. Always On.
-            </h3>
-            <span className="text-[13.5px] text-[#a1a1a6]">
-              Apps Script · n8n · Apify · Workspace APIs
-            </span>
-          </div>
+          {/* Editorial Ruled Automations Ledger */}
+          <div className="mt-20">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5">
+              <h3 className="font-poster text-[clamp(36px,5vw,60px)] font-extrabold uppercase leading-none text-[#ECEBE6]">
+                AUTOMATION PIPELINES
+              </h3>
+              <span className="font-mono-label text-[12px] uppercase tracking-wider text-[#A19F98]">
+                [ APPS SCRIPT · N8N · APIFY ]
+              </span>
+            </div>
 
-          <div ref={autoGridRef} className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {automations.map((item) => (
-              <div key={item.name} className="pro-auto-card h-full">
-                <Card padding={5} elevation="low" height="100%">
-                  <div className="flex h-full flex-col justify-between gap-4">
-                    <div>
-                      <div className="mb-3 flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full" style={{ backgroundColor: tokens.accent }} aria-hidden />
-                        <span className="h-px flex-1 bg-white/15" aria-hidden />
-                        <span className="h-1.5 w-1.5 rounded-full bg-white/50" aria-hidden />
-                      </div>
-                      <h4 className="font-display text-[17px] font-bold">{item.name}</h4>
-                      <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--color-text-secondary)]">
-                        {item.detail}
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between gap-2 border-t border-[var(--color-border)] pt-3 text-[12.5px]">
-                      <span className="text-[var(--color-text-secondary)]">{item.stack}</span>
-                      <Badge variant="neutral" label={item.tag} />
-                    </div>
+            <div ref={autoListRef} className="border-t border-white/15">
+              {automations.map((item, idx) => (
+                <div
+                  key={item.name}
+                  className="auto-row grid grid-cols-1 items-baseline gap-3 border-b border-white/12 py-5 md:grid-cols-[72px_280px_1fr_auto]"
+                >
+                  <span className="font-mono-label text-[12px] text-[#A19F98]">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <h4 className="font-display text-[19px] font-bold text-[#ECEBE6]">{item.name}</h4>
+                  <p className="text-[14.5px] leading-relaxed text-[#A19F98]">{item.detail}</p>
+                  <div className="flex items-center gap-2 md:justify-end">
+                    <span className="font-mono-label text-[11.5px] text-[#A19F98]">{item.stack}</span>
+                    <Badge variant="neutral" label={item.tag} />
                   </div>
-                </Card>
-              </div>
-            ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

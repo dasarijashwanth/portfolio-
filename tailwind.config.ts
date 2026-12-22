@@ -11,6 +11,8 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-body)", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
         display: ["var(--font-display)", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        poster: ["var(--font-poster)", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
     },
   },

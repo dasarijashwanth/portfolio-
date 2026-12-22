@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useContext, useState } from "react";
 
-export type ProFinish = "burgundy" | "glacier" | "silver" | "obsidian";
+export type ProFinish = "vermilion" | "cobalt" | "obsidian" | "emerald";
 
 export const FINISHES: Record<
   ProFinish,
@@ -10,51 +10,41 @@ export const FINISHES: Record<
     label: string;
     swatch: string;
     accent: string;
-    accentSoft: string;
-    glow: string;
-    ring: string;
-    textAccent: string;
+    accentDarkText: string;
+    accentLightText: string;
   }
 > = {
-  burgundy: {
-    id: "burgundy",
-    label: "Burgundy",
-    swatch: "#8E1D39",
-    accent: "#D9486C",
-    accentSoft: "rgba(217, 72, 108, 0.16)",
-    glow: "rgba(142, 29, 57, 0.42)",
-    ring: "rgba(217, 72, 108, 0.45)",
-    textAccent: "#F47290",
+  vermilion: {
+    id: "vermilion",
+    label: "Signal",
+    swatch: "#FF4518",
+    accent: "#FF4518",
+    accentDarkText: "#FF6B47",
+    accentLightText: "#C92E0A",
   },
-  glacier: {
-    id: "glacier",
-    label: "Glacier",
-    swatch: "#9CC9EB",
-    accent: "#6BB8F2",
-    accentSoft: "rgba(107, 184, 242, 0.16)",
-    glow: "rgba(107, 184, 242, 0.34)",
-    ring: "rgba(156, 201, 235, 0.45)",
-    textAccent: "#9CD2FA",
-  },
-  silver: {
-    id: "silver",
-    label: "Silver",
-    swatch: "#D4D4D8",
-    accent: "#E4E4E7",
-    accentSoft: "rgba(228, 228, 231, 0.14)",
-    glow: "rgba(212, 212, 216, 0.25)",
-    ring: "rgba(228, 228, 231, 0.4)",
-    textAccent: "#F5F5F7",
+  cobalt: {
+    id: "cobalt",
+    label: "Cobalt",
+    swatch: "#2541E8",
+    accent: "#3B5BFF",
+    accentDarkText: "#8FA2FF",
+    accentLightText: "#1E36C9",
   },
   obsidian: {
     id: "obsidian",
-    label: "Black",
-    swatch: "#27272A",
-    accent: "#A1A1AA",
-    accentSoft: "rgba(161, 161, 170, 0.14)",
-    glow: "rgba(113, 113, 122, 0.28)",
-    ring: "rgba(161, 161, 170, 0.36)",
-    textAccent: "#D4D4D8",
+    label: "Ink",
+    swatch: "#121212",
+    accent: "#ECEBE6",
+    accentDarkText: "#EDEAE3",
+    accentLightText: "#121212",
+  },
+  emerald: {
+    id: "emerald",
+    label: "Lime",
+    swatch: "#0F8A4B",
+    accent: "#22C55E",
+    accentDarkText: "#4ADE80",
+    accentLightText: "#0C6E3B",
   },
 };
 
@@ -63,13 +53,13 @@ const FinishContext = createContext<{
   setFinish: (f: ProFinish) => void;
   tokens: (typeof FINISHES)[ProFinish];
 }>({
-  finish: "burgundy",
+  finish: "vermilion",
   setFinish: () => {},
-  tokens: FINISHES.burgundy,
+  tokens: FINISHES.vermilion,
 });
 
 export function FinishProvider({ children }: { children: React.ReactNode }) {
-  const [finish, setFinish] = useState<ProFinish>("burgundy");
+  const [finish, setFinish] = useState<ProFinish>("vermilion");
   return (
     <FinishContext.Provider value={{ finish, setFinish, tokens: FINISHES[finish] }}>
       {children}

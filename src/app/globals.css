@@ -12,19 +12,22 @@
   [data-astryx-theme="neutral"][data-theme] {
     --font-family-body: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-family-heading: var(--font-display), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --color-background-body: light-dark(#f5f5f7, #000000);
-    --color-background-surface: light-dark(#ffffff, #101014);
-    --color-background-card: light-dark(#ffffff, #141418);
-    --color-text-primary: light-dark(#1d1d1f, #f5f5f7);
-    --color-text-secondary: light-dark(#6e6e73, #a1a1a6);
-    --color-border: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.11));
-    --color-accent: light-dark(#8e1d39, #d9486c);
+    --color-background-body: light-dark(#ecebe6, #0e0e0e);
+    --color-background-surface: light-dark(#ffffff, #151517);
+    --color-background-card: light-dark(#ffffff, #161619);
+    --color-text-primary: light-dark(#121212, #edeae3);
+    --color-text-secondary: light-dark(#5d5c57, #a19f98);
+    --color-border: light-dark(rgba(18, 18, 18, 0.14), rgba(237, 234, 227, 0.14));
+    --color-accent: light-dark(#d93812, #ff4518);
   }
 }
 
 :root {
-  --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
-  --nav-h: 64px;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-h: 72px;
+  --paper: #ecebe6;
+  --ink: #121212;
+  --vermilion: #ff4518;
 }
 
 html.lenis,
@@ -36,14 +39,14 @@ html.lenis body {
 }
 
 html {
-  scroll-padding-top: calc(var(--nav-h) + 18px);
+  scroll-padding-top: calc(var(--nav-h) + 20px);
   overflow-x: clip;
 }
 
 body {
   font-family: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--color-background-body, #000000);
-  color: var(--color-text-primary, #f5f5f7);
+  background-color: var(--color-background-body, #ecebe6);
+  color: var(--color-text-primary, #121212);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -52,35 +55,53 @@ body {
   font-family: var(--font-display), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Apple Pro flat solid headlines (no gradients) */
-.apple-metallic-text {
-  color: #f5f5f7;
+.font-poster {
+  font-family: var(--font-poster), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-[data-theme="light"] .apple-metallic-text {
-  color: #1d1d1f;
+.font-mono-label {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-.apple-plateau {
-  background-color: #0d0d11;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 24px 60px -24px rgba(0, 0, 0, 0.85);
+/* 3D layered solid Vermilion block extrusion for hero letters (no gradients) */
+.jashu-letter-3d {
+  color: #121212;
+  text-shadow:
+    3px 1.5px 0 #ff4518,
+    6px 3px 0 #ff4518,
+    9px 4.5px 0 #ff4518,
+    12px 6px 0 #ff4518;
 }
 
-[data-theme="light"] .apple-plateau {
+/* Outlined editorial headline contrast */
+.outline-ink {
+  color: transparent;
+  -webkit-text-stroke: 1.75px #121212;
+}
+
+.outline-bone {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #edeae3;
+}
+
+.editorial-card {
   background-color: #ffffff;
-  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(18, 18, 18, 0.14);
+}
+
+.editorial-dark-card {
+  background-color: #161619;
+  border: 1px solid rgba(237, 234, 227, 0.14);
 }
 
 :focus-visible {
-  outline: 2px solid var(--pro-accent, #d9486c);
+  outline: 2px solid var(--accent-live, #ff4518);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 ::selection {
-  background: var(--pro-accent, #d9486c);
+  background: var(--accent-live, #ff4518);
   color: #ffffff;
 }
 
