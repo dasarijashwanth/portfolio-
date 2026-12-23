@@ -16,8 +16,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0b1120",
-          color: "#f8fafc",
+          backgroundColor: "#000000",
+          backgroundImage:
+            "radial-gradient(circle at 82% 20%, rgba(142, 29, 57, 0.42), transparent 46%), radial-gradient(circle at 18% 85%, rgba(156, 201, 235, 0.18), transparent 42%)",
+          color: "#f5f5f7",
           padding: "70px 80px",
           fontFamily: "sans-serif",
         }}
@@ -28,20 +30,20 @@ export default function OpenGraphImage() {
               width: "14px",
               height: "14px",
               borderRadius: "9999px",
-              backgroundColor: "#38bdf8",
+              backgroundColor: "#d9486c",
             }}
           />
-          <span style={{ fontSize: "24px", color: "#93c5fd", fontWeight: 600 }}>
+          <span style={{ fontSize: "24px", color: "#a1a1a6", fontWeight: 600 }}>
             {profile.brand} · {profile.role}
           </span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <span style={{ fontSize: "88px", fontWeight: 700, lineHeight: 0.96, letterSpacing: "-0.03em" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+          <span style={{ fontSize: "88px", fontWeight: 700, lineHeight: 0.96, letterSpacing: "-0.04em" }}>
             {profile.name}
           </span>
-          <span style={{ fontSize: "28px", color: "rgba(248, 250, 252, 0.78)", maxWidth: "820px" }}>
-            Precision internal AI tools, executive dashboards &amp; full-stack products.
+          <span style={{ fontSize: "28px", color: "#a1a1a6", maxWidth: "840px" }}>
+            AI systems, executive telemetry dashboards, and full-stack software built at Pro precision.
           </span>
         </div>
 
@@ -52,10 +54,10 @@ export default function OpenGraphImage() {
               style={{
                 padding: "10px 20px",
                 borderRadius: "9999px",
-                backgroundColor: "rgba(37, 99, 235, 0.16)",
-                border: "1px solid rgba(96, 165, 250, 0.4)",
+                backgroundColor: "rgba(255, 255, 255, 0.06)",
+                border: "1px solid rgba(255, 255, 255, 0.16)",
                 fontSize: "20px",
-                color: "#bfdbfe",
+                color: "#f5f5f7",
               }}
             >
               {t}

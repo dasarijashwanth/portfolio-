@@ -3,81 +3,104 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { Theme } from "@astryxdesign/core/theme";
 import { LayerProvider } from "@astryxdesign/core/Layer";
 import { themes, defaultThemeSlug } from "@/astryx-themes";
+import { FinishProvider, useProFinish } from "@/lib/finishContext";
 import Navbar from "@/components/Navbar";
 
 type ColorMode = "light" | "dark";
 const ModeContext = createContext<{ mode: ColorMode; toggleMode: () => void }>({
-  mode: "light",
+  mode: "dark",
   toggleMode: () => {},
 });
 
 export const useColorMode = () => useContext(ModeContext);
 
-export default function AstryxShell({ children }: { children: React.ReactNode }) {
-  const [mode, setMode] = useState<ColorMode>("light");
+function ShellInner({ children }: { children: React.ReactNode }) {
+  const [mode, setMode] = useState<ColorMode>("dark");
+  const { tokens } = useProFinish();
+
+  useEffect(() => {
+    document.documentElement.style.setProperty("--pro-accent", tokens.accent);
+  }, [tokens.accent]);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
 
     let cancelled = false;
-    let lenisInstance: { raf: (t: number) => void; scrollTo: (t: number | HTMLElement, opts?: { offset?: number; duration?: number }) => void; destroy: () => void } | null = null;
-    let rafId = 0;
+    let cleanupLenis: (() => void) | null = null;
 
-    const onAnchorClick = (e: MouseEvent) => {
-      const anchor = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[href^='#']");
-      if (!anchor || !lenisInstance) return;
-      const href = anchor.getAttribute("href");
-      if (!href || href.length < 2) return;
-      e.preventDefault();
-      if (href === "#top") {
-        lenisInstance.scrollTo(0, { duration: 0.85 });
-        return;
-      }
-      const target = document.querySelector(href);
-      if (target) {
-        lenisInstance.scrollTo(target as HTMLElement, { offset: -74, duration: 0.85 });
-      }
-    };
+    const timer = window.setTimeout(async () => {
+      const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("lenis"),
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+      if (cancelled) return;
 
-    const timer = window.setTimeout(() => {
-      import("lenis").then(({ default: Lenis }) => {
-        if (cancelled) return;
-        const lenis = new Lenis({
-          lerp: 0.1,
-          wheelMultiplier: 0.95,
-          anchors: true,
-        });
-        lenisInstance = lenis;
-        const raf = (time: number) => {
-          lenis.raf(time);
-          rafId = requestAnimationFrame(raf);
-        };
-        rafId = requestAnimationFrame(raf);
+      gsap.registerPlugin(ScrollTrigger);
+
+      const lenis = new Lenis({
+        lerp: 0.085,
+        wheelMultiplier: 0.92,
+        anchors: true,
       });
-    }, 300);
 
-    document.addEventListener("click", onAnchorClick);
+      lenis.on("scroll", ScrollTrigger.update);
+      const tick = (time: number) => lenis.raf(time * 1000);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+
+      const onAnchorClick = (e: MouseEvent) => {
+        const anchor = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[href^='#']");
+        if (!anchor) return;
+        const href = anchor.getAttribute("href");
+        if (!href || href.length < 2) return;
+        e.preventDefault();
+        if (href === "#top") {
+          lenis.scrollTo(0, { duration: 1.0 });
+          return;
+        }
+        const target = document.querySelector(href);
+        if (target) {
+          lenis.scrollTo(target as HTMLElement, { offset: -72, duration: 1.0 });
+        }
+      };
+
+      document.addEventListener("click", onAnchorClick);
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
+
+      cleanupLenis = () => {
+        document.removeEventListener("click", onAnchorClick);
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+      };
+    }, 180);
 
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
-      document.removeEventListener("click", onAnchorClick);
-      if (rafId) cancelAnimationFrame(rafId);
-      lenisInstance?.destroy();
+      cleanupLenis?.();
     };
   }, []);
 
-  const toggleMode = () => setMode((m) => (m === "light" ? "dark" : "light"));
+  const toggleMode = () => setMode((m) => (m === "dark" ? "light" : "dark"));
 
   return (
     <ModeContext.Provider value={{ mode, toggleMode }}>
       <Theme theme={themes[defaultThemeSlug]} mode={mode}>
-        <LayerProvider inset={{ blockStart: 68, blockEnd: 64 }}>
+        <LayerProvider inset={{ blockStart: 64, blockEnd: 64 }}>
           <Navbar />
           <main>{children}</main>
         </LayerProvider>
       </Theme>
     </ModeContext.Provider>
+  );
+}
+
+export default function AstryxShell({ children }: { children: React.ReactNode }) {
+  return (
+    <FinishProvider>
+      <ShellInner>{children}</ShellInner>
+    </FinishProvider>
   );
 }
