@@ -16,8 +16,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#ECEBE6",
-          color: "#121212",
+          backgroundColor: "#0b1120",
+          color: "#f8fafc",
           padding: "70px 80px",
           fontFamily: "sans-serif",
         }}
@@ -28,33 +28,34 @@ export default function OpenGraphImage() {
               width: "14px",
               height: "14px",
               borderRadius: "9999px",
-              backgroundColor: "#FF4518",
+              backgroundColor: "#38bdf8",
             }}
           />
-          <span style={{ fontSize: "22px", color: "#5D5C57", fontWeight: 600, letterSpacing: "0.08em" }}>
-            JASHWANTH DASARI · AI ENGINEER AT STYLECRAFTUS
+          <span style={{ fontSize: "24px", color: "#93c5fd", fontWeight: 600 }}>
+            {profile.brand} · {profile.role}
           </span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          <span style={{ fontSize: "96px", fontWeight: 800, lineHeight: 0.94, letterSpacing: "-0.04em" }}>
-            JASHU / DJ
+        <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+          <span style={{ fontSize: "88px", fontWeight: 700, lineHeight: 0.96, letterSpacing: "-0.03em" }}>
+            {profile.name}
           </span>
-          <span style={{ fontSize: "28px", color: "#5D5C57", maxWidth: "860px" }}>
-            Internal AI platforms, ML research, executive dashboards, and full-stack software built to ship.
+          <span style={{ fontSize: "28px", color: "rgba(248, 250, 252, 0.78)", maxWidth: "820px" }}>
+            Precision internal AI tools, executive dashboards &amp; full-stack products.
           </span>
         </div>
 
-        <div style={{ display: "flex", gap: "12px" }}>
+        <div style={{ display: "flex", gap: "14px" }}>
           {["StyleCraft 360", "CraftLens", "DJ FinVault", "StyleCraft Pro", "StylecraftReach"].map((t) => (
             <div
               key={t}
               style={{
                 padding: "10px 20px",
                 borderRadius: "9999px",
-                backgroundColor: "#121212",
+                backgroundColor: "rgba(37, 99, 235, 0.16)",
+                border: "1px solid rgba(96, 165, 250, 0.4)",
                 fontSize: "20px",
-                color: "#ECEBE6",
+                color: "#bfdbfe",
               }}
             >
               {t}
@@ -63,6 +64,6 @@ export default function OpenGraphImage() {
         </div>
       </div>
     ),
-    { ...size }
+    size
   );
 }

@@ -10,24 +10,15 @@
 @layer astryx-theme {
   html body [data-astryx-theme="neutral"],
   [data-astryx-theme="neutral"][data-theme] {
-    --font-family-body: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-family-heading: var(--font-display), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --color-background-body: light-dark(#ecebe6, #0e0e0e);
-    --color-background-surface: light-dark(#ffffff, #151517);
-    --color-background-card: light-dark(#ffffff, #161619);
-    --color-text-primary: light-dark(#121212, #edeae3);
-    --color-text-secondary: light-dark(#5d5c57, #a19f98);
-    --color-border: light-dark(rgba(18, 18, 18, 0.14), rgba(237, 234, 227, 0.14));
-    --color-accent: light-dark(#d93812, #ff4518);
+    --font-family-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    --font-family-heading: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    --color-accent: light-dark(#2563eb, #60a5fa);
   }
 }
 
 :root {
-  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
-  --nav-h: 72px;
-  --paper: #ecebe6;
-  --ink: #121212;
-  --vermilion: #ff4518;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-h: 68px;
 }
 
 html.lenis,
@@ -39,125 +30,53 @@ html.lenis body {
 }
 
 html {
-  scroll-padding-top: calc(var(--nav-h) + 20px);
+  scroll-padding-top: calc(var(--nav-h) + 18px);
   overflow-x: clip;
 }
 
 body {
-  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--color-background-body, #ecebe6);
-  color: var(--color-text-primary, #121212);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--color-background-body, #f8fafc);
+  color: var(--color-text-primary, #0f172a);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
 .font-display {
-  font-family: var(--font-display), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 }
 
-.font-poster {
-  font-family: var(--font-poster), -apple-system, BlinkMacSystemFont, sans-serif;
+/* Architectural obsidian navy & cobalt editorial surfaces */
+.hero-bg {
+  background:
+    radial-gradient(95% 80% at 88% 8%, rgba(37, 99, 235, 0.22) 0%, transparent 58%),
+    radial-gradient(75% 70% at 6% 95%, rgba(14, 165, 233, 0.14) 0%, transparent 55%),
+    linear-gradient(165deg, #0b1120 0%, #0f172a 60%, #111c33 100%);
 }
 
-.font-mono-label {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+.hero-grid-lines {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(80% 75% at 50% 30%, #000 15%, transparent 78%);
 }
 
-/* 3D layered solid Vermilion block extrusion for hero letters (no gradients) */
-.jashu-letter-3d {
-  color: #121212;
-  text-shadow:
-    3px 1.5px 0 #ff4518,
-    6px 3px 0 #ff4518,
-    9px 4.5px 0 #ff4518,
-    12px 6px 0 #ff4518;
-}
-
-/* Outlined editorial headline contrast */
-.outline-ink {
-  color: transparent;
-  -webkit-text-stroke: 1.75px #121212;
-}
-
-.outline-bone {
-  color: transparent;
-  -webkit-text-stroke: 1.5px #edeae3;
-}
-
-/* Rolling text on hover (tidy-nectarine / Awwwards touch) */
-.roll-wrap {
-  display: inline-flex;
-  overflow: hidden;
-  vertical-align: bottom;
-}
-.roll-wrap > span {
-  position: relative;
-  display: inline-block;
-  transition: transform 0.45s var(--ease-editorial);
-}
-.roll-wrap > span::after {
-  content: attr(data-c);
-  position: absolute;
-  left: 0;
-  top: 100%;
-}
-.group:hover .roll-wrap > span,
-a:hover > .roll-wrap > span,
-button:hover > .roll-wrap > span {
-  transform: translateY(-100%);
-}
-
-/* Custom cursor */
-.has-cursor,
-.has-cursor a,
-.has-cursor button,
-.has-cursor [role="button"],
-.has-cursor [role="switch"] {
-  cursor: none;
-}
-.has-cursor input,
-.has-cursor textarea {
-  cursor: text;
-}
-
-.editorial-card {
-  background-color: #ffffff;
-  border: 1px solid rgba(18, 18, 18, 0.14);
-}
-
-.editorial-dark-card {
-  background-color: #161619;
-  border: 1px solid rgba(237, 234, 227, 0.14);
+.systems-bg {
+  background:
+    radial-gradient(85% 75% at 92% 12%, rgba(37, 99, 235, 0.18), transparent 58%),
+    linear-gradient(172deg, #0b1120 0%, #0f172a 100%);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-live, #ff4518);
+  outline: 2px solid #2563eb;
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 ::selection {
-  background: var(--accent-live, #ff4518);
+  background: #2563eb;
   color: #ffffff;
-}
-
-@keyframes marquee-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-33.3333%, 0, 0);
-  }
-}
-
-.hero-marquee {
-  animation: marquee-scroll 24s linear infinite;
-  will-change: transform;
-}
-
-.editorial-marquee {
-  animation: marquee-scroll 30s linear infinite;
-  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
