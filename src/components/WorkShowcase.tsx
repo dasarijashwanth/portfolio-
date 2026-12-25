@@ -1,333 +1,228 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
-import dynamic from "next/dynamic";
-import { Badge } from "@astryxdesign/core/Badge";
-import { Button } from "@astryxdesign/core/Button";
-import { Card } from "@astryxdesign/core/Card";
-import { ClickableCard } from "@astryxdesign/core/ClickableCard";
-import { Tab, TabList } from "@astryxdesign/core/TabList";
-import { TextInput } from "@astryxdesign/core/TextInput";
-import { projects, type ProjectItem } from "@/data/portfolio";
-import ProjectArtwork from "@/components/ProjectArtwork";
-import { useProFinish } from "@/lib/finishContext";
-
-const ProjectDialog = dynamic(() => import("@/components/ProjectDialog"), {
-  ssr: false,
-});
-
-const TABS = [
-  { id: "all", label: "All" },
-  { id: "ai", label: "AI & ML" },
-  { id: "fullstack", label: "Full-Stack" },
-  { id: "mobile", label: "Mobile & PWA" },
-] as const;
-
-const statusVariant = (status: ProjectItem["status"]) => {
-  if (status === "Active") return "warning";
-  if (status === "Research" || status === "Completed") return "neutral";
-  return "info";
-};
-
-const initials = (n: string) =>
-  n
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0] || "")
-    .join("")
-    .toUpperCase();
+import { useState } from "react";
+import { projects } from "@/data/portfolio";
 
 export default function WorkShowcase() {
-  const rootRef = useRef<HTMLElement>(null);
-  const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("all");
-  const [view, setView] = useState<"cards" | "table">("cards");
-  const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<ProjectItem | null>(null);
-  const { tokens } = useProFinish();
+  const [selectedId, setSelectedId] = useState(projects[0].id);
+  const [expanded, setExpanded] = useState(false);
 
-  useEffect(() => {
-    const onOpen = (e: Event) => {
-      const id = (e as CustomEvent<string>).detail;
-      const found = projects.find((p) => p.id === id);
-      if (found) setSelected(found);
-    };
-    window.addEventListener("open-project", onOpen);
-    return () => window.removeEventListener("open-project", onOpen);
-  }, []);
+  const selected = projects.find((p) => p.id === selectedId) ?? projects[0];
 
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || !rootRef.current) return;
-
-    let cancelled = false;
-    let revert: (() => void) | null = null;
-
-    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ default: gsap }, { ScrollTrigger }]) => {
-      if (cancelled || !rootRef.current) return;
-      gsap.registerPlugin(ScrollTrigger);
-
-      const ctx = gsap.context(() => {
-        gsap.from(".pro-work-card", {
-          y: 26,
-          opacity: 0,
-          duration: 0.7,
-          ease: "power3.out",
-          stagger: 0.08,
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: ".pro-work-grid",
-            start: "top 85%",
-            once: true,
-          },
-        });
-      }, rootRef);
-
-      revert = () => ctx.revert();
-    });
-
-    return () => {
-      cancelled = true;
-      revert?.();
-    };
-  }, []);
-
-  const counts = useMemo(() => {
-    const map: Record<string, number> = { all: projects.length, ai: 0, fullstack: 0, mobile: 0 };
-    projects.forEach((p) => {
-      map[p.category] = (map[p.category] || 0) + 1;
-    });
-    return map;
-  }, []);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return projects.filter(
-      (p) =>
-        (tab === "all" || p.category === tab) &&
-        (!q || `${p.name} ${p.tagline} ${p.summary} ${p.stack.join(" ")}`.toLowerCase().includes(q))
-    );
-  }, [tab, query]);
+  const handleSelect = (id: string) => {
+    setSelectedId(id);
+    setExpanded(false);
+  };
 
   return (
-    <section
-      ref={rootRef}
-      id="work"
-      className="mx-auto max-w-[1160px] px-4 pb-12 pt-20 sm:px-7 md:pt-24"
-    >
-      <div>
-        <p className="text-[13px] font-semibold tracking-wide" style={{ color: tokens.accent }}>
-          Selected Work
-        </p>
-        <h2 className="apple-metallic-text mt-2 font-display text-[clamp(32px,4.6vw,56px)] font-bold leading-[1.03] tracking-[-0.03em]">
-          Built at Pro Scale.
-        </h2>
-        <p className="mt-3 max-w-[600px] text-[var(--color-text-secondary)]">
-          Internal AI platforms, ML models, computer vision research, field PWAs, and consumer fintech systems.
-        </p>
-      </div>
-
-      {/* Astryx TabList + View toggle + Search */}
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <TabList
-          value={tab}
-          onChange={(v) => setTab(v as (typeof TABS)[number]["id"])}
-          role="tablist"
-          hasDivider
-        >
-          {TABS.map((t) => (
-            <Tab key={t.id} value={t.id} label={`${t.label} (${counts[t.id]})`} />
-          ))}
-        </TabList>
-
-        <div className="flex items-center gap-1.5">
-          <Button
-            size="sm"
-            variant={view === "cards" ? "primary" : "secondary"}
-            label="Bento"
-            onClick={() => setView("cards")}
-          />
-          <Button
-            size="sm"
-            variant={view === "table" ? "primary" : "secondary"}
-            label="Specs"
-            onClick={() => setView("table")}
-          />
+    <section id="work" className="bg-[#F8F7F4] py-20 text-[#111827] md:py-28">
+      <div className="mx-auto max-w-[1260px] px-4 sm:px-7">
+        <div className="max-w-[680px]">
+          <h2 className="text-[clamp(40px,6vw,76px)] font-semibold leading-[1.02] tracking-[-0.045em] text-[#111827]">
+            Selected Work
+          </h2>
+          <p className="mt-3 text-[17px] leading-relaxed text-[#4B5563]">
+            A closer look at the problems I&apos;ve explored and the systems I&apos;ve built. Click any node on the map to inspect.
+          </p>
         </div>
 
-        <div className="w-full sm:ml-auto sm:w-[270px]">
-          <TextInput
-            type="search"
-            label="Search projects"
-            isLabelHidden
-            startIcon="search"
-            placeholder="Filter systems or stack…"
-            enterKeyHint="search"
-            value={query}
-            onChange={(val) => setQuery(val)}
-            width="100%"
-          />
-        </div>
-      </div>
-
-      {/* Bento Cards or Specs Table */}
-      {view === "table" ? (
-        <div className="mt-6">
-          <Card padding={0} elevation="low">
-            <div className="overflow-auto">
-              <table className="w-full min-w-[720px] border-collapse text-left text-[14px]">
-                <thead className="border-b border-[var(--color-border)] bg-[var(--color-background-body)] text-[12.5px] font-semibold text-[var(--color-text-secondary)]">
-                  <tr>
-                    <th className="px-4 py-3.5">System</th>
-                    <th className="px-4 py-3.5">Discipline</th>
-                    <th className="px-4 py-3.5">Status</th>
-                    <th className="px-4 py-3.5">Core Stack</th>
-                    <th className="px-4 py-3.5">Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filtered.map((p) => (
-                    <tr
-                      key={p.id}
-                      onClick={() => setSelected(p)}
-                      className="cursor-pointer border-b border-[var(--color-border)] last:border-b-0 transition-colors hover:bg-[var(--color-background-body)]/60"
-                    >
-                      <td className="px-4 py-3.5">
-                        <b className="font-semibold">{p.name}</b>
-                        <div className="text-[12.5px] text-[var(--color-text-secondary)]">{p.tagline}</div>
-                      </td>
-                      <td className="px-4 py-3.5 text-[var(--color-text-secondary)]">{p.categoryLabel}</td>
-                      <td className="px-4 py-3.5">
-                        <Badge variant={statusVariant(p.status)} label={p.status} />
-                      </td>
-                      <td className="px-4 py-3.5">
-                        <div className="flex flex-wrap gap-1.5">
-                          {p.stack.slice(0, 3).map((s) => (
-                            <Badge key={s} variant="neutral" label={s} />
-                          ))}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3.5" onClick={(e) => e.stopPropagation()}>
-                        {p.liveUrl ? (
-                          <Button
-                            size="sm"
-                            variant="primary"
-                            label="Live"
-                            href={p.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          />
-                        ) : (
-                          <Button size="sm" variant="secondary" label="Inspect" onClick={() => setSelected(p)} />
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {filtered.length === 0 && (
-                <p className="p-10 text-center text-[var(--color-text-secondary)]">No matching projects.</p>
-              )}
-            </div>
-          </Card>
-        </div>
-      ) : (
-        <div className="pro-work-grid mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((p, idx) => {
-            const isHeroFeature = tab === "all" && !query && (idx === 0 || idx === filtered.length - 1);
+        {/* Selector Chips */}
+        <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Projects">
+          {projects.map((p) => {
+            const active = p.id === selected.id;
             return (
-              <div
+              <button
                 key={p.id}
-                className={`pro-work-card flex h-full flex-col transition-transform duration-200 hover:-translate-y-1 ${
-                  isHeroFeature ? "lg:col-span-2" : ""
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => handleSelect(p.id)}
+                className={`rounded-full border px-3.5 py-1.5 font-mono text-[12px] transition-colors ${
+                  active
+                    ? "border-[#142E96] bg-[#142E96] text-white"
+                    : "border-black/12 bg-white text-[#374151] hover:border-black/30"
                 }`}
               >
-                <ClickableCard
-                  label={`Open ${p.name} case study`}
-                  onClick={() => setSelected(p)}
-                  elevation="low"
-                  padding={5}
-                  width="100%"
-                  height="100%"
-                >
-                  <div className="flex h-full flex-col gap-3.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12px] font-semibold text-[var(--color-text-secondary)]">
-                        {p.categoryLabel} · {p.year}
-                      </span>
-                      <Badge variant={statusVariant(p.status)} label={p.status} />
-                    </div>
-
-                    <div className="h-[106px] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-background-body)] px-3 py-2 text-[var(--color-text-primary)]">
-                      <ProjectArtwork kind={p.art} accent={tokens.accent} />
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      <span
-                        className="grid h-10 w-10 shrink-0 place-items-center rounded-[11px] border border-white/15 font-display text-[13px] font-bold text-[#f5f5f7]"
-                        style={{ backgroundColor: tokens.swatch }}
-                      >
-                        {initials(p.name)}
-                      </span>
-                      <div>
-                        <h3 className="font-display text-[18px] font-bold leading-tight">{p.name}</h3>
-                        <div className="text-[12.5px] font-medium" style={{ color: tokens.accent }}>
-                          {p.metrics[0]?.v || p.categoryLabel}
-                        </div>
-                      </div>
-                    </div>
-
-                    <p className="text-[14.5px] leading-relaxed text-[var(--color-text-secondary)]">
-                      {p.tagline}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {p.stack.slice(0, isHeroFeature ? 6 : 4).map((s) => (
-                        <Badge key={s} variant="neutral" label={s} />
-                      ))}
-                    </div>
-
-                    <div
-                      className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border)] pt-3"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <Button size="sm" variant="ghost" label="Case study" onClick={() => setSelected(p)} />
-                      <div className="flex gap-2">
-                        {p.liveUrl && (
-                          <Button
-                            size="sm"
-                            variant="primary"
-                            label="Visit Live"
-                            href={p.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          />
-                        )}
-                        {p.repoUrl && (
-                          <Button
-                            size="sm"
-                            variant="secondary"
-                            label="GitHub"
-                            href={p.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          />
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </ClickableCard>
-              </div>
+                {p.shortLabel}
+              </button>
             );
           })}
-          {filtered.length === 0 && (
-            <div className="col-span-full rounded-2xl border border-dashed border-[var(--color-border)] p-12 text-center text-[var(--color-text-secondary)]">
-              No projects match your filter.
-            </div>
-          )}
         </div>
-      )}
 
-      {selected && <ProjectDialog project={selected} onClose={() => setSelected(null)} />}
+        {/* Split Topographic Map + Project Inspector Card */}
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.08fr_0.92fr]">
+          {/* Interactive Topographic Contour Field */}
+          <div className="relative overflow-hidden rounded-2xl border border-black/12 bg-white p-4 sm:p-6">
+            <div className="mb-3 flex items-center justify-between font-mono text-[11.5px] text-[#6B7280]">
+              <span>project-topology · {projects.length} systems</span>
+              <span>click node to focus</span>
+            </div>
+
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-black/8 bg-[#FCFCFA]">
+              <svg
+                viewBox="0 0 100 100"
+                className="h-full w-full"
+                preserveAspectRatio="none"
+                aria-hidden
+              >
+                {/* Clean calm contour rings centered around key clusters */}
+                {[
+                  { cx: 28, cy: 42, rx: 12, ry: 9, c: "#1D4ED8", o: 0.14 },
+                  { cx: 28, cy: 42, rx: 20, ry: 15, c: "#1D4ED8", o: 0.1 },
+                  { cx: 28, cy: 42, rx: 29, ry: 22, c: "#111827", o: 0.08 },
+                  { cx: 66, cy: 28, rx: 11, ry: 8, c: "#1D4ED8", o: 0.14 },
+                  { cx: 66, cy: 28, rx: 19, ry: 14, c: "#111827", o: 0.08 },
+                  { cx: 46, cy: 70, rx: 13, ry: 9, c: "#C2410C", o: 0.13 },
+                  { cx: 46, cy: 70, rx: 22, ry: 16, c: "#111827", o: 0.07 },
+                  { cx: 74, cy: 64, rx: 10, ry: 8, c: "#111827", o: 0.08 },
+                ].map((el, i) => (
+                  <ellipse
+                    key={i}
+                    cx={el.cx}
+                    cy={el.cy}
+                    rx={el.rx}
+                    ry={el.ry}
+                    fill="none"
+                    stroke={el.c}
+                    strokeOpacity={el.o}
+                    strokeWidth="0.35"
+                  />
+                ))}
+
+                {/* Subtle hairline grid connectors */}
+                <path
+                  d="M28 42 L66 28 L60 48 L46 70 L20 74 Z M40 22 L66 28 M60 48 L74 64"
+                  fill="none"
+                  stroke="#111827"
+                  strokeOpacity="0.1"
+                  strokeWidth="0.25"
+                  strokeDasharray="1.2 1.2"
+                />
+              </svg>
+
+              {/* Clickable Plotted Project Nodes */}
+              {projects.map((p) => {
+                const active = p.id === selected.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => handleSelect(p.id)}
+                    style={{ left: `${p.mapX}%`, top: `${p.mapY}%` }}
+                    className="group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none"
+                  >
+                    <span className="flex flex-col items-center">
+                      <span
+                        className={`mb-1 whitespace-nowrap rounded-md border px-2 py-0.5 font-mono text-[11px] transition-all ${
+                          active
+                            ? "border-[#142E96] bg-white font-semibold text-[#111827]"
+                            : "border-black/10 bg-white/90 text-[#4B5563] group-hover:border-black/30 group-hover:text-[#111827]"
+                        }`}
+                      >
+                        {p.shortLabel}
+                      </span>
+                      <span
+                        className={`block rounded-full border-2 border-white transition-all ${
+                          active
+                            ? "h-4.5 w-4.5 scale-125 bg-[#142E96] ring-4 ring-[#142E96]/20"
+                            : "h-3 w-3 bg-[#111827]/70 group-hover:bg-[#142E96]"
+                        }`}
+                      />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Inspector Card */}
+          <article className="flex flex-col justify-between rounded-2xl border border-black/12 bg-white p-6 sm:p-8">
+            <div>
+              <p className="font-mono text-[12px] text-[#6B7280]">
+                {selected.slug} · {selected.category} · {selected.year}
+              </p>
+              <h3 className="mt-2 text-[26px] font-semibold tracking-[-0.03em] text-[#111827]">
+                {selected.name}
+              </h3>
+
+              <div className="mt-5 flex items-baseline gap-4 border-y border-black/10 py-4">
+                <span className="font-editorial-serif text-[clamp(44px,5vw,60px)] leading-none text-[#1D4ED8]">
+                  {selected.metricValue}
+                </span>
+                <span className="max-w-[26ch] text-[13.5px] leading-snug text-[#4B5563]">
+                  {selected.metricLabel}
+                </span>
+              </div>
+
+              <p className="mt-5 text-[15.5px] leading-relaxed text-[#374151]">
+                {selected.problem}
+              </p>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-[#4B5563]">
+                {selected.solution}
+              </p>
+
+              {/* Expandable How it was built */}
+              <div className="mt-5">
+                <button
+                  type="button"
+                  onClick={() => setExpanded((v) => !v)}
+                  aria-expanded={expanded}
+                  className="inline-flex items-center gap-2 font-mono text-[12.5px] font-medium text-[#111827] hover:text-[#142E96]"
+                >
+                  <span>{expanded ? "−" : "+"}</span>
+                  <span>How it was built</span>
+                </button>
+                {expanded && (
+                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed text-[#4B5563]">
+                    {selected.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-7 space-y-4">
+              <div className="flex flex-wrap gap-1.5">
+                {selected.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-md border border-black/12 bg-[#F8F7F4] px-2.5 py-1 font-mono text-[11.5px] text-[#374151]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              {(selected.liveUrl || selected.repoUrl) && (
+                <div className="flex flex-wrap gap-3 pt-1">
+                  {selected.liveUrl && (
+                    <a
+                      href={selected.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#142E96] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#1E40AF]"
+                    >
+                      <span>Open Live</span>
+                      <span aria-hidden>↗</span>
+                    </a>
+                  )}
+                  {selected.repoUrl && (
+                    <a
+                      href={selected.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-black/15 px-4 py-2 font-mono text-[12.5px] font-medium text-[#111827] transition-colors hover:border-black/40"
+                    >
+                      <span>GitHub</span>
+                      <span aria-hidden>↗</span>
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
   );
 }

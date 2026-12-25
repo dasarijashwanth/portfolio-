@@ -1,8 +1,7 @@
 import { ImageResponse } from "next/og";
-import { profile } from "@/data/portfolio";
 
 export const runtime = "edge";
-export const alt = `${profile.name} — ${profile.role}`;
+export const alt = "Jashwanth Dasari — AI Engineer & Data Scientist";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,56 +15,45 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#000000",
-          backgroundImage:
-            "radial-gradient(circle at 82% 20%, rgba(142, 29, 57, 0.42), transparent 46%), radial-gradient(circle at 18% 85%, rgba(156, 201, 235, 0.18), transparent 42%)",
-          color: "#f5f5f7",
-          padding: "70px 80px",
+          backgroundColor: "#F8F7F4",
+          color: "#111827",
+          padding: "72px 84px",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-          <div
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", fontSize: "22px", color: "#4B5563" }}>
+          <div style={{ width: "12px", height: "12px", borderRadius: "9999px", backgroundColor: "#142E96" }} />
+          <span>~/jashu · AI Engineer at StylecraftUS</span>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+          <span style={{ fontSize: "74px", fontWeight: 600, lineHeight: 1.04, letterSpacing: "-0.04em" }}>
+            Turning messy operations
+          </span>
+          <span style={{ fontSize: "74px", fontWeight: 600, lineHeight: 1.04, letterSpacing: "-0.04em" }}>
+            into sharp AI systems
+          </span>
+          <span
             style={{
-              width: "14px",
-              height: "14px",
-              borderRadius: "9999px",
-              backgroundColor: "#d9486c",
+              fontSize: "74px",
+              fontWeight: 600,
+              lineHeight: 1.08,
+              letterSpacing: "-0.04em",
+              backgroundColor: "#FDE087",
+              padding: "0 14px",
+              alignSelf: "flex-start",
             }}
-          />
-          <span style={{ fontSize: "24px", color: "#a1a1a6", fontWeight: 600 }}>
-            {profile.brand} · {profile.role}
+          >
+            that run themselves.
           </span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          <span style={{ fontSize: "88px", fontWeight: 700, lineHeight: 0.96, letterSpacing: "-0.04em" }}>
-            {profile.name}
-          </span>
-          <span style={{ fontSize: "28px", color: "#a1a1a6", maxWidth: "840px" }}>
-            AI systems, executive telemetry dashboards, and full-stack software built at Pro precision.
-          </span>
-        </div>
-
-        <div style={{ display: "flex", gap: "14px" }}>
-          {["StyleCraft 360", "CraftLens", "DJ FinVault", "StyleCraft Pro", "StylecraftReach"].map((t) => (
-            <div
-              key={t}
-              style={{
-                padding: "10px 20px",
-                borderRadius: "9999px",
-                backgroundColor: "rgba(255, 255, 255, 0.06)",
-                border: "1px solid rgba(255, 255, 255, 0.16)",
-                fontSize: "20px",
-                color: "#f5f5f7",
-              }}
-            >
-              {t}
-            </div>
-          ))}
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "20px", color: "#4B5563" }}>
+          <span>Dasari Jashwanth · M.S. Data Science, FAU (3.88 GPA)</span>
+          <span>Boca Raton / Delray Beach, FL</span>
         </div>
       </div>
     ),
-    size
+    { ...size }
   );
 }

@@ -1,26 +1,19 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Button } from "@astryxdesign/core/Button";
-import { StatusDot } from "@astryxdesign/core/StatusDot";
-import { Theme } from "@astryxdesign/core/theme";
-import { themes, defaultThemeSlug } from "@/astryx-themes";
 import { profile } from "@/data/portfolio";
-import { useColorMode } from "@/components/AstryxShell";
-import { useProFinish } from "@/lib/finishContext";
-import BrandMark from "@/components/BrandMark";
 
-const NAV_LINKS = [
-  { href: "#work", id: "work", label: "Work" },
-  { href: "#systems", id: "systems", label: "CraftLens" },
-  { href: "#experience", id: "experience", label: "Timeline" },
-  { href: "#skills", id: "skills", label: "Specs" },
-  { href: "#contact", id: "contact", label: "Contact" },
-];
+const NAV_ITEMS = [
+  { id: "hero", label: "Intro" },
+  { id: "about", label: "About" },
+  { id: "work", label: "Projects" },
+  { id: "research", label: "Research" },
+  { id: "experience", label: "Experience" },
+  { id: "toolkit", label: "Toolkit" },
+  { id: "contact", label: "Contact" },
+] as const;
 
 export default function Navbar() {
-  const [active, setActive] = useState<string>("work");
-  const { mode, toggleMode } = useColorMode();
-  const { tokens } = useProFinish();
+  const [active, setActive] = useState<string>("hero");
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -32,7 +25,7 @@ export default function Navbar() {
       { rootMargin: "-35% 0px -55% 0px" }
     );
 
-    NAV_LINKS.forEach(({ id }) => {
+    NAV_ITEMS.forEach(({ id }) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
@@ -40,107 +33,82 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  const isLight = mode === "light";
-
   return (
     <>
-      <nav
-        aria-label="Primary navigation"
-        className={`fixed inset-x-0 top-0 z-50 h-[64px] border-b backdrop-blur-xl transition-colors duration-200 ${
-          isLight
-            ? "border-black/10 bg-[#f5f5f7]/80 text-[#1d1d1f]"
-            : "border-white/10 bg-black/75 text-[#f5f5f7]"
-        }`}
-      >
-        <div className="mx-auto flex h-full max-w-[1200px] items-center gap-4 px-4 sm:px-7">
+      <header className="pointer-events-none fixed inset-x-0 top-4 z-50 px-4 sm:px-7">
+        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-3">
+          {/* Left Pill */}
           <a
-            href="#top"
-            className="flex items-center gap-2.5 whitespace-nowrap font-display text-[17px] font-semibold tracking-tight"
+            href="#hero"
+            className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/95 px-4 py-2 font-mono text-[13px] font-medium text-[#111827] backdrop-blur-sm transition-colors hover:border-black/25"
           >
-            <BrandMark accent={tokens.accent} size={30} />
-            <span>
-              <b className="mr-1.5 font-bold" style={{ color: tokens.textAccent }}>
-                {profile.brand}
-              </b>
-              {profile.name}
-            </span>
+            <span className="h-2 w-2 rounded-full bg-[#142E96]" aria-hidden />
+            <span>~/{profile.slug}</span>
           </a>
 
-          <ul className="mx-auto hidden items-center gap-1 md:flex">
-            {NAV_LINKS.map((link) => {
-              const isActive = active === link.id;
+          {/* Center Pill Navigation */}
+          <nav
+            aria-label="Primary navigation"
+            className="pointer-events-auto hidden items-center gap-0.5 rounded-full border border-black/10 bg-white/95 p-1 backdrop-blur-sm lg:flex"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive = active === item.id;
               return (
-                <li key={link.id}>
-                  <a
-                    href={link.href}
-                    className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                      isActive
-                        ? isLight
-                          ? "bg-black/10 text-[#1d1d1f]"
-                          : "bg-white/15 text-white"
-                        : isLight
-                        ? "text-[#6e6e73] hover:text-[#1d1d1f]"
-                        : "text-[#a1a1a6] hover:text-white"
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[12px] transition-colors ${
+                    isActive
+                      ? "bg-[#FDE8E2] font-medium text-[#9A3412]"
+                      : "text-[#4B5563] hover:text-[#111827]"
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      isActive ? "bg-[#C2410C]" : "bg-[#9CA3AF]/60"
                     }`}
-                  >
-                    {link.label}
-                  </a>
-                </li>
+                    aria-hidden
+                  />
+                  <span>{item.label}</span>
+                </a>
               );
             })}
-          </ul>
+          </nav>
 
-          <div className="ml-auto flex items-center gap-2.5 md:ml-0">
-            <span
-              className={`hidden items-center gap-2 rounded-full border px-3 py-1 text-[12px] font-medium sm:inline-flex ${
-                isLight
-                  ? "border-black/10 bg-black/5 text-[#6e6e73]"
-                  : "border-white/10 bg-white/5 text-[#a1a1a6]"
-              }`}
-            >
-              <StatusDot variant="success" label="Open to work" isPulsing />
-              <span>Available</span>
-            </span>
-
-            <Theme theme={themes[defaultThemeSlug]} mode={mode}>
-              <Button
-                size="sm"
-                variant="secondary"
-                label={isLight ? "Dark" : "Light"}
-                onClick={toggleMode}
-                tooltip={`Switch to ${isLight ? "dark" : "light"} mode`}
-              />
-            </Theme>
-          </div>
+          {/* Right Download CV Cobalt Pill */}
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pointer-events-auto inline-flex items-center rounded-full bg-[#142E96] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#1E40AF]"
+          >
+            Download CV
+          </a>
         </div>
-      </nav>
+      </header>
 
-      {/* Mobile bottom dock */}
+      {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
-        className={`fixed inset-x-0 bottom-0 z-50 flex border-t px-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-xl md:hidden ${
-          isLight
-            ? "border-black/10 bg-[#f5f5f7]/95 text-[#1d1d1f]"
-            : "border-white/10 bg-[#0b0b0e]/95 text-[#f5f5f7]"
-        }`}
+        className="fixed inset-x-0 bottom-0 z-50 flex border-t border-black/10 bg-[#F8F7F4]/95 px-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-md md:hidden"
       >
-        {NAV_LINKS.map((link) => {
-          const isActive = active === link.id;
+        {[
+          { id: "work", label: "Work" },
+          { id: "research", label: "Research" },
+          { id: "experience", label: "Exp" },
+          { id: "toolkit", label: "Tools" },
+          { id: "contact", label: "Contact" },
+        ].map((item) => {
+          const isActive = active === item.id;
           return (
             <a
-              key={link.id}
-              href={link.href}
-              className={`flex min-h-[46px] flex-1 flex-col items-center justify-center rounded-xl px-1 text-[11px] font-semibold transition-colors ${
-                isActive
-                  ? isLight
-                    ? "bg-[#1d1d1f] text-white"
-                    : "bg-white text-black"
-                  : isLight
-                  ? "text-[#6e6e73]"
-                  : "text-[#a1a1a6]"
+              key={item.id}
+              href={`#${item.id}`}
+              className={`flex min-h-[42px] flex-1 items-center justify-center rounded-full font-mono text-[11px] font-medium transition-colors ${
+                isActive ? "bg-[#142E96] text-white" : "text-[#4B5563]"
               }`}
             >
-              {link.label}
+              {item.label}
             </a>
           );
         })}

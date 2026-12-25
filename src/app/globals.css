@@ -10,21 +10,29 @@
 @layer astryx-theme {
   html body [data-astryx-theme="neutral"],
   [data-astryx-theme="neutral"][data-theme] {
-    --font-family-body: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-family-heading: var(--font-display), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --color-background-body: light-dark(#f5f5f7, #000000);
-    --color-background-surface: light-dark(#ffffff, #101014);
-    --color-background-card: light-dark(#ffffff, #141418);
-    --color-text-primary: light-dark(#1d1d1f, #f5f5f7);
-    --color-text-secondary: light-dark(#6e6e73, #a1a1a6);
-    --color-border: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.11));
-    --color-accent: light-dark(#8e1d39, #d9486c);
+    --font-family-body: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+    --font-family-heading: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+    --color-background-body: light-dark(#f8f7f4, #111318);
+    --color-background-surface: light-dark(#ffffff, #181b22);
+    --color-background-card: light-dark(#ffffff, #1c2028);
+    --color-text-primary: light-dark(#111827, #f3f4f6);
+    --color-text-secondary: light-dark(#4b5563, #9ca3af);
+    --color-border: light-dark(rgba(17, 24, 39, 0.12), rgba(255, 255, 255, 0.14));
+    --color-accent: light-dark(#1e3a8a, #60a5fa);
   }
 }
 
 :root {
-  --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
-  --nav-h: 64px;
+  --paper: #f8f7f4;
+  --ink: #111827;
+  --muted: #4b5563;
+  --subtle: #6b7280;
+  --cobalt: #1d4ed8;
+  --cobalt-deep: #142e96;
+  --rust: #c2410c;
+  --rust-soft: #fde8e2;
+  --highlight: #fde087;
+  --line: rgba(17, 24, 39, 0.12);
 }
 
 html.lenis,
@@ -36,52 +44,60 @@ html.lenis body {
 }
 
 html {
-  scroll-padding-top: calc(var(--nav-h) + 18px);
+  scroll-padding-top: 84px;
   overflow-x: clip;
 }
 
 body {
-  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--color-background-body, #000000);
-  color: var(--color-text-primary, #f5f5f7);
+  font-family: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-.font-display {
-  font-family: var(--font-display), -apple-system, BlinkMacSystemFont, sans-serif;
+.font-editorial-serif {
+  font-family: var(--font-instrument-serif), Georgia, serif;
 }
 
-/* Apple Pro flat solid headlines (no gradients) */
-.apple-metallic-text {
-  color: #f5f5f7;
+.highlighter {
+  background-color: var(--highlight);
+  padding: 0 0.16em 0.06em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
-[data-theme="light"] .apple-metallic-text {
-  color: #1d1d1f;
+@keyframes scroll-cue-pulse {
+  0% {
+    transform: scaleY(0.25);
+    transform-origin: top;
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.25);
+    transform-origin: bottom;
+    opacity: 0.4;
+  }
 }
 
-.apple-plateau {
-  background-color: #0d0d11;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 24px 60px -24px rgba(0, 0, 0, 0.85);
-}
-
-[data-theme="light"] .apple-plateau {
-  background-color: #ffffff;
-  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.12);
+.scroll-cue-line {
+  animation: scroll-cue-pulse 2.1s ease-in-out infinite;
 }
 
 :focus-visible {
-  outline: 2px solid var(--pro-accent, #d9486c);
+  outline: 2px solid var(--cobalt-deep);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 ::selection {
-  background: var(--pro-accent, #d9486c);
-  color: #ffffff;
+  background-color: var(--highlight);
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

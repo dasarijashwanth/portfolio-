@@ -1,29 +1,45 @@
-export type ProjectArtKind = "bars" | "radar" | "vault" | "phone" | "network" | "wave";
-
 export type ProjectItem = {
   id: string;
+  slug: string;
+  shortLabel: string;
   name: string;
-  category: "ai" | "fullstack" | "mobile";
-  categoryLabel: string;
-  status: "Live" | "Production" | "Active" | "Published" | "Research" | "Completed";
-  year: string;
-  art: ProjectArtKind;
-  tagline: string;
-  summary: string;
+  category: string;
+  metricValue: string;
+  metricLabel: string;
+  problem: string;
+  solution: string;
+  highlights: string[];
+  stack: string[];
   liveUrl?: string;
   repoUrl?: string;
-  stack: string[];
-  highlights: string[];
-  metrics: { k: string; v: string }[];
+  year: string;
+  mapX: number;
+  mapY: number;
+};
+
+export type ResearchItem = {
+  id: string;
+  shortLabel: string;
+  title: string;
+  summary: string;
+  meta: string;
+  linkLabel?: string;
+  linkUrl?: string;
+  beforeLabel: string;
+  afterLabel: string;
+  caption: string;
+  accent: string;
+  kind: "parking" | "rfid" | "maternal" | "medical";
 };
 
 export type ExperienceItem = {
-  period: string;
+  year: string;
   role: string;
   org: string;
-  type: string;
+  bigNumber: string;
+  bigLabel: string;
   summary: string;
-  tags: string[];
+  stack: string;
 };
 
 export type EducationItem = {
@@ -31,16 +47,6 @@ export type EducationItem = {
   degree: string;
   institution: string;
   score: string;
-  focus: string;
-};
-
-export type PublicationItem = {
-  title: string;
-  venue: string;
-  date: string;
-  metrics: string;
-  summary: string;
-  doiUrl: string;
 };
 
 export type SocialLink = {
@@ -51,496 +57,369 @@ export type SocialLink = {
 };
 
 export const profile = {
-  brand: "DJ",
+  slug: "jashu",
+  handle: "dasari-jashwanth",
   name: "Dasari Jashwanth",
-  shortName: "Jashu",
-  role: "AI Engineer & Data Scientist",
-  badge: "AI Engineer at StylecraftUS",
-  heroLines: ["Intelligence.", "Engineered Pro.", "Built to ship."],
-  heroLede:
-    "AI Engineer & Data Science M.S. (FAU) building internal AI platforms, executive telemetry dashboards, ML models, and automated workflows that replace manual work.",
-  location: "Boca Raton / Delray Beach, FL · United States",
+  role: "AI Engineer at StylecraftUS",
+  tagline: "AI Engineer · ML, GenAI & Full-Stack",
   email: "jashwanthdasari143@gmail.com",
+  location: "Boca Raton / Delray Beach, FL",
   resumeUrl: "https://dasarijashwanth.github.io/Portfolio-Website-1/files/JashuResume.pdf",
-  availability: "Open to Full-Time Data Science & AI Engineering Roles",
-  aboutQuote:
-    "Automate the manual work. Put real data on top.",
-  aboutSummary: [
-    "AI Engineer at StylecraftUS and M.S. Data Science grad (FAU, 3.88 GPA). I replace weekly spreadsheet work with grounded AI tools, ML models, and fast dashboards."
-  ],
-  focusAreas: [
-    {
-      title: "AI & ML Systems",
-      detail: "Claude API, MCP agents, TensorFlow & OpenCV."
-    },
-    {
-      title: "Full-Stack & Analytics",
-      detail: "Next.js, SQL, Power BI, Tableau & offline PWAs."
-    },
-    {
-      title: "Workflow Automation",
-      detail: "Apps Script, n8n & Apify pipelines."
-    }
-  ]
+  availability: "Open to full-time AI Engineering & Data Science roles",
+  heroLines: ["Turning messy operations", "into sharp AI systems"],
+  heroHighlight: "that run themselves.",
+  aboutText:
+    "AI Engineer at StylecraftUS and M.S. Data Science & Analytics graduate from Florida Atlantic University (3.88 GPA). I take manual weekly workflows, messy datasets, and fragmented tools and turn them into clean AI platforms, predictive models, and dashboards leadership can trust.",
 };
 
-export const socialLinks: SocialLink[] = [
-  {
-    id: "linkedin",
-    label: "LinkedIn",
-    handle: "in/jashwanthdasari2001",
-    url: "https://www.linkedin.com/in/jashwanthdasari2001"
-  },
-  {
-    id: "github",
-    label: "GitHub",
-    handle: "github.com/dasarijashwanth",
-    url: "https://github.com/dasarijashwanth"
-  },
-  {
-    id: "profile",
-    label: "Profile Card",
-    handle: "jashwanth-dasari-profile-card.netlify.app",
-    url: "https://jashwanth-dasari-profile-card.netlify.app/"
-  },
-  {
-    id: "gdg",
-    label: "Google Dev (GDG)",
-    handle: "g.dev/JashwanthDasari",
-    url: "https://g.dev/JashwanthDasari"
-  },
-  {
-    id: "instagram",
-    label: "Instagram",
-    handle: "@dasarijashwanth",
-    url: "https://www.instagram.com/dasarijashwanth"
-  }
-];
-
-export const stats = [
-  { value: "10", label: "AI, ML & full-stack systems" },
-  { value: "3.88", label: "M.S. Data Science GPA (FAU)" },
-  { value: "2", label: "published research papers" },
-  { value: "67", label: "calculators in DJ FinVault" }
-];
-
-export const ticker = [
-  { name: "Next.js & React", tag: "Frontend" },
-  { name: "Python · SQL · R", tag: "Data Science" },
-  { name: "TensorFlow & OpenCV", tag: "Deep Learning" },
-  { name: "Claude API & MCP Servers", tag: "AI Agents" },
-  { name: "Power BI & Tableau", tag: "Analytics" },
-  { name: "Supabase & PostgreSQL", tag: "Database" },
-  { name: "Upstash Redis & AES-256", tag: "Storage" },
-  { name: "Apps Script · n8n · Apify", tag: "Automation" },
-  { name: "Docker · Google Cloud · AWS", tag: "Cloud" }
-];
+export const modelCard = {
+  tags: [
+    "time-series",
+    "classification",
+    "rag",
+    "agents",
+    "computer-vision",
+    "sql-analytics",
+    "bi-dashboards",
+    "automation",
+  ],
+  rows: [
+    { key: "base", value: "M.S. Data Science & Analytics, Florida Atlantic University (GPA 3.88)" },
+    { key: "undergrad", value: "B.Tech ECE, Kamala Institute of Technology & Science (CGPA 3.4)" },
+    { key: "fine-tuned", value: "AI Engineer, StylecraftUS (Present)" },
+    { key: "community", value: "Founder & Organizer, GDG at FAU (Jun 2025 – Present)" },
+    { key: "languages", value: "Python · SQL · R · TypeScript · JavaScript" },
+    { key: "bi-tools", value: "Power BI · Tableau · Recharts · Supabase" },
+  ],
+};
 
 export const projects: ProjectItem[] = [
   {
     id: "sc360",
+    slug: "stylecraft-360",
+    shortLabel: "StyleCraft 360",
     name: "StyleCraft 360",
-    category: "fullstack",
-    categoryLabel: "Full-Stack",
-    status: "Production",
-    year: "2026",
-    art: "bars",
-    tagline: "Executive KPI command center unifying seven departments in real time.",
-    summary:
-      "Replaced fragmented weekly spreadsheets across Sales, Inventory, Finance, Operations, Customer Service, Marketing, and Manufacturing with a single executive dashboard and versioned snapshot engine.",
-    stack: ["React", "Vite", "Tailwind", "Recharts", "Framer Motion", "Express", "Supabase", "Vitest"],
+    category: "full-stack",
+    metricValue: "7 depts",
+    metricLabel: "unified executive KPIs on one live platform",
+    problem:
+      "KPIs for Sales, Inventory, Finance, Operations, Customer Service, Marketing, and Manufacturing lived in separate weekly Excel emails.",
+    solution:
+      "Built an executive command center with weekly in-app entry, XLSX uploads with live diff previews, additive-only Google Sheet sync, versioned snapshots, JWT auth, and 46 automated Vitest tests.",
     highlights: [
-      "Three real-data ingestion paths: weekly in-app entry, XLSX upload with live diff preview, and additive-only Google Sheet sync.",
-      "Writes a versioned snapshot on every save with a 2022–2027 week calendar.",
-      "Secured with JWT authentication and backed by 46 automated Vitest tests."
+      "Three real-data ingestion paths with zero fabricated fallbacks.",
+      "Writes a versioned snapshot on every save across a 2022–2027 week calendar.",
+      "Protected with JWT authentication and verified by 46 passing automated tests.",
     ],
-    metrics: [
-      { k: "Departments", v: "7 unified" },
-      { k: "Test suite", v: "46 passing" },
-      { k: "Calendar", v: "2022–2027" }
-    ]
+    stack: ["React", "Vite", "Tailwind", "Recharts", "Express", "Supabase", "Vitest"],
+    year: "2026",
+    mapX: 28,
+    mapY: 42,
   },
   {
     id: "craftlens",
+    slug: "craftlens",
+    shortLabel: "CraftLens",
     name: "CraftLens",
-    category: "ai",
-    categoryLabel: "AI & ML",
-    status: "Production",
-    year: "2026",
-    art: "radar",
-    tagline: "Three-phase competitive intelligence engine for the grooming market.",
-    summary:
-      "Monitors competitor pricing, ratings, and launches across the barbering and hair-tools category using live Amazon data, web research, and normalized motor specifications across a 16+ SKU catalog.",
-    stack: ["Next.js 14", "TypeScript", "Supabase", "Clerk", "Rainforest API", "Google Search", "Claude API", "Meshy 3D"],
+    category: "ai-intelligence",
+    metricValue: "16+ SKUs",
+    metricLabel: "normalized motor & pricing specs tracked live",
+    problem:
+      "The product team tracked competitor prices, ratings, and launches across the barbering market by hand.",
+    solution:
+      "Engineered a three-phase AI competitive intelligence platform powered by Rainforest API, Google Custom Search, and Claude API—replacing generated guesses with deterministic functions computed from live API payloads.",
     highlights: [
-      "Replaced AI-written guesses with deterministic functions computed directly from live API responses.",
-      "Normalizes motor RPM/SPM, battery runtime, and blade geometry across 16+ SKUs for true apples-to-apples comparisons.",
-      "Exports ready-to-share GTM briefs, technical data sheets (TDS), and PPTX decks."
+      "Normalizes motor RPM/SPM, battery runtime, and blade specs across 16+ SKUs.",
+      "Separates discovery, live pricing telemetry, and market positioning.",
+      "Exports executive GTM briefs, TDS sheets, and PPTX decks.",
     ],
-    metrics: [
-      { k: "Analysis", v: "3-phase engine" },
-      { k: "Catalog", v: "16+ SKUs" },
-      { k: "Exports", v: "GTM · TDS · PPTX" }
-    ]
+    stack: ["Next.js 14", "TypeScript", "Supabase", "Clerk", "Rainforest API", "Claude API", "Meshy 3D"],
+    year: "2026",
+    mapX: 66,
+    mapY: 28,
   },
   {
     id: "dj-finvault",
+    slug: "dj-finvault",
+    shortLabel: "DJ FinVault",
     name: "DJ FinVault",
-    category: "fullstack",
-    categoryLabel: "Full-Stack",
-    status: "Live",
-    year: "2026",
-    art: "vault",
-    tagline: "Live Indian IPO board, 9-registrar PAN allotment checker, and 67 money calculators.",
-    summary:
-      "A full-stack personal finance and IPO tracking platform built with Node.js serverless functions on Vercel (bom1), Upstash Redis encrypted storage, and offline PWA support.",
+    category: "fintech-pwa",
+    metricValue: "67 tools",
+    metricLabel: "calculators & 9 live IPO registrar integrations",
+    problem:
+      "Checking family PAN IPO allotments and comparing financial metrics meant jumping between nine separate registrar sites and spreadsheets.",
+    solution:
+      "Shipped a full-stack personal finance and IPO tracker on Vercel Node.js serverless APIs with Upstash Redis encrypted storage (AES-256-GCM), offline PWA support, and 70 passing tests.",
+    highlights: [
+      "One-click PAN allotment checks across MUFG Intime, KFintech, Bigshare, Maashitla, Purva, Skyline, MAS, Cameo & Integrated.",
+      "Live Mainboard & SME IPO board with GMP and subscription meters.",
+      "67 interactive financial calculators with charts and amortization schedules.",
+    ],
+    stack: ["Node.js", "JavaScript", "Vercel", "Upstash Redis", "AES-256-GCM", "PWA"],
     liveUrl: "https://dj-finvault.vercel.app",
     repoUrl: "https://github.com/dasarijashwanth/dj-finvault",
-    stack: ["Node.js", "JavaScript", "Vercel", "Upstash Redis", "PWA", "AES-256-GCM"],
-    highlights: [
-      "Aggregates live Mainboard and SME IPO data with GMP, subscription meters, and Upstox official feed merging.",
-      "One-click family PAN allotment lookup across 9 registrars (MUFG Intime, KFintech, Bigshare, Maashitla, Purva, Skyline, MAS, Cameo, Integrated).",
-      "67 interactive financial and IPO calculators with sliders, SVG charts, and amortization tables.",
-      "Invite-only accounts, guest mode, multi-language switching, and standalone mobile PWA."
-    ],
-    metrics: [
-      { k: "Registrars", v: "9 integrated" },
-      { k: "Calculators", v: "67 tools" },
-      { k: "Test suite", v: "70 passing" }
-    ]
-  },
-  {
-    id: "maternal-health",
-    name: "Maternal Health Risk ML",
-    category: "ai",
-    categoryLabel: "AI & ML",
-    status: "Research",
-    year: "2025",
-    art: "wave",
-    tagline: "Predicting high-risk maternal conditions using physiological Fitbit time-series data.",
-    summary:
-      "Developed a machine learning model to predict high-risk maternal health conditions—including postpartum depression and preeclampsia—by analyzing physiological Fitbit data across pregnancy stages.",
-    stack: ["Python", "Pandas", "Scikit-learn", "Feature Engineering", "Predictive Modeling"],
-    highlights: [
-      "Engineered longitudinal physiological features from wearable Fitbit streams across trimesters.",
-      "Trained and validated classification models to flag early risk indicators for proactive care.",
-      "Aligned with FAU Data Engineering research on safer pregnancy monitoring."
-    ],
-    metrics: [
-      { k: "Signals", v: "Fitbit wearables" },
-      { k: "Targets", v: "PPD · Preeclampsia" },
-      { k: "Domain", v: "Healthcare ML" }
-    ]
-  },
-  {
-    id: "smart-parking",
-    name: "Smart Parking System",
-    category: "ai",
-    categoryLabel: "AI & ML",
-    status: "Published",
-    year: "2023",
-    art: "radar",
-    tagline: "Real-time computer vision parking detection (+25% efficiency, IJRASET published).",
-    summary:
-      "Designed and implemented a computer vision system to detect and manage parking spaces in real time using Python, OpenCV, and deep learning—improving efficiency by 25% over traditional methods.",
-    liveUrl: "https://dasarijashwanth.github.io/Portfolio-Website-1/files/IJRACET%20PAPER%20DOI.pdf",
-    stack: ["Python", "OpenCV", "Deep Learning", "Computer Vision"],
-    highlights: [
-      "Published in IJRASET (Vol. 11, Issue VIII, August 2023, ISSN: 2321-9653, SJ Impact Factor: 7.538).",
-      "Automated vehicle tracking and live space availability updates to minimize manual oversight.",
-      "Achieved a 25% efficiency gain over conventional parking detection approaches."
-    ],
-    metrics: [
-      { k: "Efficiency", v: "+25% vs baseline" },
-      { k: "Journal", v: "IJRASET 2023" },
-      { k: "Impact Factor", v: "7.538" }
-    ]
+    year: "2026",
+    mapX: 46,
+    mapY: 70,
   },
   {
     id: "scpro",
+    slug: "stylecraft-pro",
+    shortLabel: "StyleCraft Pro",
     name: "StyleCraft Pro",
-    category: "mobile",
-    categoryLabel: "Mobile & PWA",
-    status: "Live",
-    year: "2025",
-    art: "phone",
-    tagline: "Field sales rep toolkit rebuilt from native Android into a cross-platform PWA.",
-    summary:
-      "Converted a Kotlin/Jetpack Compose Android application into a browser-first Progressive Web App so every field rep can look up SKUs, compare motors, scan products, and capture leads on any phone.",
-    stack: ["PWA", "JavaScript", "Apps Script", "Google Sheets", "GitHub Pages"],
+    category: "mobile-pwa",
+    metricValue: "PWA",
+    metricLabel: "rebuilt from Kotlin Android for any field device",
+    problem:
+      "Field sales reps needed SKU lookup, product comparisons, scanning, and lead capture on iOS and Android without waiting on app store installs.",
+    solution:
+      "Converted a Kotlin/Jetpack Compose Android application into a cross-platform Progressive Web App synced directly to shared Google Sheets through Apps Script.",
     highlights: [
-      "Catalog lookup, side-by-side product comparison, barcode scanning, and motor speed measurement.",
-      "Instant lead capture synced directly to shared Google Sheets through Apps Script.",
-      "Zero app-store friction—installed and used daily by reps in the field."
+      "Catalog lookup, side-by-side motor comparison, barcode scanning & speed measurement.",
+      "Instant lead capture synced directly to shared Google Sheets.",
+      "Zero app-store friction—used daily by reps in the field.",
     ],
-    metrics: [
-      { k: "Platform", v: "iOS + Android PWA" },
-      { k: "Origin", v: "Kotlin → Web" },
-      { k: "Sync", v: "Live Sheets" }
-    ]
+    stack: ["PWA", "JavaScript", "Apps Script", "Google Sheets", "GitHub Pages"],
+    year: "2025",
+    mapX: 74,
+    mapY: 64,
   },
   {
     id: "screach",
+    slug: "stylecraft-reach",
+    shortLabel: "StylecraftReach",
     name: "StylecraftReach",
-    category: "ai",
-    categoryLabel: "AI & ML",
-    status: "Production",
+    category: "ai-platform",
+    metricValue: "250M+",
+    metricLabel: "creator profiles searchable across 3 brands",
+    problem:
+      "Influencer campaigns for StyleCraft, GAMMA+, and Johnny B ran across disconnected inboxes, links, and spreadsheets.",
+    solution:
+      "Architected a phased creator platform combining CRM kanban, Modash discovery, Dub.co affiliate ROI attribution, Stripe Connect payouts, a creator approval portal, and Claude API relevance scoring.",
+    highlights: [
+      "Unifies creator CRM, outreach drafting, and content approvals for 3 brands.",
+      "Tracks affiliate ROI with Dub.co attribution and Stripe Connect payouts.",
+    ],
+    stack: ["Next.js 14", "TypeScript", "Supabase", "Clerk", "Modash", "Dub.co", "Stripe Connect", "Claude API"],
     year: "2026",
-    art: "network",
-    tagline: "End-to-end influencer discovery, affiliate ROI, and Stripe payouts across 3 brands.",
-    summary:
-      "Replaces scattered inbox and spreadsheet campaign management with a phased creator CRM, 250M+ creator search, affiliate link attribution, automated payouts, and AI outreach drafting.",
-    stack: ["Next.js 14", "TypeScript", "Supabase", "Clerk", "Modash", "Dub.co", "Stripe Connect", "Resend", "Claude API", "Twilio"],
-    highlights: [
-      "Campaign CRM kanban paired with Modash discovery across 250M+ creator profiles.",
-      "Affiliate link tracking (Dub.co) connected to ROI dashboards and Stripe Connect payouts.",
-      "Self-serve creator portal with content approval and Claude API relevance scoring."
-    ],
-    metrics: [
-      { k: "Brands", v: "3 unified" },
-      { k: "Creator index", v: "250M+ profiles" },
-      { k: "Payouts", v: "Stripe Connect" }
-    ]
-  },
-  {
-    id: "medical-cnn",
-    name: "Medical Image CNN Analysis",
-    category: "ai",
-    categoryLabel: "AI & ML",
-    status: "Research",
-    year: "2024",
-    art: "radar",
-    tagline: "Deep learning CNNs detecting tumors and fractures across radiology datasets.",
-    summary:
-      "Implemented Convolutional Neural Networks (CNNs) with TensorFlow and Keras to classify abnormalities such as tumors and fractures on large medical imaging datasets, assisting radiologists with fast triage.",
-    stack: ["Python", "TensorFlow", "Keras", "CNNs", "Medical Imaging"],
-    highlights: [
-      "Trained multi-layer CNN architectures on large labeled diagnostic imaging datasets.",
-      "Engineered preprocessing pipelines for consistent lesion, tumor, and fracture classification.",
-      "Built to accelerate diagnostic review workflows with calibrated confidence outputs."
-    ],
-    metrics: [
-      { k: "Framework", v: "TensorFlow + Keras" },
-      { k: "Architecture", v: "Deep CNN" },
-      { k: "Focus", v: "Radiology triage" }
-    ]
+    mapX: 20,
+    mapY: 74,
   },
   {
     id: "healthcare-sql",
-    name: "Healthcare SQL Analytics",
-    category: "fullstack",
-    categoryLabel: "Full-Stack",
-    status: "Completed",
+    slug: "healthcare-sql-analytics",
+    shortLabel: "Healthcare SQL",
+    name: "Healthcare SQL Data Analytics",
+    category: "data-analytics",
+    metricValue: "SQL",
+    metricLabel: "indexed queries optimizing hospital operations",
+    problem:
+      "Large healthcare service records made utilization reporting and hospital resource allocation slow and opaque.",
+    solution:
+      "Built complex analytical SQL queries, indexing strategies, and query performance tuning across healthcare datasets to deliver clear capacity and patient-care insights.",
+    highlights: [
+      "Multi-table joins, window analytics, and index optimization.",
+      "Identified operational bottlenecks to guide staffing and hospital resource allocation.",
+    ],
+    stack: ["SQL", "PostgreSQL", "MySQL", "Query Tuning", "Statistics"],
     year: "2024",
-    art: "bars",
-    tagline: "High-throughput SQL analytics, indexing, and operational optimization for hospitals.",
-    summary:
-      "Performed comprehensive SQL data analysis on healthcare services to surface utilization trends, optimize hospital resource allocation, and accelerate query execution via indexing and tuning.",
-    stack: ["SQL", "PostgreSQL", "MySQL", "Query Tuning", "Statistical Analysis"],
-    highlights: [
-      "Designed multi-table analytical queries and indexing strategies to cut reporting latency.",
-      "Audited patient throughput and departmental utilization to guide staffing and capacity planning.",
-      "Delivered statistical summaries supporting data-driven hospital administration decisions."
-    ],
-    metrics: [
-      { k: "Engine", v: "SQL · PostgreSQL" },
-      { k: "Optimization", v: "Indexed queries" },
-      { k: "Output", v: "Resource KPIs" }
-    ]
+    mapX: 40,
+    mapY: 22,
   },
   {
-    id: "trader-resume-ai",
-    name: "GenAI Resume & TRADER DJ",
-    category: "ai",
-    categoryLabel: "AI & ML",
-    status: "Active",
-    year: "2026",
-    art: "wave",
-    tagline: "NLP/GPT resume optimization agent alongside an Upstox NSE MCP trading server.",
-    summary:
-      "Combines an NLP & Generative AI resume enhancement pipeline—restructuring and tailoring resumes for role-specific fit—with TRADER DJ, an Upstox Model Context Protocol server for Claude Desktop.",
+    id: "trader-resume",
+    slug: "trader-dj-resume-agent",
+    shortLabel: "MCP & GenAI",
+    name: "TRADER DJ & Resume GenAI Agent",
+    category: "genai-agents",
+    metricValue: "MCP",
+    metricLabel: "Claude Desktop tool server + NLP resume tailoring",
+    problem:
+      "Wanted structured NSE market context inside Claude Desktop alongside automated, role-specific resume tailoring.",
+    solution:
+      "Built a phased Upstox Model Context Protocol (MCP) server for Claude Desktop paired with an NLP/GPT resume enhancement tool that restructures text and optimizes readability.",
+    highlights: [
+      "Exposes NSE holdings, quotes, and analytics directly through MCP tools.",
+      "Tailors resume bullet phrasing and structure against target job descriptions.",
+    ],
+    stack: ["Python", "MCP Server", "Claude API", "Upstox API", "NLP", "Streamlit"],
     repoUrl: "https://github.com/dasarijashwanth",
-    stack: ["NLP", "Claude & GPT APIs", "MCP Server", "Python", "Upstox API", "Streamlit"],
-    highlights: [
-      "Automates resume parsing, readability scoring, and job-specific content tailoring via LLM agents.",
-      "Exposes structured NSE market quotes, holdings, and analytical tools over MCP for Claude Desktop."
-    ],
-    metrics: [
-      { k: "Agents", v: "NLP + MCP" },
-      { k: "Resume", v: "GenAI tailoring" },
-      { k: "Market", v: "NSE India" }
-    ]
-  }
+    year: "2026",
+    mapX: 60,
+    mapY: 48,
+  },
 ];
 
-export const craftlensPhases = [
+export const researchItems: ResearchItem[] = [
   {
-    step: "01",
-    title: "Competitor discovery & spec normalization",
+    id: "parking",
+    shortLabel: "Smart parking (CV)",
+    title: "Automated parking detection with Python & OpenCV",
     summary:
-      "Maps competing grooming SKUs via Google Custom Search and Amazon indexing, then normalizes motor RPM/SPM, battery runtime, and blade specs across 16+ products.",
-    tags: ["Google Custom Search", "16+ SKU catalog", "Normalized motor specs"]
+      "A real-time deep-learning computer vision pipeline that detects and tracks available parking spaces, improving efficiency by 25% over traditional manual methods.",
+    meta: "Published paper, IJRASET Vol. 11 Issue VIII, August 2023 (ISSN: 2321-9653 · SJ IF: 7.538)",
+    linkLabel: "Read the paper",
+    linkUrl: "https://dasarijashwanth.github.io/Portfolio-Website-1/files/IJRACET%20PAPER%20DOI.pdf",
+    beforeLabel: "Raw lot feed",
+    afterLabel: "Detected slots (+25%)",
+    caption: "Real-time slot occupancy tracking · IJRASET 2023",
+    accent: "#1D4ED8",
+    kind: "parking",
   },
   {
-    step: "02",
-    title: "Live pricing & review telemetry",
+    id: "rfid",
+    shortLabel: "Smart ration (IoT)",
+    title: "Fraud-resistant ration distribution using RFID & IoT",
     summary:
-      "Pulls real-time Amazon prices, ratings, and review velocity through Rainforest API—computing brackets deterministically from live payloads with zero hallucinated stats.",
-    tags: ["Rainforest API", "Computed functions", "Live price bands"]
+      "An IoT-based public distribution architecture leveraging RFID cardholder authentication to ensure secure, transparent transactions and reduce fraud.",
+    meta: "Conference paper, FACET-23, May 2023",
+    linkLabel: "Read the paper",
+    linkUrl: "https://dasarijashwanth.github.io/Portfolio-Website-1/files/FACET-23-IT18_KS_JASH%20PAPER%20-%20Dasari%20Jashwanth.pdf",
+    beforeLabel: "Manual ledger",
+    afterLabel: "RFID verified log",
+    caption: "Hardware-authenticated public distribution · FACET-23",
+    accent: "#C2410C",
+    kind: "rfid",
   },
   {
-    step: "03",
-    title: "Market positioning & executive deliverables",
+    id: "maternal",
+    shortLabel: "Maternal health ML",
+    title: "Predicting maternal health risks from Fitbit streams",
     summary:
-      "Synthesizes competitive gaps with the Claude API and compiles structured findings directly into go-to-market briefs, technical data sheets, and PPTX decks.",
-    tags: ["Claude API", "GTM & TDS docs", "PPTX export", "Meshy 3D"]
-  }
-];
-
-export const automations = [
-  {
-    name: "Director's Dashboard pipeline",
-    detail:
-      "Every Friday at 8:15am, Apps Script extracts the weekly sales Excel from email, transforms it into Google Sheets, appends week-by-week history, and updates Vercel.",
-    stack: "Apps Script · Sheets · Vercel",
-    tag: "Scheduled"
+      "Machine learning models trained on physiological Fitbit time-series across pregnancy stages to flag early risk indicators for postpartum depression and preeclampsia.",
+    meta: "Applied ML research, Florida Atlantic University, 2025",
+    beforeLabel: "Raw wearables",
+    afterLabel: "Risk trajectory",
+    caption: "Longitudinal feature engineering across trimesters",
+    accent: "#0F766E",
+    kind: "maternal",
   },
   {
-    name: "Multi-retailer SKU tracker",
-    detail:
-      "Daily Apify scrape capturing prices, ratings, and review counts for every StylecraftUS SKU across Amazon, Ulta, Macy's, and Nordstrom into one master sheet.",
-    stack: "Apify · Apps Script",
-    tag: "Daily Scrape"
+    id: "medical-cnn",
+    shortLabel: "Medical image CNN",
+    title: "Tumor & fracture classification with TensorFlow CNNs",
+    summary:
+      "Convolutional neural networks trained in TensorFlow and Keras on labeled medical imaging datasets to assist radiologists with faster abnormality triage.",
+    meta: "Deep learning project, 2024",
+    beforeLabel: "Original scan",
+    afterLabel: "CNN attention",
+    caption: "Multi-layer CNN radiology screening prototype",
+    accent: "#4338CA",
+    kind: "medical",
   },
-  {
-    name: "QMS document router",
-    detail:
-      "Classifies quality documents by area code (GOV, NPD, REG, SUP) into the right Shared Drive folders and automatically updates the Master Document Register.",
-    stack: "Apps Script · Drive API v3",
-    tag: "Compliance"
-  },
-  {
-    name: "Design asset digests",
-    detail:
-      "Automated weekly HTML digest summarizing every file addition and revision across the design Dropbox and Google Shared Drives.",
-    stack: "Apps Script · Dropbox API",
-    tag: "Digest"
-  },
-  {
-    name: "Promotions master sheet",
-    detail:
-      "Consolidates weekly sell-through, hot/cold SKU, inventory, and PO report emails from Gmail into a single leadership-ready workbook.",
-    stack: "Apps Script · Gmail",
-    tag: "Reporting"
-  },
-  {
-    name: "LinkedIn content engine",
-    detail:
-      "Scheduled n8n automation that pulls context and drafts structured LinkedIn posts using the Claude API.",
-    stack: "n8n · Claude API",
-    tag: "Workflow"
-  }
 ];
 
 export const experience: ExperienceItem[] = [
   {
-    period: "Present",
+    year: "2026",
     role: "AI Engineer",
     org: "StylecraftUS",
-    type: "Product, AI & Operations",
+    bigNumber: "7",
+    bigLabel: "departments unified inside StyleCraft 360 with 46 automated tests",
     summary:
-      "Architect and ship internal AI platforms, executive analytics, and automation pipelines across StyleCraft, GAMMA+, and Johnny B—including StyleCraft 360, CraftLens, StyleCraft Pro, and StylecraftReach.",
-    tags: ["Next.js", "React", "Claude API", "Supabase", "Apps Script", "n8n", "Apify"]
+      "Architect and ship internal AI platforms, executive analytics, and Apps Script / n8n / Apify automation pipelines across StyleCraft, GAMMA+, and Johnny B—including StyleCraft 360, CraftLens, StyleCraft Pro, and StylecraftReach.",
+    stack: "Next.js · React · Claude API · Supabase · Apps Script · n8n · Apify",
   },
   {
-    period: "Jun 2025 – Present",
+    year: "2025",
     role: "Founder & Organizer",
     org: "Google Developer Groups at Florida Atlantic University",
-    type: "Community & Leadership",
+    bigNumber: "GDG",
+    bigLabel: "university chapter built for AI, Cloud, and app development",
     summary:
-      "Organize technical events, workshops, and study jams focused on AI, Cloud, and app development. Coordinate with Google Developer Relations, mentor student teams, and grow an active campus tech community.",
-    tags: ["Google Cloud", "AI Workshops", "Developer Relations", "Mentorship"]
+      "Organize technical workshops, study jams, and certification prep cohorts. Coordinate with Google Developer Relations, mentor student teams, and grow an active developer community on campus.",
+    stack: "Google Cloud · AI Workshops · Community Leadership",
   },
   {
-    period: "May 2025 – Present",
+    year: "2025",
     role: "IT / Data Intern",
     org: "H.U.G (Help Us Grow) Reading Program Company",
-    type: "Data & Analytics",
+    bigNumber: "3.88",
+    bigLabel: "M.S. Data Science GPA at FAU alongside applied analytics work",
     summary:
-      "Focused on data analysis and technology-driven solutions to enhance program efficiency—handling data processing, structured reporting, and internal system optimization.",
-    tags: ["Data Analysis", "Reporting", "Systems Optimization", "Python · SQL"]
+      "Focused on data analysis and technology-driven solutions to enhance reading program efficiency—handling data processing, structured reporting, and internal system optimization.",
+    stack: "Python · SQL · Data Analysis · Reporting",
   },
   {
-    period: "Aug 2025 – Dec 2025",
+    year: "2025",
     role: "Front Desk Staff (FDS)",
-    org: "Department of Housing & Residential Education, FAU",
-    type: "Campus Operations",
+    org: "Dept. of Housing & Residential Education, FAU",
+    bigNumber: "Aug–Dec",
+    bigLabel: "campus operations role at Florida Atlantic University Boca Raton",
     summary:
-      "Supported residents and maintained operational communication within housing administration—handling administrative workflows, customer service, and campus safety at FAU Boca Raton.",
-    tags: ["Operations", "Administration", "FAU Boca Raton"]
-  }
+      "Supported residents and maintained efficient communication across housing operations, administrative workflows, and student services.",
+    stack: "Operations · Communication · Administration",
+  },
 ];
 
 export const education: EducationItem[] = [
-  {
-    period: "Spring 2024 – Fall 2025",
-    degree: "M.S. in Data Science and Analytics",
-    institution: "Florida Atlantic University",
-    score: "GPA: 3.88",
-    focus: "Machine learning, statistical modeling, deep learning, SQL & big data engineering."
-  },
-  {
-    period: "2019 – 2023",
-    degree: "B.Tech in Electronics and Communication",
-    institution: "Kamala Institute of Technology & Science",
-    score: "CGPA: 3.4",
-    focus: "Embedded systems, RFID/IoT architecture, computer vision, and C/C++/Python foundations."
-  },
-  {
-    period: "2017 – 2019",
-    degree: "Intermediate (MPC)",
-    institution: "TSWRIES (COE)",
-    score: "95%",
-    focus: "Mathematics, Physics, and Chemistry honors track."
-  },
-  {
-    period: "2016 – 2017",
-    degree: "Secondary School Certificate (SSC)",
-    institution: "TSWR (Boys) Manakondur",
-    score: "9.2 CGPA",
-    focus: "Foundational STEM and analytical coursework."
-  }
+  { period: "Spring 2024 – Fall 2025", degree: "M.S. in Data Science & Analytics", institution: "Florida Atlantic University", score: "GPA 3.88" },
+  { period: "2019 – 2023", degree: "B.Tech in Electronics & Communication", institution: "Kamala Institute of Technology & Science", score: "CGPA 3.4" },
+  { period: "2017 – 2019", degree: "Intermediate (MPC)", institution: "TSWRIES (COE)", score: "95%" },
+  { period: "2016 – 2017", degree: "SSC", institution: "TSWR (Boys) Manakondur", score: "9.2 CGPA" },
 ];
 
-export const publications: PublicationItem[] = [
+export const toolkitGroups = [
   {
-    title: "Smart Parking System using Python and OpenCV",
-    venue: "International Journal for Research in Applied Science and Engineering Technology (IJRASET)",
-    date: "Vol. 11, Issue VIII · August 2023",
-    metrics: "ISSN: 2321-9653 · IC Value: 45.98 · SJ Impact Factor: 7.538",
-    summary:
-      "Designed an automated deep-learning parking space detection system with real-time updates—improving detection efficiency by 25% and reducing human intervention.",
-    doiUrl: "https://dasarijashwanth.github.io/Portfolio-Website-1/files/IJRACET%20PAPER%20DOI.pdf"
+    title: "AI & Machine Learning",
+    subtitle: "Model, validate, deploy",
+    tools: [
+      { name: "Claude API", where: "CraftLens, StylecraftReach & LinkedIn workflow" },
+      { name: "MCP Servers", where: "TRADER DJ Upstox server for Claude Desktop" },
+      { name: "TensorFlow", where: "Medical Image CNN abnormality detection" },
+      { name: "Keras", where: "Deep learning imaging classifiers" },
+      { name: "OpenCV", where: "Smart Parking System (IJRASET 2023)" },
+      { name: "Scikit-learn", where: "Maternal Health Risk ML (Fitbit)" },
+      { name: "NLP", where: "GenAI Resume Enhancement tool" },
+    ],
   },
   {
-    title: "Smart Ration Card System using RFID & IoT",
-    venue: "FACET-23, National Conference",
-    date: "May 2023",
-    metrics: "Peer-Reviewed Conference Paper",
-    summary:
-      "Engineered a robust IoT and RFID authentication system for public distribution—securing cardholder verification, reducing fraud, and improving transparency.",
-    doiUrl: "https://dasarijashwanth.github.io/Portfolio-Website-1/files/FACET-23-IT18_KS_JASH%20PAPER%20-%20Dasari%20Jashwanth.pdf"
-  }
+    title: "Web & PWAs",
+    subtitle: "Fast interfaces that ship",
+    tools: [
+      { name: "Next.js 14", where: "CraftLens, StylecraftReach & this portfolio" },
+      { name: "React", where: "StyleCraft 360 executive dashboard" },
+      { name: "TypeScript", where: "Internal platforms & strict API layers" },
+      { name: "Node.js", where: "DJ FinVault serverless APIs & Express" },
+      { name: "Tailwind", where: "Design systems across web apps" },
+      { name: "Recharts", where: "StyleCraft 360 KPI charts" },
+      { name: "PWA", where: "StyleCraft Pro & DJ FinVault mobile apps" },
+    ],
+  },
+  {
+    title: "Data & Analytics",
+    subtitle: "Numbers leadership trusts",
+    tools: [
+      { name: "Python", where: "ML research, OpenCV & Streamlit agents" },
+      { name: "SQL", where: "Healthcare analytics & relational tuning" },
+      { name: "R", where: "Statistical modeling & FAU coursework" },
+      { name: "PostgreSQL", where: "Supabase schemas & snapshot history" },
+      { name: "MySQL", where: "Healthcare service database analytics" },
+      { name: "Power BI", where: "Executive BI & reporting" },
+      { name: "Tableau", where: "Data visualization & storytelling" },
+      { name: "Pandas", where: "Feature engineering & data cleaning" },
+    ],
+  },
+  {
+    title: "Automation & Cloud",
+    subtitle: "Pipelines always running",
+    tools: [
+      { name: "Apps Script", where: "Director's Dashboard, QMS router & Sheets sync" },
+      { name: "n8n", where: "Scheduled Claude LinkedIn workflow" },
+      { name: "Apify", where: "Daily Amazon, Ulta, Macy's & Nordstrom scraper" },
+      { name: "Supabase", where: "StyleCraft 360, CraftLens & StylecraftReach" },
+      { name: "Upstash Redis", where: "DJ FinVault encrypted AES-256-GCM storage" },
+      { name: "Docker", where: "Reproducible services & environments" },
+      { name: "Google Cloud", where: "GDG at FAU study jams & Workspace APIs" },
+      { name: "Vercel", where: "Production hosting & edge deployments" },
+    ],
+  },
 ];
 
-export const skills = [
-  { name: "Python · SQL · R · C/C++", code: "PY", cat: "ai", level: 94, note: "Core languages for machine learning, feature engineering, analytical queries & systems." },
-  { name: "Claude API, NLP & MCP Agents", code: "AI", cat: "ai", level: 94, note: "Grounded tool-calling, MCP servers, deterministic pipelines & GenAI systems." },
-  { name: "TensorFlow, Keras & OpenCV", code: "CV", cat: "ai", level: 90, note: "CNNs for medical imaging, real-time computer vision & predictive modeling." },
-  { name: "Power BI, Tableau & Viz", code: "BI", cat: "ai", level: 91, note: "Pandas, NumPy, Matplotlib, Seaborn & executive BI dashboards." },
-  { name: "Next.js, React & TypeScript", code: "NX", cat: "frontend", level: 94, note: "App Router, Framer Motion, GSAP ScrollTrigger, HTML5, CSS3 & Tailwind." },
-  { name: "PWAs & Motion UI", code: "JS", cat: "frontend", level: 95, note: "Offline service workers, Lenis smooth scroll, SVG micro-art & responsive UX." },
-  { name: "Node.js Serverless & Express", code: "ND", cat: "backend", level: 91, note: "Vercel functions, REST APIs, JWT/Clerk auth & automated Vitest suites." },
-  { name: "PostgreSQL, MySQL & MongoDB", code: "DB", cat: "backend", level: 90, note: "Supabase, relational schema design, query indexing & Redis encrypted storage." },
-  { name: "Cloud & Automation", code: "CL", cat: "cloud", level: 93, note: "Google Cloud, AWS, Docker, Git/GitHub, Apps Script, n8n & Apify pipelines." }
-] as const;
+export const socialLinks: SocialLink[] = [
+  { id: "linkedin", label: "LinkedIn", handle: "/in/jashwanthdasari2001", url: "https://www.linkedin.com/in/jashwanthdasari2001" },
+  { id: "github", label: "GitHub", handle: "@dasarijashwanth", url: "https://github.com/dasarijashwanth" },
+  { id: "profile", label: "Profile Card", handle: "jashwanth-dasari-profile-card.netlify.app", url: "https://jashwanth-dasari-profile-card.netlify.app/" },
+  { id: "gdg", label: "Google Dev (GDG)", handle: "g.dev/JashwanthDasari", url: "https://g.dev/JashwanthDasari" },
+  { id: "instagram", label: "Instagram", handle: "@dasarijashwanth", url: "https://www.instagram.com/dasarijashwanth" },
+];

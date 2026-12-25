@@ -1,26 +1,22 @@
 "use client";
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Theme } from "@astryxdesign/core/theme";
 import { LayerProvider } from "@astryxdesign/core/Layer";
 import { themes, defaultThemeSlug } from "@/astryx-themes";
-import { FinishProvider, useProFinish } from "@/lib/finishContext";
 import Navbar from "@/components/Navbar";
 
-type ColorMode = "light" | "dark";
-const ModeContext = createContext<{ mode: ColorMode; toggleMode: () => void }>({
-  mode: "dark",
-  toggleMode: () => {},
-});
-
-export const useColorMode = () => useContext(ModeContext);
-
-function ShellInner({ children }: { children: React.ReactNode }) {
-  const [mode, setMode] = useState<ColorMode>("dark");
-  const { tokens } = useProFinish();
+export default function AstryxShell({ children }: { children: React.ReactNode }) {
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    document.documentElement.style.setProperty("--pro-accent", tokens.accent);
-  }, [tokens.accent]);
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -30,25 +26,20 @@ function ShellInner({ children }: { children: React.ReactNode }) {
     let cleanupLenis: (() => void) | null = null;
 
     const timer = window.setTimeout(async () => {
-      const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }] = await Promise.all([
-        import("lenis"),
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
+      const { default: Lenis } = await import("lenis");
       if (cancelled) return;
 
-      gsap.registerPlugin(ScrollTrigger);
-
       const lenis = new Lenis({
-        lerp: 0.085,
+        lerp: 0.09,
         wheelMultiplier: 0.92,
-        anchors: true,
       });
 
-      lenis.on("scroll", ScrollTrigger.update);
-      const tick = (time: number) => lenis.raf(time * 1000);
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
+      let raf = 0;
+      const loop = (time: number) => {
+        lenis.raf(time);
+        raf = requestAnimationFrame(loop);
+      };
+      raf = requestAnimationFrame(loop);
 
       const onAnchorClick = (e: MouseEvent) => {
         const anchor = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[href^='#']");
@@ -56,25 +47,22 @@ function ShellInner({ children }: { children: React.ReactNode }) {
         const href = anchor.getAttribute("href");
         if (!href || href.length < 2) return;
         e.preventDefault();
-        if (href === "#top") {
-          lenis.scrollTo(0, { duration: 1.0 });
+        if (href === "#hero") {
+          lenis.scrollTo(0, { duration: 0.9 });
           return;
         }
         const target = document.querySelector(href);
-        if (target) {
-          lenis.scrollTo(target as HTMLElement, { offset: -72, duration: 1.0 });
-        }
+        if (target) lenis.scrollTo(target as HTMLElement, { offset: -76, duration: 0.9 });
       };
 
       document.addEventListener("click", onAnchorClick);
-      document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
       cleanupLenis = () => {
+        cancelAnimationFrame(raf);
         document.removeEventListener("click", onAnchorClick);
-        gsap.ticker.remove(tick);
         lenis.destroy();
       };
-    }, 180);
+    }, 80);
 
     return () => {
       cancelled = true;
@@ -83,24 +71,18 @@ function ShellInner({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const toggleMode = () => setMode((m) => (m === "dark" ? "light" : "dark"));
-
   return (
-    <ModeContext.Provider value={{ mode, toggleMode }}>
-      <Theme theme={themes[defaultThemeSlug]} mode={mode}>
-        <LayerProvider inset={{ blockStart: 64, blockEnd: 64 }}>
-          <Navbar />
-          <main>{children}</main>
-        </LayerProvider>
-      </Theme>
-    </ModeContext.Provider>
-  );
-}
-
-export default function AstryxShell({ children }: { children: React.ReactNode }) {
-  return (
-    <FinishProvider>
-      <ShellInner>{children}</ShellInner>
-    </FinishProvider>
+    <Theme theme={themes[defaultThemeSlug]} mode="light">
+      <LayerProvider inset={{ blockStart: 64, blockEnd: 64 }}>
+        {/* Hairline cobalt scroll progress bar */}
+        <div
+          aria-hidden
+          className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-[#142E96]"
+          style={{ transform: `scaleX(${progress})` }}
+        />
+        <Navbar />
+        <main>{children}</main>
+      </LayerProvider>
+    </Theme>
   );
 }
